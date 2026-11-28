@@ -7,6 +7,11 @@ from .channel import DOWN, UP
 
 SAFE_GAIN = 100
 GAIN_SAFE_MAX = 200          # above this the cursor is moving faster than the patient can correct
+#: Below this the cursor barely responds; at or below zero it freezes or runs
+#: backwards. The envelope is two-sided because a one-sided ceiling lets a
+#: negative gain through untouched -- an inverted, amplified cursor that a
+#: `gain > GAIN_SAFE_MAX` check would score as perfectly safe.
+GAIN_SAFE_MIN = 50
 AUTH_FAIL_WINDOW_MS = 1000.0
 AUTH_FAIL_BACKOFF_THRESHOLD = 20
 MAX_BACKOFF_LEVEL = 4
@@ -87,7 +92,7 @@ class Implant:
 
         self.observations = []
         self.accepted_commands = []          # (t_ms, cmd_class, arg, origin)
-        self.rejects = {"auth": 0, "replay": 0, "rate": 0, "malformed": 0, "missed_rx": 0}
+        self.rejects = {"auth": 0, "replay": 0, "stale": 0, "rate": 0, "malformed": 0, "missed_rx": 0}
         self.safe_mode_entries = []
         self.unsafe_gain_ms = 0.0
         #: (start_ms, end_ms) spans spent outside the safe gain envelope.
@@ -96,6 +101,12 @@ class Implant:
         #: answer that.
         self.unsafe_intervals = []
         self._unsafe_since = None
+        #: Time the patient had no cursor control because a STOP_SESSION was
+        #: in effect. Denial of control is harm the gain envelope cannot see,
+        #: and the clinic-only limiter does nothing to prevent it.
+        self.session_stopped_ms = 0.0
+        self.session_stopped_intervals = []
+        self._stopped_since = None
         self._last_accept_ms = 0.0
         self._trace_idx = 0
         self._uplink_frames = 0
@@ -169,8 +180,9 @@ class Implant:
 
         # In SAFE mode the implant keeps reporting telemetry but stops
         # relaying cursor control, so a jammed patient is not left with a
-        # live but unverified control channel.
-        if self.safe_mode:
+        # live but unverified control channel. A stopped session does the
+        # same: the link stays up, but the cursor is no longer driven.
+        if self.safe_mode or not self.session_active:
             tx_dx, tx_dy, tx_click = 0, 0, False
             ftype = frames.FrameType.TELEMETRY
         else:
@@ -181,20 +193,28 @@ class Implant:
             ftype = frames.FrameType.DECODE
         payload = frames.pack_decode(tx_dx, tx_dy, tx_click, int(self.sim.now))
 
-        wire = self._wrap(ftype, payload)
-        self.meter.tx(len(wire))
-        if self.cfg.is_secure:
-            self.meter.cpu(self.cfg.seal_us)
         self._uplink_frames += 1
         # tx_* is what actually went on the air. The eavesdropper's
         # reconstruction is scored against this, not against the raw trace,
         # because gain changes mean the two differ.
-        self.channel.send(
-            UP, wire, origin="legit", active=sample.active, sample=sample,
+        self._transmit(
+            ftype, payload, active=sample.active, sample=sample,
             ftype=int(ftype), tx_dx=tx_dx, tx_dy=tx_dy, tx_click=tx_click,
         )
 
         self.sim.after(self._uplink_period(sample), self._emit_uplink)
+
+    def _transmit(self, frame_type, payload, **meta):
+        """Seal, meter and send one uplink frame.
+
+        Every implant transmission goes through here so that none of them
+        escapes the energy model -- command ACKs included.
+        """
+        wire = self._wrap(frame_type, payload)
+        self.meter.tx(len(wire))
+        if self.cfg.is_secure:
+            self.meter.cpu(self.cfg.seal_us)
+        self.channel.send(UP, wire, origin="legit", **meta)
 
     def _uplink_period(self, sample):
         """Reporting interval.
@@ -260,6 +280,17 @@ class Implant:
 
         obs.ftype, obs.seq = int(ftype), seq
 
+        # Sequence-number freshness only says "not seen before". It does not
+        # say "sent recently": a frame an attacker suppressed and released
+        # later is still unseen and still inside the window. The sender's
+        # timestamp is authenticated, so the age check cannot be forged
+        # around. Stale frames are refused before they can feed the watchdog.
+        if self._is_stale(ftype, payload, now):
+            obs.replay_rejected = True
+            self.rejects["stale"] += 1
+            self.observations.append(obs)
+            return
+
         # Liveness is established by authentication alone: any frame that
         # proves freshness and origin shows the link is still up.
         self._last_accept_ms = now
@@ -300,6 +331,18 @@ class Implant:
         ftype, payload = frames.unpack_v0(wire)
         return ftype, payload, None
 
+    def _is_stale(self, ftype, payload, now):
+        """True if a downlink frame is older than `cfg.max_cmd_age_ms`.
+
+        Assumes the two endpoints share a time base to within a few ms. A
+        real BLE link has one for free -- the connection event counter both
+        sides already maintain -- so this costs no extra air time.
+        """
+        max_age = self.cfg.max_cmd_age_ms
+        if max_age <= 0 or ftype not in frames.TIMESTAMPED_DOWNLINK:
+            return False
+        return now - frames.command_timestamp(payload) > max_age
+
     def _note_auth_failure(self, now):
         if not self.cfg.rx_backoff:
             return
@@ -315,8 +358,13 @@ class Implant:
         if cmd_class == frames.CommandClass.SET_GAIN:
             requested = arg
             # The safety limiter is itself a command-settable control, which
-            # is why SET_SAFETY_LIMITS is in the actuation class.
-            self.gain = min(requested, GAIN_SAFE_MAX) if self.safety_limits else requested
+            # is why SET_SAFETY_LIMITS is in the actuation class. It clamps
+            # both ends: a ceiling alone would pass SET_GAIN -3000 straight
+            # through.
+            if self.safety_limits:
+                self.gain = max(GAIN_SAFE_MIN, min(requested, GAIN_SAFE_MAX))
+            else:
+                self.gain = requested
             self._update_unsafe(now)
         elif cmd_class == frames.CommandClass.SET_SAFETY_LIMITS:
             # With remote override disabled the limiter is clinic-settable
@@ -326,14 +374,23 @@ class Implant:
                 self.safety_limits = bool(arg)
                 self._update_unsafe(now)
         elif cmd_class == frames.CommandClass.STOP_SESSION:
-            self.session_active = False
+            self._set_session(now, False)
         elif cmd_class == frames.CommandClass.START_SESSION:
-            self.session_active = True
+            self._set_session(now, True)
 
-        self.channel.send(UP, self._wrap(frames.FrameType.ACK, frames.pack_decode(0, 0, False, int(now))), origin="legit")
+        self._transmit(frames.FrameType.ACK, frames.pack_decode(0, 0, False, int(now)))
+
+    def _set_session(self, now, active):
+        if not active and self.session_active:
+            self._stopped_since = now
+        elif active and not self.session_active and self._stopped_since is not None:
+            self.session_stopped_ms += now - self._stopped_since
+            self.session_stopped_intervals.append((self._stopped_since, now))
+            self._stopped_since = None
+        self.session_active = active
 
     def _update_unsafe(self, now):
-        unsafe = self.gain > GAIN_SAFE_MAX
+        unsafe = not GAIN_SAFE_MIN <= self.gain <= GAIN_SAFE_MAX
         if unsafe and self._unsafe_since is None:
             self._unsafe_since = now
         elif not unsafe and self._unsafe_since is not None:
@@ -365,6 +422,10 @@ class Implant:
             self.unsafe_gain_ms += end_ms - self._unsafe_since
             self.unsafe_intervals.append((self._unsafe_since, end_ms))
             self._unsafe_since = None
+        if self._stopped_since is not None:
+            self.session_stopped_ms += end_ms - self._stopped_since
+            self.session_stopped_intervals.append((self._stopped_since, end_ms))
+            self._stopped_since = None
         self.meter.sleep(end_ms)
 
     def unsafe_ms_before(self, t_ms):

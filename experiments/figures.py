@@ -81,7 +81,7 @@ def fig_attack_success():
         errs.append(float(r["asr_ci95"]))
         colors.append(colour_for.get(r["condition"], SERIES[2]))
 
-    fig, ax = plt.subplots(figsize=(7.2, 4.6))
+    fig, ax = plt.subplots(figsize=(7.2, 0.5 * len(labels) + 1.2))
     y = range(len(labels))
     ax.barh(list(y), values, height=0.62, color=colors, xerr=errs,
             error_kw=dict(ecolor=INK_SECONDARY, lw=0.9, capsize=2.5))
@@ -347,15 +347,22 @@ def fig_adaptive():
            subtitle="Rate limiting and detection both fail at the slow end.")
     ax.legend(fontsize=8.5, loc="upper center", ncols=1, bbox_to_anchor=(0.5, -0.17))
 
-    for variant, color, label in [
-        ("plain", SERIES[1], "remote-settable limiter"),
-        ("clinic-only limiter", SERIES[2], "clinic-only limiter"),
+    # Solid = the original pairings; dashed = the same defence against the
+    # variant attacker (in-app malware, or a gain aimed below the envelope).
+    # Line style rather than extra hues keeps the validated 3-colour palette.
+    for variant, color, style, label in [
+        ("plain", SERIES[1], "-", "remote-settable limiter"),
+        ("in-app malware", SERIES[1], "--", "remote-settable, in-app malware"),
+        ("clinic-only limiter", SERIES[2], "-", "clinic-only limiter"),
+        ("clinic-only, inverted gain", SERIES[2], "--", "clinic-only, inverted gain"),
     ]:
-        vrows = by_variant[variant]
+        vrows = by_variant.get(variant)
+        if not vrows:
+            continue
         xs = [float(r["rate_hz"]) for r in vrows]
         ys = [float(r["unsafe_before_detect_s_mean"]) for r in vrows]
         es = [float(r["unsafe_before_detect_s_ci95"]) for r in vrows]
-        ax2.errorbar(xs, ys, yerr=es, lw=2, marker="o", ms=8, color=color,
+        ax2.errorbar(xs, ys, yerr=es, lw=2, ls=style, marker="o", ms=8, color=color,
                      label=label, markeredgecolor=SURFACE, markeredgewidth=2,
                      ecolor=INK_SECONDARY, elinewidth=0.9, capsize=2.5)
     peak = max(by_variant["plain"], key=lambda r: float(r["unsafe_before_detect_s_mean"]))
@@ -368,9 +375,45 @@ def fig_adaptive():
     ax2.set_ylim(bottom=-0.8)
     _style(ax2, ylabel="unsafe seconds before any alarm",
            title="Harm done before anyone notices",
-           subtitle="One non-cryptographic control flattens it to zero.")
-    ax2.legend(fontsize=8.5, loc="upper left")
+           subtitle="A two-sided clinic-only limiter flattens it to zero.")
+    ax2.legend(fontsize=8.5, loc="upper center", ncols=2, handlelength=3.4,
+               bbox_to_anchor=(0.5, -0.17))
     return _save(fig, "fig7_adaptive.png")
+
+
+# ---------------------------------------------------------------- figure 9
+
+def fig_delay():
+    rows = [r for r in _read("exp2_delay_sweep.csv") if r["defence"] != "v0 baseline"]
+    by_defence = defaultdict(list)
+    for r in rows:
+        by_defence[r["defence"]].append((float(r["delay_s"]), float(r["accepted_mean"])))
+
+    fig, ax = plt.subplots(figsize=(6.4, 4.0))
+    for (defence, color) in [("v1, window 64, no age check", SERIES[1]),
+                             ("v1, window 8, no age check", SERIES[0]),
+                             ("v1 + 250 ms age check", SERIES[2])]:
+        pts = sorted(by_defence.get(defence, []))
+        if not pts:
+            continue
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        ax.plot(xs, ys, lw=2, marker="o", ms=8, color=color, label=defence,
+                markeredgecolor=SURFACE, markeredgewidth=2, solid_capstyle="round")
+        # Direct label at the last point: aqua is below 3:1 on the surface.
+        ax.annotate(f"{ys[-1]:.0%}", (xs[-1], ys[-1]), textcoords="offset points",
+                    xytext=(8, 0), va="center", fontsize=8.5, color=INK, fontweight="bold")
+    ax.set_xscale("log")
+    ax.set_xticks([0.5, 2, 5, 10, 15])
+    ax.set_xticklabels(["0.5", "2", "5", "10", "15"])
+    ax.set_xlabel("time the suppressed command is held (s)")
+    ax.set_ylim(-0.06, 1.12)
+    ax.yaxis.set_major_formatter(PercentFormatter(xmax=1))
+    _style(ax, ylabel="released command accepted",
+           title="Suppress now, release later",
+           subtitle="The sequence window bounds staleness in frames, not seconds. v0 accepts 100% at every delay.")
+    ax.legend(fontsize=8.5, loc="center left")
+    return _save(fig, "fig9_delay.png")
 
 
 # ---------------------------------------------------------------- figure 8
@@ -415,6 +458,7 @@ def main():
         fig_replay_window(),
         fig_adaptive(),
         fig_key_lifecycle(),
+        fig_delay(),
     ]
 
 

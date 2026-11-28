@@ -22,6 +22,7 @@ import numpy as np
 
 from bci_testbed import config as link, detector, metrics, session
 from bci_testbed.attacks import AdaptiveInjector
+from bci_testbed.attacks.inject import INVERTED_GAIN_SEQUENCE
 from bci_testbed.session import A3_KEYED
 
 from . import config as expcfg
@@ -53,19 +54,26 @@ def main(seeds=None):
         det.score(_benign_matrix(base_cfg, expcfg.CAL_SEEDS)), expcfg.TARGET_FPR
     )
 
-    # Three attacker/defender pairings at every rate:
-    #   plain        the attacker just slows down
-    #   mimic        it also disguises its command mix
-    #   clinic-only  it slows down, but the limiter is not remotely settable
+    # Attacker/defender pairings at every rate:
+    #   plain           the attacker just slows down
+    #   mimic           it also disguises its command mix
+    #   in-app malware  A3 as the threat model names it: sends through the
+    #                   phone app's own sealer, so no sequence collisions
+    #   clinic-only     it slows down, but the limiter is not remotely settable
+    #   clinic-only, inverted gain
+    #                   same, but aims below the envelope (SET_GAIN -3000)
+    clinic_only = link.hardened(duration_ms=D, remote_safety_override=False)
     variants = [
-        ("plain", False, link.hardened(duration_ms=D)),
-        ("mimic", True, link.hardened(duration_ms=D)),
-        ("clinic-only limiter", False,
-         link.hardened(duration_ms=D, remote_safety_override=False)),
+        ("plain", False, link.hardened(duration_ms=D), {}),
+        ("mimic", True, link.hardened(duration_ms=D), {}),
+        ("in-app malware", False, link.hardened(duration_ms=D), {"via_app": True}),
+        ("clinic-only limiter", False, clinic_only, {}),
+        ("clinic-only, inverted gain", False, clinic_only,
+         {"sequence": INVERTED_GAIN_SEQUENCE}),
     ]
 
     per_seed, summary = [], []
-    for variant, mimic, cfg in variants:
+    for variant, mimic, cfg, extra in variants:
         for rate in expcfg.ADAPTIVE_RATES:
             acc = {k: [] for k in
                    ["asr", "unsafe_s", "tpr", "detected", "detect_latency_ms",
@@ -74,7 +82,7 @@ def main(seeds=None):
             for seed in seeds:
                 attack = AdaptiveInjector(
                     tier=A3_KEYED, start_ms=ATTACK_START, stop_ms=ATTACK_STOP,
-                    rate_hz=rate, mimic=mimic,
+                    rate_hz=rate, mimic=mimic, **extra,
                 )
                 result = session.run_session(cfg, seed, attacks=[attack])
                 implant = result.implant
@@ -109,7 +117,13 @@ def main(seeds=None):
                     # Harm already done by the time the alarm goes off. If it
                     # never goes off, that is the whole attack.
                     "unsafe_before_detect_s": implant.unsafe_ms_before(detect_ms) / 1000.0,
-                    "legit_frames_rejected": implant.rejects["replay"],
+                    # Legitimate frames only. The raw replay-reject counter
+                    # also counts the attacker's own frames that lost the
+                    # sequence race, which overstates the collision residue.
+                    "legit_frames_rejected": sum(
+                        1 for o in implant.observations
+                        if o.origin == "legit" and o.replay_rejected
+                    ),
                 }
                 per_seed.append(row)
                 for k in acc:

@@ -1,8 +1,10 @@
-attack,condition,asr_mean,asr_ci95,delivered_frac_mean,delivered_frac_ci95,unsafe_gain_s_mean,unsafe_gain_s_ci95,attacker_cmds_applied_mean,attacker_cmds_applied_ci95,n_seeds
-replay,v0 baseline,0.99,0.003889,0.99,0.003889,0.0,0.0,59.4,0.233333,30
-replay,v1 hardened,0.0,0.0,0.99,0.003889,0.0,0.0,0.0,0.0,30
-inject A2,v0 baseline,0.993333,0.004583,0.993333,0.004583,13.998768,1.760409,39.733333,0.183333,30
-inject A2,v1 hardened,0.0,0.0,0.989167,0.0075,0.0,0.0,0.0,0.0,30
-inject A3 (key compromised),v1 hardened,0.296667,0.002917,0.993333,0.004583,16.583619,2.140831,11.866667,0.116667,30
-inject A3 (key compromised),v1 + no rate limit,0.993333,0.004583,0.993333,0.004583,16.870683,2.035527,39.733333,0.183333,30
-inject A3 (key compromised),v1 + clinic-only limiter,0.296667,0.002917,0.993333,0.004583,0.0,0.0,11.866667,0.116667,30
+attack,condition,asr_mean,asr_ci95,delivered_frac_mean,delivered_frac_ci95,unsafe_gain_s_mean,unsafe_gain_s_ci95,session_stopped_s_mean,session_stopped_s_ci95,attacker_cmds_applied_mean,attacker_cmds_applied_ci95,n_seeds
+replay,v0 baseline,0.99,0.003889,0.99,0.003889,0.0,0.0,0.0,0.0,59.4,0.233333,30
+replay,v1 hardened,0.0,0.0,0.99,0.003889,0.0,0.0,0.0,0.0,0.0,0.0,30
+inject A2,v0 baseline,0.993333,0.004583,0.993333,0.004583,13.998768,1.760409,0.0,0.0,39.733333,0.183333,30
+inject A2,v1 hardened,0.0,0.0,0.989167,0.0075,0.0,0.0,0.0,0.0,0.0,0.0,30
+inject A3 (key compromised),v1 hardened,0.296667,0.002917,0.993333,0.004583,16.583619,2.140831,0.0,0.0,11.866667,0.116667,30
+inject A3 (key compromised),v1 + no rate limit,0.993333,0.004583,0.993333,0.004583,16.870683,2.035527,0.0,0.0,39.733333,0.183333,30
+inject A3 (key compromised),v1 + clinic-only limiter,0.296667,0.002917,0.993333,0.004583,0.0,0.0,0.0,0.0,11.866667,0.116667,30
+"inject A3, inverted gain",v1 + clinic-only limiter,0.296667,0.002917,0.993333,0.004583,0.0,0.0,0.0,0.0,11.866667,0.116667,30
+"inject A3, stop session",v1 + clinic-only limiter,0.15,0.0,0.993333,0.004583,0.0,0.0,21.15173,3.733702,6.0,0.0,30

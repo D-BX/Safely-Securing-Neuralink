@@ -13,7 +13,7 @@ SEEDS = list(range(30))
 #: make those windows score low, so the threshold lands too far down.
 TRAIN_SEEDS = list(range(100, 115))
 CAL_SEEDS = list(range(300, 315))
-TEST_SEEDS = list(range(200, 215))
+TEST_SEEDS = list(range(200, 230))
 
 WINDOW_MS = 500.0
 DURATION_MS = 60_000.0
@@ -40,3 +40,8 @@ TAG_LENGTHS = [16, 8]
 LOSS_SWEEP = [0.01, 0.10]
 REORDER_SWEEP = [0.0, 0.02, 0.10]
 WINDOW_SWEEP = [2, 8, 64]
+
+#: Swept in exp2's delay attack: how long a suppressed command is held
+#: before release. With ~5 Hz of keepalives a 64-frame window is ~12 s wide.
+DELAY_AFTER_MS = 10_000.0
+DELAY_SWEEP_MS = [500.0, 2_000.0, 5_000.0, 10_000.0, 15_000.0]

@@ -82,7 +82,7 @@ def main(seeds=None):
         acc = {k: [] for k in
                ["mj_per_min", "jam_mj_per_min", "battery_hours", "drain_ratio",
                 "time_to_safe_ms", "legit_cmds_during_jam", "latency_p95_ms",
-                "bogus_cmds_accepted", "unsafe_gain_s"]}
+                "bogus_cmds_accepted", "unsafe_gain_s", "session_stopped_s"]}
 
         for seed in seeds:
             attacks = make_attacks()
@@ -111,6 +111,9 @@ def main(seeds=None):
                     1 for c in implant.accepted_commands if c[3].startswith("attacker")
                 ),
                 "unsafe_gain_s": implant.unsafe_gain_ms / 1000.0,
+                # On v0 the flood's random bytes include STOP_SESSION and
+                # START_SESSION commands; the limiter cannot see this harm.
+                "session_stopped_s": implant.session_stopped_ms / 1000.0,
                 "rx_rejected": implant.rejects["auth"] + implant.rejects["malformed"],
                 "rx_skipped_by_backoff": implant.rejects["missed_rx"],
             }

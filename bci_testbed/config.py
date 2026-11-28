@@ -20,6 +20,11 @@ class LinkConfig:
     remote_safety_override: bool = True  # may SET_SAFETY_LIMITS disable the limiter over the air?
     revoke_at_ms: float = 0.0          # absolute time to revoke the bond; 0 = never
     rekey_interval_ms: float = 0.0     # periodic session rekey; 0 = never
+    # Refuse downlink frames older than this, by their authenticated sender
+    # timestamp. Closes the suppress-and-release (delay) attack that the
+    # sequence window alone admits. Worst benign latency is ~125 ms even
+    # with reordering, so 250 ms never rejects a legitimate frame.
+    max_cmd_age_ms: float = 250.0      # 0 = no age check
 
     # --- traffic ---
     active_hz: float = 50.0
@@ -53,6 +58,7 @@ def baseline(**overrides):
         watchdog_ms=0.0,
         rx_backoff=False,
         constant_rate=False,
+        max_cmd_age_ms=0.0,
     )
     cfg.update(overrides)
     return LinkConfig(**cfg)

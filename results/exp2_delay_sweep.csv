@@ -1,0 +1,21 @@
+defence,delay_s,accepted_mean,accepted_ci95,n_seeds
+v0 baseline,0.5,1.0,0.0,30
+v0 baseline,2.0,1.0,0.0,30
+v0 baseline,5.0,1.0,0.0,30
+v0 baseline,10.0,1.0,0.0,30
+v0 baseline,15.0,1.0,0.0,30
+"v1, window 64, no age check",0.5,1.0,0.0,30
+"v1, window 64, no age check",2.0,1.0,0.0,30
+"v1, window 64, no age check",5.0,1.0,0.0,30
+"v1, window 64, no age check",10.0,1.0,0.0,30
+"v1, window 64, no age check",15.0,0.0,0.0,30
+"v1, window 8, no age check",0.5,1.0,0.0,30
+"v1, window 8, no age check",2.0,0.0,0.0,30
+"v1, window 8, no age check",5.0,0.0,0.0,30
+"v1, window 8, no age check",10.0,0.0,0.0,30
+"v1, window 8, no age check",15.0,0.0,0.0,30
+v1 + 250 ms age check,0.5,0.0,0.0,30
+v1 + 250 ms age check,2.0,0.0,0.0,30
+v1 + 250 ms age check,5.0,0.0,0.0,30
+v1 + 250 ms age check,10.0,0.0,0.0,30
+v1 + 250 ms age check,15.0,0.0,0.0,30

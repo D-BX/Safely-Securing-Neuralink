@@ -54,9 +54,16 @@ received.
 
 **v1 — hardened.** OOB-confirmed pairing → X25519 → HKDF session key;
 per-frame AES-GCM with a truncatable tag; monotonic sequence numbers with a
-sliding anti-replay window; a per-command-class token bucket; a watchdog
+sliding anti-replay window; a 250 ms age check on each command's
+authenticated sender timestamp; a per-command-class token bucket; a watchdog
 that drops the device into SAFE mode when the link goes quiet; and RX
 duty-cycle backoff under a flood.
+
+Both designs clamp commanded gain to a safe envelope of 50–200 (the safe
+default is 100). The clamp is two-sided on purpose: below the floor the
+cursor freezes, and a negative gain runs it backwards. What varies between
+conditions is whether a command over the air can switch the clamp off
+(§4.2).
 
 Application payload is 20 bytes in both — the BLE default ATT MTU of 23
 minus the 3-byte ATT header. That matters: the v1 tag and counter do not fit
@@ -79,9 +86,9 @@ All results are 30 seeds per condition, mean ± 95% CI.
 
 | Condition | Content recovered | Trajectory r² | Click F1 | Activity inference AUC | Drain (mJ/min) |
 |---|---|---|---|---|---|
-| v0 baseline | 100% | 1.00 | 1.00 | **0.9999** | 19.1 |
-| v1 hardened | 0% | 0.00 | 0.00 | **0.9999** | 25.5 |
-| v1 + constant rate | 0% | 0.00 | 0.00 | **0.499** | 38.1 |
+| v0 baseline | 100% | 1.00 | 1.00 | **0.9999** | 19.2 |
+| v1 hardened | 0% | 0.00 | 0.00 | **0.9999** | 25.7 |
+| v1 + constant rate | 0% | 0.00 | 0.00 | **0.499** | 38.3 |
 
 Against v0 a passive listener reconstructs the cursor path exactly and
 recovers every click. Against v1 it gets nothing — no frame parses.
@@ -94,7 +101,7 @@ encryption. A classifier trained on sessions it had never seen reads patient
 activity off the traffic envelope essentially perfectly.
 
 Constant-rate padding closes the leak completely (AUC 0.499 — chance), and
-costs **49% more energy** (25.5 → 38.1 mJ/min). That is a real design
+costs **49% more energy** (25.7 → 38.3 mJ/min). That is a real design
 tradeoff on a battery nobody can replace without surgery, and it is not
 visible from a risk list.
 
@@ -102,18 +109,23 @@ visible from a risk list.
 
 ![Attack success](../figures/fig1_attack_success.png)
 
-| Attack | Condition | Acceptance rate | Time outside safe envelope |
-|---|---|---|---|
-| Replay | v0 baseline | 99.0% | — |
-| Replay | v1 hardened | **0.0%** | — |
-| Inject (A2, no key) | v0 baseline | 99.3% | 14.0 s |
-| Inject (A2, no key) | v1 hardened | **0.0%** | 0.0 s |
-| Inject (A3, key compromised) | v1 hardened | 29.7% | 16.6 s |
-| Inject (A3, key compromised) | v1, rate limiter off | **99.3%** | 16.9 s |
-| Inject (A3, key compromised) | v1 + clinic-only limiter | 29.7% | **0.0 s** |
+| Attack | Condition | Acceptance rate | Time outside safe envelope | Time without cursor control |
+|---|---|---|---|---|
+| Replay | v0 baseline | 99.0% | — | — |
+| Replay | v1 hardened | **0.0%** | — | — |
+| Inject (A2, no key) | v0 baseline | 99.3% | 14.0 s | — |
+| Inject (A2, no key) | v1 hardened | **0.0%** | 0.0 s | — |
+| Inject (A3, key compromised) | v1 hardened | 29.7% | 16.6 s | — |
+| Inject (A3, key compromised) | v1, rate limiter off | **99.3%** | 16.9 s | — |
+| Inject (A3, key compromised) | v1 + clinic-only limiter | 29.7% | **0.0 s** | — |
+| Inject (A3), inverted gain | v1 + clinic-only limiter | 29.7% | **0.0 s** | — |
+| Inject (A3), stop session | v1 + clinic-only limiter | 15.0% | 0.0 s | **21.2 s** |
 
 Against an attacker without the key, v1 is a wall: replay and injection both
-go to exactly zero, and the AEAD rejects every forged frame.
+go to exactly zero, and the AEAD rejects every forged frame. One caveat on
+the replay row: this replayer resends a frame the implant has already
+accepted, which the sequence window catches by construction. §4.6 covers the
+variant it does not catch.
 
 The A3 rows are the interesting ones. With the session key, every forged
 frame authenticates perfectly and the cryptography has no objection left to
@@ -125,12 +137,23 @@ repeats it against an attacker that slows down, and the token bucket stops
 helping entirely.
 
 And acceptance is the wrong thing to optimise anyway. The attacker's goal is
-to disable the safety limiter and then drive the gain past the safe ceiling.
-Making the limiter **clinic-settable only** leaves the acceptance rate
-unchanged at 29.7% but takes patient impact to **zero**: the attacker's
-commands are still accepted, and the ceiling clamps them anyway. That is the
+to disable the safety limiter and then drive the gain out of the safe
+envelope. Making the limiter **clinic-settable only** leaves the acceptance
+rate unchanged at 29.7% but takes unsafe time to **zero**: the attacker's
+commands are still accepted, and the limiter clamps them anyway. That is the
 single most effective control we measured against a fully compromised key,
 and it is not a cryptographic one.
+
+The clamp has to work at both ends. Aimed at the floor instead of the
+ceiling — `SET_GAIN −3000`, an inverted cursor at 30× speed — the same
+attack is held at 0.0 s only because the limiter also enforces a minimum. A
+ceiling alone would pass that command straight through.
+
+What the limiter cannot do is keep the patient in control. An attacker who
+sends `STOP_SESSION` never leaves the envelope and still takes the cursor
+away for **21.2 seconds** of the 40 that follow, until the app's next routine
+`START_SESSION` restores it. That is denial of control rather than unsafe
+actuation, and no limiter setting prevents it.
 
 ### 4.3 Availability: how the device fails
 
@@ -138,9 +161,9 @@ and it is not a cryptographic one.
 
 | Scenario | Condition | Drain during jam | vs. benign | Time to SAFE mode | Unsafe time |
 |---|---|---|---|---|---|
-| Jam | v0 baseline | 107.3 mJ/min | 6.1× | **never** | — |
+| Jam | v0 baseline | 109.7 mJ/min | 6.2× | **never** | — |
 | Jam | v1 hardened | 30.1 mJ/min | **1.3×** | 383 ms | — |
-| Jam | v1, backoff off | 144.1 mJ/min | 6.1× | 421 ms | — |
+| Jam | v1, backoff off | 144.1 mJ/min | 6.0× | 421 ms | — |
 | Inject → link outage | v0 baseline | — | — | **never** | **20.8 s** |
 | Inject → link outage | v1 hardened | — | — | 367 ms | **4.7 s** |
 
@@ -152,15 +175,17 @@ outage**. v1's watchdog bounds the same attack to 4.7 seconds, a 4.4×
 reduction.
 
 On battery, note which control is doing the work. v1 **without** duty-cycle
-backoff drains 144 mJ/min — *worse than the baseline's 107*, because every
+backoff drains 144 mJ/min — *worse than the baseline's 110*, because every
 forged frame it now has to receive is 41 bytes instead of 21. Hardening the
 protocol without also hardening the receive path makes the battery attack
 stronger. With backoff enabled the drain falls to 1.3× benign.
 
 One more baseline failure worth stating: during the jam, v0 accepted a mean
-of **92 of the jammer's random byte-strings as valid commands**. Its
-actuation state was under the attacker's control for the whole attack, not
-merely unavailable.
+of **92 of the jammer's random byte-strings as valid commands**. The
+two-sided limiter keeps the gain inside the envelope even so, but the random
+`STOP_SESSION`s among them cost the patient cursor control for **17.9 s per
+session** on average (±3.0 s). The baseline's actuation state was under the
+attacker's control for the whole attack, not merely unavailable.
 
 ### 4.4 Detection: catching a careless attacker
 
@@ -171,13 +196,13 @@ calibration and test seeds are disjoint.
 
 | Scenario | Detector | AUC | TPR @ 1% FPR | Benign FPR | Detection latency |
 |---|---|---|---|---|---|
-| Inject A3 (keyed) | z-score | 0.987 | **1.00** | 0.9% | 0 ms |
-| Inject A3 (keyed) | IsolationForest | 1.000 | 1.00 | 1.0% | 0 ms |
-| Uplink tamper A3 | z-score | 1.000 | **1.00** | 1.8% | 0 ms |
-| Uplink tamper A3 | IsolationForest | 1.000 | 1.00 | 0.9% | 0 ms |
-| Jam flood | z-score | 0.986 | **0.99** | 0.9% | 0 ms |
-| Jam flood | IsolationForest | 0.872 | **0.01** | 1.0% | 18,964 ms |
-| Inject A2 on v0 | z-score | 0.998 | **1.00** | 0.9% | 0 ms |
+| Inject A3 (keyed) | z-score | 0.988 | **1.00** | 0.8% | 0 ms |
+| Inject A3 (keyed) | IsolationForest | 1.000 | 1.00 | 0.9% | 0 ms |
+| Uplink tamper A3 | z-score | 1.000 | **1.00** | 1.7% | 0 ms |
+| Uplink tamper A3 | IsolationForest | 1.000 | 1.00 | 1.0% | 0 ms |
+| Jam flood | z-score | 0.986 | **0.98** | 0.8% | 0 ms |
+| Jam flood | IsolationForest | 0.874 | **0.01** | 0.9% | 17,103 ms |
+| Inject A2 on v0 | z-score | 0.998 | **1.00** | 0.8% | 0 ms |
 | Inject A2 on v0 | IsolationForest | 1.000 | 1.00 | 1.0% | 0 ms |
 
 At tier A3 the detector is the only thing left that can object, and it
@@ -191,7 +216,7 @@ survive it.
 The comparison we expected to lose, we won. The cheap detector — running
 medians and MADs over seven counters, which an implant MCU can afford —
 matches IsolationForest on three scenarios and **beats it outright on the
-jam flood**, where the forest detects 1% of attacked windows and takes 19
+jam flood**, where the forest detects 1% of attacked windows and takes 17
 seconds to raise its first alarm. The reason is instructive: authentication
 failures are *identically zero* in benign traffic, so a one-sided z-score on
 that counter saturates the instant a flood starts, while IsolationForest
@@ -207,21 +232,23 @@ here it is also better.
 
 | Variant | Wire bytes | Overhead | Seal / open | Crypto energy | Drain |
 |---|---|---|---|---|---|
-| v0 baseline | 21 B | — | — | — | 19.1 mJ/min |
-| v1, 16 B tag | 41 B | **+95.2%** | 5.45 / 6.48 µs | 0.118 µJ/frame | 25.5 mJ/min |
-| v1, 8 B tag | 33 B | +57.1% | 4.91 / 6.46 µs | 0.113 µJ/frame | **23.0 mJ/min** |
+| v0 baseline | 21 B | — | — | — | 19.2 mJ/min |
+| v1, 16 B tag | 41 B | **+95.2%** | 3.33 / 4.18 µs | 0.074 µJ/frame | 25.7 mJ/min |
+| v1, 8 B tag | 33 B | +57.1% | 3.33 / 4.19 µs | 0.075 µJ/frame | **23.2 mJ/min** |
 
 A full 16-byte GCM tag plus a 4-byte counter nearly doubles the frame. At 50
-frames per second that is 33% more energy for the whole communication
+frames per second that is 34% more energy for the whole communication
 subsystem.
 
-The cipher itself is irrelevant: crypto CPU is **0.118 µJ per frame against
-11.5 µJ of radio energy — about 1%**. Optimising the cipher would be wasted
-effort; shortening the tag would not. Truncating to 8 bytes recovers 2.5
-mJ/min, roughly a tenth of total drain, for a reduction in forgery
-resistance from 2⁻¹²⁸ to 2⁻⁶⁴ per attempt — still far beyond what an
-attacker rate-limited to a few hundred frames per second can reach.
-Command latency is unchanged (p95 5.59 ms in all three).
+The cipher itself is irrelevant: crypto CPU is **0.074 µJ per frame against
+11.5 µJ of radio energy — under 1%**. (Seal and open times are wall-clock
+measurements on a laptop CPU and will differ on an implant MCU; the ratio is
+what matters.) Optimising the cipher would be wasted effort; shortening the
+tag would not. Truncating to 8 bytes recovers 2.5 mJ/min, roughly a tenth of
+total drain, for a reduction in forgery resistance from 2⁻¹²⁸ to 2⁻⁶⁴ per
+attempt — still far beyond what an attacker rate-limited to a few hundred
+frames per second can reach. Command latency is unchanged (p95 5.74 ms in
+all three).
 
 ### 4.6 Sizing the anti-replay window
 
@@ -233,6 +260,31 @@ wider window: at 10% reordering a 2-frame window discards **9.1% of
 legitimate traffic**, while 8 frames discards none. So the window must
 exceed the worst-case reorder depth, but it does not need to be large; 8
 entries is enough, and 64 buys nothing.
+
+![Delay attack](../figures/fig9_delay.png)
+
+A large window also has a cost. It bounds how stale an accepted frame can be
+in *frames*, not in seconds. An attacker who jams a single command at the
+implant and transmits the captured copy later presents a frame that is
+authentic, unmodified and, as far as the window can tell, never seen. It is
+accepted for as long as it stays inside the window. No key is needed.
+
+| Defence | Held 0.5 s | 2 s | 5 s | 10 s | 15 s |
+|---|---|---|---|---|---|
+| v0 baseline | 100% | 100% | 100% | 100% | 100% |
+| v1, window 64, no age check | 100% | 100% | 100% | **100%** | 0% |
+| v1, window 8, no age check | **100%** | 0% | 0% | 0% | 0% |
+| v1 + 250 ms age check | **0%** | 0% | 0% | 0% | 0% |
+
+At 64 frames and ~5 Hz of keepalives the exposure is about 12 seconds; at 8
+frames it is under 2. Neither is zero. What closes it is checking *when* the
+frame was sent: every command already carries an authenticated sender
+timestamp, and refusing anything older than 250 ms rejects the released
+command at every delay tested. Across the full loss and reordering sweep
+above (180 benign sessions, 53,376 downlink frames) it refused none, because
+the worst legitimate latency is about 125 ms. The check
+costs no air time, provided the two endpoints share a time base, which the
+BLE connection event counter supplies.
 
 ### 4.7 The attacker slows down
 
@@ -247,46 +299,54 @@ benign traffic and then held fixed:
 
 | Rate | Frames sent | Acceptance | Unsafe time | Detected at all | Windows flagged | **Unsafe before any alarm** |
 |---|---|---|---|---|---|---|
-| 5 Hz | 150 | 23% | 30.1 s | 100% | 1.00 | **0.0 s** |
-| 2 Hz | 60 | 56% | 34.9 s | 100% | 0.06 | 5.1 s |
-| 1 Hz | 30 | 96% | 30.9 s | 100% | 0.06 | 9.2 s |
-| 0.5 Hz | 15 | **99.6%** | 24.7 s | 73% | 0.04 | **13.4 s** |
-| 0.25 Hz | 8 | 99% | 21.5 s | 60% | 0.03 | 13.3 s |
-| 0.1 Hz | 3 | 100% | 6.6 s | 53% | 0.04 | 5.0 s |
-| 0.05 Hz | 2 | 100% | 5.5 s | 53% | 0.07 | 3.4 s |
+| 5 Hz | 150 | 23% | 29.8 s | 100% | 1.00 | **0.0 s** |
+| 2 Hz | 60 | 55% | 34.3 s | 100% | 0.07 | 4.0 s |
+| 1 Hz | 30 | 95% | 29.8 s | 100% | 0.07 | 8.0 s |
+| 0.5 Hz | 15 | **99.3%** | 24.2 s | 83% | 0.06 | 10.8 s |
+| 0.25 Hz | 8 | 99% | 21.0 s | 67% | 0.06 | **12.2 s** |
+| 0.1 Hz | 3 | 100% | 5.9 s | 60% | 0.06 | 4.7 s |
+| 0.05 Hz | 2 | 100% | 5.4 s | 57% | 0.07 | 3.5 s |
 
 Both of the controls we credited above fail together. Acceptance climbs from
 23% to **effectively 100%** as the attacker slows — the token bucket refills faster than
 a patient attacker spends it, so below roughly 0.5 Hz it is not a control at
 all. And the detector's per-window flag rate collapses from 1.00 to
-0.03–0.07, because one injected command inside a 500 ms window is
+0.06–0.07, because one injected command inside a 500 ms window is
 indistinguishable from the real app sending one.
 
-The operational number is the last column. At the attacker's best rate the
-patient spends **13.4 seconds outside the safe envelope before any alarm
-fires**, and in 27% of sessions no alarm fires at all.
+The operational number is the last column. At the attacker's best rate,
+0.25 Hz, the patient spends **12.2 seconds outside the safe envelope before
+any alarm fires**, and in a third of sessions no alarm fires at all.
 
 What still works is the control that does not depend on noticing anything.
 The **clinic-only limiter** holds unsafe time at exactly **0.0 s at every
-rate tested** — the attacker's commands are still accepted, the ceiling
-clamps them anyway, and no detection is required.
+rate tested**, whether the attacker aims above the ceiling or below the
+floor (fig. 7, dashed). The attacker's commands are still accepted, the
+limiter clamps them anyway, and no detection is required.
 
 Two secondary findings. Mimicry — padding the attack with ordinary-looking
-commands — did not change detection at all (identical flag rates), because
-what little the detector catches comes from sequence-number collisions, not
-the command mix; and it *reduced* the attacker's own impact, since its cover
-commands keep resetting the gain to safe values. Second, injecting under a
-shared key is not free: each forged frame forces roughly one legitimate
-frame to be rejected, because the attacker must consume sequence numbers the
-real app was about to use. That residue is the one tripwire a keyed attacker
-cannot avoid, and sizing a detector around it rather than around traffic
-rate is the obvious follow-up.
+commands — did not change detection at all (identical flag rates), and it
+*reduced* the attacker's own impact, since its cover commands keep resetting
+the gain to safe values. The reason it doesn't help is that every alarm
+against a slow attacker came from a single counter, commands per window. It
+fires when an injected command happens to land in the same 500 ms window as
+one of the app's own, and mimicry does not change how often that happens.
 
-Attacker strategy was tuned rather than assumed. Sweeping the sequence jump,
-a jump of 1 collides with the app's next frame and loses the race (45%
-acceptance), while 2 and above all reach 97%; jumping further wastes
-sequence space and multiplies the footprint sevenfold. All results above use
-the attacker's optimum of 2.
+Second, sequence-number collisions are not a dependable tripwire. An
+attacker transmitting from its own radio with a copy of the key must take
+sequence numbers the real app was about to use, so each forged frame forces
+about one legitimate frame to be rejected (14.8 per session at 0.5 Hz).
+Malware inside the app, which is the A3 source the threat model actually
+names, sends through the app's own counter and causes **no collisions at
+all**. It was detected no less often (93% of sessions at 0.5 Hz, against 83%)
+because the command counter does not care which radio sent the frame. A
+detector built around collisions would never see it.
+
+Attacker strategy was tuned rather than assumed. For the radio attacker,
+sweeping the sequence jump: a jump of 1 collides with the app's next frame
+and loses the race (45% acceptance), while 2 and above all reach 97%;
+jumping further wastes sequence space and multiplies the footprint
+sevenfold. All radio-attacker results above use the optimum of 2.
 
 ### 4.8 Containing a stolen key
 
@@ -332,9 +392,9 @@ it — the column we could not have filled in at check-in.
 
 | Deck risk | Inherent (v0) | Residual (v1, full stack) | Evidence | What carries the residual risk |
 |---|---|---|---|---|
-| Wireless eavesdropping / MITM | **High** (C·I) | **Low** | §4.1, §4.2 | Metadata leak remains unless constant-rate padding is on, at +49% energy |
+| Wireless eavesdropping / MITM | **High** (C·I) | **Low** | §4.1, §4.2, §4.6 | Metadata leak remains unless constant-rate padding is on, at +49% energy. Suppress-and-release is closed only by the command age check |
 | Jamming / battery-drain DoS | **High** (A) | **Moderate** | §4.3 | Availability is not recoverable by design; SAFE mode bounds harm but the link is still gone |
-| Companion app compromise | **High** (C·I) | **Moderate** | §4.2, §4.4, §4.7, §4.8 | A patient attacker defeats both rate limiting and detection (§4.7). Residual rests almost entirely on the clinic-only limiter, which held at every rate. Containment after the fact costs the patient their device (§4.8). |
+| Companion app compromise | **High** (C·I·A) | **Moderate** | §4.2, §4.4, §4.7, §4.8 | A patient attacker defeats both rate limiting and detection (§4.7). Unsafe actuation rests almost entirely on the clinic-only, two-sided limiter, which held at every rate in both directions. It does nothing about denial of control: a keyed `STOP_SESSION` costs the patient 21 s of cursor (§4.2). Containment after the fact costs the patient their device (§4.8). |
 
 Note the revision. Before running §4.7 we would have rated companion-app
 compromise lower, on the strength of a 70% block rate from the token bucket
@@ -350,32 +410,39 @@ them and we do not claim anything about them.
 
 Ordered by measured benefit per unit of cost.
 
-1. **Make the safety limiter clinic-settable only.** Zero runtime cost, and
-   the only control that held tier-A3 patient impact at zero across *every*
-   attacker rate we tried (§4.2, §4.7). If one thing from this report gets
-   implemented, it should be this.
-2. **Add a watchdog with a defined SAFE state.** Bounds a stuck bad command
+1. **Make the safety limiter clinic-settable only, and clamp both ends.**
+   Zero runtime cost, and the only control that held tier-A3 unsafe time at
+   zero across *every* attacker rate we tried (§4.2, §4.7). The floor matters
+   as much as the ceiling: a ceiling alone passes `SET_GAIN −3000`. If one
+   thing from this report gets implemented, it should be this. It does not
+   stop a keyed attacker from stopping the session, so session control needs
+   the same treatment if denial of control is in scope.
+2. **Check command age, not just sequence freshness.** A 250 ms limit on
+   the authenticated sender timestamp closes suppress-and-release, an attack
+   that needs no key, at no air-time cost and without refusing a single
+   benign frame (§4.6).
+3. **Add a watchdog with a defined SAFE state.** Bounds a stuck bad command
    from a full outage to a few hundred milliseconds (§4.3).
-3. **Add RX duty-cycle backoff before adding AEAD.** Without it, hardening
+4. **Add RX duty-cycle backoff before adding AEAD.** Without it, hardening
    makes the battery attack *worse* than the baseline (§4.3).
-4. **Ship the cheap anomaly detector — but do not rely on it.** It is free
+5. **Ship the cheap anomaly detector — but do not rely on it.** It is free
    insurance against a careless attacker (100% at a 1% false-alarm budget)
    and it beats the ML baseline (§4.4). A patient one walks past it (§4.7).
-5. **Alarm on sequence-number collisions specifically.** A keyed attacker
-   must consume sequence numbers the real app was about to use, forcing
-   about one legitimate frame to be rejected per injected command. That
-   residue is unavoidable for the attacker and is a better detector input
-   than traffic rate (§4.7).
-6. **Rate-limit per command class**, but understand its scope: it cuts
+6. **Alarm on command rate, not on sequence collisions.** Collisions only
+   appear when the attacker transmits from its own radio. Malware inside the
+   app leaves none, and the plain command-rate counter caught both (§4.7).
+7. **Rate-limit per command class**, but understand its scope: it cuts
    acceptance from 99.3% to 29.7% against a fast attacker and does nothing
    below ~0.5 Hz (§4.2, §4.7).
-7. **Truncate the AEAD tag to 8 bytes.** ~10% of drain back for forgery
+8. **Truncate the AEAD tag to 8 bytes.** ~10% of drain back for forgery
    resistance that is still far beyond reach (§4.5).
-8. **Size the anti-replay window to 8**, not 64 (§4.6).
-9. **Treat constant-rate padding as a conscious decision, not a default.**
-   It is the only thing that closes the activity leak, and it costs 49%
-   energy (§4.1).
-10. **Decide the revocation policy before you need it.** Revoking a bond
+9. **Size the anti-replay window to 8**, not 64. It covers the worst
+   reordering we tested, and on its own it narrows suppress-and-release from
+   ~12 s to under 2 s (§4.6).
+10. **Treat constant-rate padding as a conscious decision, not a default.**
+    It is the only thing that closes the activity leak, and it costs 49%
+    energy (§4.1).
+11. **Decide the revocation policy before you need it.** Revoking a bond
     ends the attack and takes the patient offline until they re-pair
     (§4.8). Rekeying is free but only defeats a one-time key leak, not the
     phone malware the risk actually describes.
@@ -404,12 +471,25 @@ Ordered by measured benefit per unit of cost.
 - v1 leaks frame type and sequence number in cleartext by design (they are
   authenticated, not encrypted), which is what lets the replay attacker pick
   out command frames to capture.
+- BLE's connection events and channel hopping are not modelled. The jammer
+  hits every frame it wants to and the implant's receiver pays for every
+  forged frame on arrival. A real attacker has to follow the hop sequence
+  first (sniffable, but not free), so §4.3's flood figures are a strong-
+  attacker case.
+- The detector is not wired to any response. It scores windows; nothing in
+  the implant acts on an alarm. §4.8 models containment separately, with
+  revocation latency as a swept parameter.
+- The command age check (§4.6) assumes the endpoints share a time base to
+  within a few milliseconds. A BLE link has one in its connection event
+  counter; a transport without one would need a challenge-response instead.
+- Pairing itself is assumed sound. Downgrade to Just Works, KNOB-style key
+  shortening and MITM during re-pairing are not attacked here.
 
 ## 8. Reproducing
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest tests/ -q              # 64 tests
+.venv/bin/python -m pytest tests/ -q              # 97 tests
 .venv/bin/python -m experiments.run_all --seeds 30
 ```
 

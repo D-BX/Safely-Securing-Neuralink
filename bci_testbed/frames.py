@@ -71,6 +71,16 @@ def pack_command(cmd_class, arg, t_ms):
     return _pad(_COMMAND.pack(int(cmd_class), int(arg), int(t_ms)))
 
 
+#: Downlink frame types that carry a sender timestamp in the command layout:
+#: commands, and the app's keepalives (sent as ACK frames).
+TIMESTAMPED_DOWNLINK = frozenset({FrameType.CMD, FrameType.ACK})
+
+
+def command_timestamp(payload):
+    """Sender timestamp of a command-layout payload, without validating the class."""
+    return _COMMAND.unpack_from(payload, 0)[2]
+
+
 def unpack_command(payload):
     cls, arg, t_ms = _COMMAND.unpack_from(payload, 0)
     return CommandClass(cls), arg, t_ms

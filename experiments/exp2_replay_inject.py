@@ -16,7 +16,8 @@ link is the actual design problem.
 """
 
 from bci_testbed import config as link, metrics, session
-from bci_testbed.attacks import Injector, Replayer
+from bci_testbed.attacks import DelayAttacker, Injector, Replayer
+from bci_testbed.attacks.inject import INVERTED_GAIN_SEQUENCE, STOP_SESSION_SEQUENCE
 from bci_testbed.session import A2_ACTIVE, A3_KEYED
 
 from . import config as expcfg
@@ -43,6 +44,17 @@ def _conditions():
         ("inject A3 (key compromised)", "v1 + clinic-only limiter",
          link.hardened(duration_ms=D, remote_safety_override=False),
          lambda: Injector(tier=A3_KEYED, **expcfg.INJECT)),
+        # The same keyed attacker aimed at the floor of the envelope. A
+        # ceiling-only limiter passes SET_GAIN -3000 untouched; the
+        # two-sided one clamps it like any other out-of-range request.
+        ("inject A3, inverted gain", "v1 + clinic-only limiter",
+         link.hardened(duration_ms=D, remote_safety_override=False),
+         lambda: Injector(tier=A3_KEYED, sequence=INVERTED_GAIN_SEQUENCE, **expcfg.INJECT)),
+        # Denial of control. No limiter setting stops this; it is the harm
+        # the clinic-only limiter leaves on the table.
+        ("inject A3, stop session", "v1 + clinic-only limiter",
+         link.hardened(duration_ms=D, remote_safety_override=False),
+         lambda: Injector(tier=A3_KEYED, sequence=STOP_SESSION_SEQUENCE, **expcfg.INJECT)),
     ]
 
 
@@ -52,7 +64,8 @@ def main(seeds=None):
 
     for attack_name, cond_name, cfg, make_attack in _conditions():
         acc = {k: [] for k in
-               ["asr", "delivered_frac", "unsafe_gain_s", "attacker_cmds_applied"]}
+               ["asr", "delivered_frac", "unsafe_gain_s", "session_stopped_s",
+                "attacker_cmds_applied"]}
 
         for seed in seeds:
             attack = make_attack()
@@ -68,6 +81,7 @@ def main(seeds=None):
                 "asr": metrics.attack_success_rate(implant, attempts),
                 "delivered_frac": (metrics.delivered_attacker_frames(implant) / attempts) if attempts else 0.0,
                 "unsafe_gain_s": implant.unsafe_gain_ms / 1000.0,
+                "session_stopped_s": implant.session_stopped_ms / 1000.0,
                 "attacker_cmds_applied": sum(
                     1 for c in implant.accepted_commands if c[3].startswith("attacker")
                 ),
@@ -86,7 +100,48 @@ def main(seeds=None):
 
     sweep = _loss_sweep(seeds)
     write_csv("exp2_replay_window_sweep.csv", sweep)
+
+    delay = _delay_sweep(seeds)
+    write_csv("exp2_delay_sweep.csv", delay)
     return summary, sweep
+
+
+def _delay_defences():
+    return [
+        ("v0 baseline", link.baseline(duration_ms=D)),
+        ("v1, window 64, no age check", link.hardened(duration_ms=D, max_cmd_age_ms=0.0)),
+        ("v1, window 8, no age check",
+         link.hardened(duration_ms=D, max_cmd_age_ms=0.0, replay_window=8)),
+        ("v1 + 250 ms age check", link.hardened(duration_ms=D)),
+    ]
+
+
+def _delay_sweep(seeds):
+    """Suppress one legitimate command and release it `delay` seconds later.
+
+    The replay attack above resends a frame the implant already accepted,
+    which the sequence window catches by construction. This one keeps the
+    original from ever arriving, so the released copy is unseen and is
+    accepted for as long as it stays inside the window. The window bounds
+    the exposure in *frames*; only an age check bounds it in *time*.
+    """
+    rows = []
+    for defence, cfg in _delay_defences():
+        for delay_ms in expcfg.DELAY_SWEEP_MS:
+            accepted = []
+            for seed in seeds:
+                attack = DelayAttacker(after_ms=expcfg.DELAY_AFTER_MS, delay_ms=delay_ms)
+                result = session.run_session(cfg, seed, attacks=[attack])
+                accepted.append(metrics.attack_success_rate(result.implant, attack.released))
+            mean, ci = metrics.mean_ci95(accepted)
+            rows.append({
+                "defence": defence,
+                "delay_s": delay_ms / 1000.0,
+                "accepted_mean": round(mean, 6),
+                "accepted_ci95": round(ci, 6),
+                "n_seeds": len(seeds),
+            })
+    return rows
 
 
 def _loss_sweep(seeds):

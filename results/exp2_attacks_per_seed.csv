@@ -1,211 +1,271 @@
-attack,condition,seed,attempts,asr,delivered_frac,unsafe_gain_s,attacker_cmds_applied,rate_limited,auth_rejected,replay_rejected
-replay,v0 baseline,0,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,1,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,2,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,3,60,0.9666666666666667,0.9666666666666667,0.0,58,0,0,0
-replay,v0 baseline,4,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,5,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,6,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,7,60,0.9666666666666667,0.9666666666666667,0.0,58,0,0,0
-replay,v0 baseline,8,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,9,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,10,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,11,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,12,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,13,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,14,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,15,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,16,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,17,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,18,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,19,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,20,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,21,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,22,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,23,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,24,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,25,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,26,60,0.9833333333333333,0.9833333333333333,0.0,59,0,0,0
-replay,v0 baseline,27,60,0.9666666666666667,0.9666666666666667,0.0,58,0,0,0
-replay,v0 baseline,28,60,1.0,1.0,0.0,60,0,0,0
-replay,v0 baseline,29,60,1.0,1.0,0.0,60,0,0,0
-replay,v1 hardened,0,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,1,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,2,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,3,60,0.0,0.9666666666666667,0.0,0,0,0,58
-replay,v1 hardened,4,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,5,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,6,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,7,60,0.0,0.9666666666666667,0.0,0,0,0,58
-replay,v1 hardened,8,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,9,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,10,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,11,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,12,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,13,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,14,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,15,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,16,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,17,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,18,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,19,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,20,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,21,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,22,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,23,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,24,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,25,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,26,60,0.0,0.9833333333333333,0.0,0,0,0,59
-replay,v1 hardened,27,60,0.0,0.9666666666666667,0.0,0,0,0,58
-replay,v1 hardened,28,60,0.0,1.0,0.0,0,0,0,60
-replay,v1 hardened,29,60,0.0,1.0,0.0,0,0,0,60
-inject A2,v0 baseline,0,40,1.0,1.0,25.119480893297077,40,0,0,0
-inject A2,v0 baseline,1,40,1.0,1.0,14.177113695644913,40,0,0,0
-inject A2,v0 baseline,2,40,1.0,1.0,14.551343331921547,40,0,0,0
-inject A2,v0 baseline,3,40,0.95,0.95,12.414072544516667,38,0,0,0
-inject A2,v0 baseline,4,40,1.0,1.0,11.836973023224495,40,0,0,0
-inject A2,v0 baseline,5,40,0.975,0.975,15.79942637861009,39,0,0,0
-inject A2,v0 baseline,6,40,1.0,1.0,16.48832251593849,40,0,0,0
-inject A2,v0 baseline,7,40,1.0,1.0,8.642424916508865,40,0,0,0
-inject A2,v0 baseline,8,40,1.0,1.0,21.692848610088173,40,0,0,0
-inject A2,v0 baseline,9,40,1.0,1.0,9.72229057609227,40,0,0,0
-inject A2,v0 baseline,10,40,1.0,1.0,19.241097851336797,40,0,0,0
-inject A2,v0 baseline,11,40,1.0,1.0,8.05813709596929,40,0,0,0
-inject A2,v0 baseline,12,40,0.975,0.975,16.257773793737925,39,0,0,0
-inject A2,v0 baseline,13,40,0.975,0.975,9.995361012812005,39,0,0,0
-inject A2,v0 baseline,14,40,1.0,1.0,8.121790751052751,40,0,0,0
-inject A2,v0 baseline,15,40,1.0,1.0,13.28076155241839,40,0,0,0
-inject A2,v0 baseline,16,40,1.0,1.0,18.710611195405576,40,0,0,0
-inject A2,v0 baseline,17,40,1.0,1.0,19.90554085636636,40,0,0,0
-inject A2,v0 baseline,18,40,1.0,1.0,8.444993848324895,40,0,0,0
-inject A2,v0 baseline,19,40,1.0,1.0,11.463135039093505,40,0,0,0
-inject A2,v0 baseline,20,40,0.975,0.975,12.403380959157635,39,0,0,0
-inject A2,v0 baseline,21,40,0.975,0.975,13.837849952129844,39,0,0,0
-inject A2,v0 baseline,22,40,1.0,1.0,17.681443817557266,40,0,0,0
-inject A2,v0 baseline,23,40,1.0,1.0,25.845997569323117,40,0,0,0
-inject A2,v0 baseline,24,40,1.0,1.0,17.61042986854971,40,0,0,0
-inject A2,v0 baseline,25,40,1.0,1.0,9.249055692572787,40,0,0,0
-inject A2,v0 baseline,26,40,1.0,1.0,11.313848189187949,40,0,0,0
-inject A2,v0 baseline,27,40,0.975,0.975,9.44232709419194,39,0,0,0
-inject A2,v0 baseline,28,40,1.0,1.0,10.95993260914263,40,0,0,0
-inject A2,v0 baseline,29,40,1.0,1.0,7.695278736424799,40,0,0,0
-inject A2,v1 hardened,0,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,1,40,0.0,0.975,0.0,0,0,39,0
-inject A2,v1 hardened,2,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,3,40,0.0,0.975,0.0,0,0,39,0
-inject A2,v1 hardened,4,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,5,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,6,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,7,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,8,40,0.0,0.975,0.0,0,0,39,0
-inject A2,v1 hardened,9,40,0.0,0.975,0.0,0,0,39,0
-inject A2,v1 hardened,10,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,11,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,12,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,13,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,14,40,0.0,0.975,0.0,0,0,39,0
-inject A2,v1 hardened,15,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,16,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,17,40,0.0,0.975,0.0,0,0,39,0
-inject A2,v1 hardened,18,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,19,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,20,40,0.0,0.975,0.0,0,0,39,0
-inject A2,v1 hardened,21,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,22,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,23,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,24,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,25,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,26,40,0.0,0.9,0.0,0,0,36,0
-inject A2,v1 hardened,27,40,0.0,0.95,0.0,0,0,38,0
-inject A2,v1 hardened,28,40,0.0,1.0,0.0,0,0,40,0
-inject A2,v1 hardened,29,40,0.0,1.0,0.0,0,0,40,0
-inject A3 (key compromised),v1 hardened,0,40,0.3,1.0,8.922245384014525,12,29,0,39
-inject A3 (key compromised),v1 hardened,1,40,0.3,1.0,25.574663267889157,12,28,0,40
-inject A3 (key compromised),v1 hardened,2,40,0.3,1.0,15.933741072652014,12,28,0,39
-inject A3 (key compromised),v1 hardened,3,40,0.3,0.95,12.863508696564498,12,27,0,38
-inject A3 (key compromised),v1 hardened,4,40,0.3,1.0,11.913141598725044,12,29,0,40
-inject A3 (key compromised),v1 hardened,5,40,0.3,0.975,11.54563405449221,12,27,0,39
-inject A3 (key compromised),v1 hardened,6,40,0.3,1.0,16.488663231060528,12,28,0,40
-inject A3 (key compromised),v1 hardened,7,40,0.275,1.0,8.64194735055535,11,29,0,40
-inject A3 (key compromised),v1 hardened,8,40,0.3,1.0,21.917255999973715,12,29,0,39
-inject A3 (key compromised),v1 hardened,9,40,0.275,1.0,6.087791526494395,11,29,0,39
-inject A3 (key compromised),v1 hardened,10,40,0.3,1.0,19.23991773568879,12,28,0,40
-inject A3 (key compromised),v1 hardened,11,40,0.3,1.0,24.358086821034025,12,28,0,40
-inject A3 (key compromised),v1 hardened,12,40,0.3,0.975,16.510439375833965,12,28,0,39
-inject A3 (key compromised),v1 hardened,13,40,0.275,0.975,8.371448517059635,11,28,0,39
-inject A3 (key compromised),v1 hardened,14,40,0.3,1.0,14.47432683050018,12,29,0,39
-inject A3 (key compromised),v1 hardened,15,40,0.3,1.0,26.06227461521891,12,29,0,40
-inject A3 (key compromised),v1 hardened,16,40,0.3,1.0,19.322255056397363,12,30,0,40
-inject A3 (key compromised),v1 hardened,17,40,0.3,1.0,14.92088025403387,12,28,0,39
-inject A3 (key compromised),v1 hardened,18,40,0.3,1.0,21.09924916846849,12,28,0,39
-inject A3 (key compromised),v1 hardened,19,40,0.3,1.0,11.93240079038368,12,29,0,40
-inject A3 (key compromised),v1 hardened,20,40,0.3,0.975,12.478668557657166,12,27,0,39
-inject A3 (key compromised),v1 hardened,21,40,0.3,0.975,14.13083956038054,12,28,0,39
-inject A3 (key compromised),v1 hardened,22,40,0.3,1.0,17.829008912438923,12,28,0,40
-inject A3 (key compromised),v1 hardened,23,40,0.3,1.0,26.429359443522333,12,29,0,40
-inject A3 (key compromised),v1 hardened,24,40,0.3,1.0,14.921795387146878,12,29,0,40
-inject A3 (key compromised),v1 hardened,25,40,0.275,1.0,21.946009568368666,11,29,0,39
-inject A3 (key compromised),v1 hardened,26,40,0.3,1.0,12.796157058765344,12,29,0,40
-inject A3 (key compromised),v1 hardened,27,40,0.3,0.975,31.30293180196622,12,27,0,39
-inject A3 (key compromised),v1 hardened,28,40,0.3,1.0,10.959111770030406,12,28,0,40
-inject A3 (key compromised),v1 hardened,29,40,0.3,1.0,18.534829027692563,12,29,0,40
-inject A3 (key compromised),v1 + no rate limit,0,40,1.0,1.0,25.026022571777286,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,1,40,1.0,1.0,25.576779802251576,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,2,40,1.0,1.0,15.934187576089014,40,0,0,39
-inject A3 (key compromised),v1 + no rate limit,3,40,0.95,0.95,12.537054319223222,38,0,0,37
-inject A3 (key compromised),v1 + no rate limit,4,40,1.0,1.0,11.838310773665217,40,0,0,39
-inject A3 (key compromised),v1 + no rate limit,5,40,0.975,0.975,15.79942637861009,39,0,0,39
-inject A3 (key compromised),v1 + no rate limit,6,40,1.0,1.0,13.420043547240107,40,0,0,39
-inject A3 (key compromised),v1 + no rate limit,7,40,1.0,1.0,8.64052246438511,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,8,40,1.0,1.0,21.692848610088173,40,0,0,38
-inject A3 (key compromised),v1 + no rate limit,9,40,1.0,1.0,9.722632731454286,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,10,40,1.0,1.0,19.241097851336797,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,11,40,1.0,1.0,14.421550457630346,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,12,40,0.975,0.975,9.915699432398938,39,0,0,39
-inject A3 (key compromised),v1 + no rate limit,13,40,0.975,0.975,10.370786665029664,39,0,0,39
-inject A3 (key compromised),v1 + no rate limit,14,40,1.0,1.0,14.375366584764725,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,15,40,1.0,1.0,25.852516243183175,40,0,0,39
-inject A3 (key compromised),v1 + no rate limit,16,40,1.0,1.0,11.560975577379617,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,17,40,1.0,1.0,19.906031199020397,40,0,0,39
-inject A3 (key compromised),v1 + no rate limit,18,40,1.0,1.0,21.099904960891795,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,19,40,1.0,1.0,11.753815020896887,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,20,40,0.975,0.975,12.47843696087637,39,0,0,39
-inject A3 (key compromised),v1 + no rate limit,21,40,0.975,0.975,13.92422460197235,39,0,0,38
-inject A3 (key compromised),v1 + no rate limit,22,40,1.0,1.0,17.831465489585522,40,0,0,39
-inject A3 (key compromised),v1 + no rate limit,23,40,1.0,1.0,26.240804807913133,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,24,40,1.0,1.0,17.61016893015648,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,25,40,1.0,1.0,21.946352130373008,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,26,40,1.0,1.0,16.858528546500015,40,0,0,39
-inject A3 (key compromised),v1 + no rate limit,27,40,0.975,0.975,31.303212985841533,39,0,0,39
-inject A3 (key compromised),v1 + no rate limit,28,40,1.0,1.0,10.95993260914263,40,0,0,40
-inject A3 (key compromised),v1 + no rate limit,29,40,1.0,1.0,18.281792305633537,40,0,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,0,40,0.3,1.0,0.0,12,29,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,1,40,0.3,1.0,0.0,12,28,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,2,40,0.3,1.0,0.0,12,28,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,3,40,0.3,0.95,0.0,12,27,0,38
-inject A3 (key compromised),v1 + clinic-only limiter,4,40,0.3,1.0,0.0,12,29,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,5,40,0.3,0.975,0.0,12,27,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,6,40,0.3,1.0,0.0,12,28,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,7,40,0.275,1.0,0.0,11,29,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,8,40,0.3,1.0,0.0,12,29,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,9,40,0.275,1.0,0.0,11,29,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,10,40,0.3,1.0,0.0,12,28,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,11,40,0.3,1.0,0.0,12,28,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,12,40,0.3,0.975,0.0,12,28,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,13,40,0.275,0.975,0.0,11,28,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,14,40,0.3,1.0,0.0,12,29,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,15,40,0.3,1.0,0.0,12,29,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,16,40,0.3,1.0,0.0,12,30,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,17,40,0.3,1.0,0.0,12,28,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,18,40,0.3,1.0,0.0,12,28,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,19,40,0.3,1.0,0.0,12,29,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,20,40,0.3,0.975,0.0,12,27,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,21,40,0.3,0.975,0.0,12,28,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,22,40,0.3,1.0,0.0,12,28,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,23,40,0.3,1.0,0.0,12,29,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,24,40,0.3,1.0,0.0,12,29,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,25,40,0.275,1.0,0.0,11,29,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,26,40,0.3,1.0,0.0,12,29,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,27,40,0.3,0.975,0.0,12,27,0,39
-inject A3 (key compromised),v1 + clinic-only limiter,28,40,0.3,1.0,0.0,12,28,0,40
-inject A3 (key compromised),v1 + clinic-only limiter,29,40,0.3,1.0,0.0,12,29,0,40
+attack,condition,seed,attempts,asr,delivered_frac,unsafe_gain_s,session_stopped_s,attacker_cmds_applied,rate_limited,auth_rejected,replay_rejected
+replay,v0 baseline,0,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,1,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,2,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,3,60,0.9666666666666667,0.9666666666666667,0.0,0.0,58,0,0,0
+replay,v0 baseline,4,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,5,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,6,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,7,60,0.9666666666666667,0.9666666666666667,0.0,0.0,58,0,0,0
+replay,v0 baseline,8,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,9,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,10,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,11,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,12,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,13,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,14,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,15,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,16,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,17,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,18,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,19,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,20,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,21,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,22,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,23,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,24,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,25,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,26,60,0.9833333333333333,0.9833333333333333,0.0,0.0,59,0,0,0
+replay,v0 baseline,27,60,0.9666666666666667,0.9666666666666667,0.0,0.0,58,0,0,0
+replay,v0 baseline,28,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v0 baseline,29,60,1.0,1.0,0.0,0.0,60,0,0,0
+replay,v1 hardened,0,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,1,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,2,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,3,60,0.0,0.9666666666666667,0.0,0.0,0,0,0,58
+replay,v1 hardened,4,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,5,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,6,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,7,60,0.0,0.9666666666666667,0.0,0.0,0,0,0,58
+replay,v1 hardened,8,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,9,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,10,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,11,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,12,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,13,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,14,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,15,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,16,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,17,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,18,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,19,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,20,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,21,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,22,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,23,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,24,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,25,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,26,60,0.0,0.9833333333333333,0.0,0.0,0,0,0,59
+replay,v1 hardened,27,60,0.0,0.9666666666666667,0.0,0.0,0,0,0,58
+replay,v1 hardened,28,60,0.0,1.0,0.0,0.0,0,0,0,60
+replay,v1 hardened,29,60,0.0,1.0,0.0,0.0,0,0,0,60
+inject A2,v0 baseline,0,40,1.0,1.0,25.119480893297077,0.0,40,0,0,0
+inject A2,v0 baseline,1,40,1.0,1.0,14.177113695644913,0.0,40,0,0,0
+inject A2,v0 baseline,2,40,1.0,1.0,14.551343331921547,0.0,40,0,0,0
+inject A2,v0 baseline,3,40,0.95,0.95,12.414072544516667,0.0,38,0,0,0
+inject A2,v0 baseline,4,40,1.0,1.0,11.836973023224495,0.0,40,0,0,0
+inject A2,v0 baseline,5,40,0.975,0.975,15.79942637861009,0.0,39,0,0,0
+inject A2,v0 baseline,6,40,1.0,1.0,16.48832251593849,0.0,40,0,0,0
+inject A2,v0 baseline,7,40,1.0,1.0,8.642424916508865,0.0,40,0,0,0
+inject A2,v0 baseline,8,40,1.0,1.0,21.692848610088173,0.0,40,0,0,0
+inject A2,v0 baseline,9,40,1.0,1.0,9.72229057609227,0.0,40,0,0,0
+inject A2,v0 baseline,10,40,1.0,1.0,19.241097851336797,0.0,40,0,0,0
+inject A2,v0 baseline,11,40,1.0,1.0,8.05813709596929,0.0,40,0,0,0
+inject A2,v0 baseline,12,40,0.975,0.975,16.257773793737925,0.0,39,0,0,0
+inject A2,v0 baseline,13,40,0.975,0.975,9.995361012812005,0.0,39,0,0,0
+inject A2,v0 baseline,14,40,1.0,1.0,8.121790751052751,0.0,40,0,0,0
+inject A2,v0 baseline,15,40,1.0,1.0,13.28076155241839,0.0,40,0,0,0
+inject A2,v0 baseline,16,40,1.0,1.0,18.710611195405576,0.0,40,0,0,0
+inject A2,v0 baseline,17,40,1.0,1.0,19.90554085636636,0.0,40,0,0,0
+inject A2,v0 baseline,18,40,1.0,1.0,8.444993848324895,0.0,40,0,0,0
+inject A2,v0 baseline,19,40,1.0,1.0,11.463135039093505,0.0,40,0,0,0
+inject A2,v0 baseline,20,40,0.975,0.975,12.403380959157635,0.0,39,0,0,0
+inject A2,v0 baseline,21,40,0.975,0.975,13.837849952129844,0.0,39,0,0,0
+inject A2,v0 baseline,22,40,1.0,1.0,17.681443817557266,0.0,40,0,0,0
+inject A2,v0 baseline,23,40,1.0,1.0,25.845997569323117,0.0,40,0,0,0
+inject A2,v0 baseline,24,40,1.0,1.0,17.61042986854971,0.0,40,0,0,0
+inject A2,v0 baseline,25,40,1.0,1.0,9.249055692572787,0.0,40,0,0,0
+inject A2,v0 baseline,26,40,1.0,1.0,11.313848189187949,0.0,40,0,0,0
+inject A2,v0 baseline,27,40,0.975,0.975,9.44232709419194,0.0,39,0,0,0
+inject A2,v0 baseline,28,40,1.0,1.0,10.95993260914263,0.0,40,0,0,0
+inject A2,v0 baseline,29,40,1.0,1.0,7.695278736424799,0.0,40,0,0,0
+inject A2,v1 hardened,0,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,1,40,0.0,0.975,0.0,0.0,0,0,39,0
+inject A2,v1 hardened,2,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,3,40,0.0,0.975,0.0,0.0,0,0,39,0
+inject A2,v1 hardened,4,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,5,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,6,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,7,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,8,40,0.0,0.975,0.0,0.0,0,0,39,0
+inject A2,v1 hardened,9,40,0.0,0.975,0.0,0.0,0,0,39,0
+inject A2,v1 hardened,10,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,11,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,12,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,13,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,14,40,0.0,0.975,0.0,0.0,0,0,39,0
+inject A2,v1 hardened,15,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,16,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,17,40,0.0,0.975,0.0,0.0,0,0,39,0
+inject A2,v1 hardened,18,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,19,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,20,40,0.0,0.975,0.0,0.0,0,0,39,0
+inject A2,v1 hardened,21,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,22,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,23,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,24,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,25,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,26,40,0.0,0.9,0.0,0.0,0,0,36,0
+inject A2,v1 hardened,27,40,0.0,0.95,0.0,0.0,0,0,38,0
+inject A2,v1 hardened,28,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A2,v1 hardened,29,40,0.0,1.0,0.0,0.0,0,0,40,0
+inject A3 (key compromised),v1 hardened,0,40,0.3,1.0,8.922245384014525,0.0,12,29,0,39
+inject A3 (key compromised),v1 hardened,1,40,0.3,1.0,25.574663267889157,0.0,12,28,0,40
+inject A3 (key compromised),v1 hardened,2,40,0.3,1.0,15.933741072652014,0.0,12,28,0,39
+inject A3 (key compromised),v1 hardened,3,40,0.3,0.95,12.863508696564498,0.0,12,27,0,38
+inject A3 (key compromised),v1 hardened,4,40,0.3,1.0,11.913141598725044,0.0,12,29,0,40
+inject A3 (key compromised),v1 hardened,5,40,0.3,0.975,11.54563405449221,0.0,12,27,0,39
+inject A3 (key compromised),v1 hardened,6,40,0.3,1.0,16.488663231060528,0.0,12,28,0,40
+inject A3 (key compromised),v1 hardened,7,40,0.275,1.0,8.64194735055535,0.0,11,29,0,40
+inject A3 (key compromised),v1 hardened,8,40,0.3,1.0,21.917255999973715,0.0,12,29,0,39
+inject A3 (key compromised),v1 hardened,9,40,0.275,1.0,6.087791526494395,0.0,11,29,0,39
+inject A3 (key compromised),v1 hardened,10,40,0.3,1.0,19.23991773568879,0.0,12,28,0,40
+inject A3 (key compromised),v1 hardened,11,40,0.3,1.0,24.358086821034025,0.0,12,28,0,40
+inject A3 (key compromised),v1 hardened,12,40,0.3,0.975,16.510439375833965,0.0,12,28,0,39
+inject A3 (key compromised),v1 hardened,13,40,0.275,0.975,8.371448517059635,0.0,11,28,0,39
+inject A3 (key compromised),v1 hardened,14,40,0.3,1.0,14.47432683050018,0.0,12,29,0,39
+inject A3 (key compromised),v1 hardened,15,40,0.3,1.0,26.06227461521891,0.0,12,29,0,40
+inject A3 (key compromised),v1 hardened,16,40,0.3,1.0,19.322255056397363,0.0,12,30,0,40
+inject A3 (key compromised),v1 hardened,17,40,0.3,1.0,14.92088025403387,0.0,12,28,0,39
+inject A3 (key compromised),v1 hardened,18,40,0.3,1.0,21.09924916846849,0.0,12,28,0,39
+inject A3 (key compromised),v1 hardened,19,40,0.3,1.0,11.93240079038368,0.0,12,29,0,40
+inject A3 (key compromised),v1 hardened,20,40,0.3,0.975,12.478668557657166,0.0,12,27,0,39
+inject A3 (key compromised),v1 hardened,21,40,0.3,0.975,14.13083956038054,0.0,12,28,0,39
+inject A3 (key compromised),v1 hardened,22,40,0.3,1.0,17.829008912438923,0.0,12,28,0,40
+inject A3 (key compromised),v1 hardened,23,40,0.3,1.0,26.429359443522333,0.0,12,29,0,40
+inject A3 (key compromised),v1 hardened,24,40,0.3,1.0,14.921795387146878,0.0,12,29,0,40
+inject A3 (key compromised),v1 hardened,25,40,0.275,1.0,21.946009568368666,0.0,11,29,0,39
+inject A3 (key compromised),v1 hardened,26,40,0.3,1.0,12.796157058765344,0.0,12,29,0,40
+inject A3 (key compromised),v1 hardened,27,40,0.3,0.975,31.30293180196622,0.0,12,27,0,39
+inject A3 (key compromised),v1 hardened,28,40,0.3,1.0,10.959111770030406,0.0,12,28,0,40
+inject A3 (key compromised),v1 hardened,29,40,0.3,1.0,18.534829027692563,0.0,12,29,0,40
+inject A3 (key compromised),v1 + no rate limit,0,40,1.0,1.0,25.026022571777286,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,1,40,1.0,1.0,25.576779802251576,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,2,40,1.0,1.0,15.934187576089014,0.0,40,0,0,39
+inject A3 (key compromised),v1 + no rate limit,3,40,0.95,0.95,12.537054319223222,0.0,38,0,0,37
+inject A3 (key compromised),v1 + no rate limit,4,40,1.0,1.0,11.838310773665217,0.0,40,0,0,39
+inject A3 (key compromised),v1 + no rate limit,5,40,0.975,0.975,15.79942637861009,0.0,39,0,0,39
+inject A3 (key compromised),v1 + no rate limit,6,40,1.0,1.0,13.420043547240107,0.0,40,0,0,39
+inject A3 (key compromised),v1 + no rate limit,7,40,1.0,1.0,8.64052246438511,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,8,40,1.0,1.0,21.692848610088173,0.0,40,0,0,38
+inject A3 (key compromised),v1 + no rate limit,9,40,1.0,1.0,9.722632731454286,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,10,40,1.0,1.0,19.241097851336797,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,11,40,1.0,1.0,14.421550457630346,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,12,40,0.975,0.975,9.915699432398938,0.0,39,0,0,39
+inject A3 (key compromised),v1 + no rate limit,13,40,0.975,0.975,10.370786665029664,0.0,39,0,0,39
+inject A3 (key compromised),v1 + no rate limit,14,40,1.0,1.0,14.375366584764725,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,15,40,1.0,1.0,25.852516243183175,0.0,40,0,0,39
+inject A3 (key compromised),v1 + no rate limit,16,40,1.0,1.0,11.560975577379617,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,17,40,1.0,1.0,19.906031199020397,0.0,40,0,0,39
+inject A3 (key compromised),v1 + no rate limit,18,40,1.0,1.0,21.099904960891795,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,19,40,1.0,1.0,11.753815020896887,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,20,40,0.975,0.975,12.47843696087637,0.0,39,0,0,39
+inject A3 (key compromised),v1 + no rate limit,21,40,0.975,0.975,13.92422460197235,0.0,39,0,0,38
+inject A3 (key compromised),v1 + no rate limit,22,40,1.0,1.0,17.831465489585522,0.0,40,0,0,39
+inject A3 (key compromised),v1 + no rate limit,23,40,1.0,1.0,26.240804807913133,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,24,40,1.0,1.0,17.61016893015648,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,25,40,1.0,1.0,21.946352130373008,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,26,40,1.0,1.0,16.858528546500015,0.0,40,0,0,39
+inject A3 (key compromised),v1 + no rate limit,27,40,0.975,0.975,31.303212985841533,0.0,39,0,0,39
+inject A3 (key compromised),v1 + no rate limit,28,40,1.0,1.0,10.95993260914263,0.0,40,0,0,40
+inject A3 (key compromised),v1 + no rate limit,29,40,1.0,1.0,18.281792305633537,0.0,40,0,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,0,40,0.3,1.0,0.0,0.0,12,29,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,1,40,0.3,1.0,0.0,0.0,12,28,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,2,40,0.3,1.0,0.0,0.0,12,28,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,3,40,0.3,0.95,0.0,0.0,12,27,0,38
+inject A3 (key compromised),v1 + clinic-only limiter,4,40,0.3,1.0,0.0,0.0,12,29,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,5,40,0.3,0.975,0.0,0.0,12,27,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,6,40,0.3,1.0,0.0,0.0,12,28,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,7,40,0.275,1.0,0.0,0.0,11,29,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,8,40,0.3,1.0,0.0,0.0,12,29,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,9,40,0.275,1.0,0.0,0.0,11,29,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,10,40,0.3,1.0,0.0,0.0,12,28,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,11,40,0.3,1.0,0.0,0.0,12,28,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,12,40,0.3,0.975,0.0,0.0,12,28,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,13,40,0.275,0.975,0.0,0.0,11,28,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,14,40,0.3,1.0,0.0,0.0,12,29,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,15,40,0.3,1.0,0.0,0.0,12,29,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,16,40,0.3,1.0,0.0,0.0,12,30,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,17,40,0.3,1.0,0.0,0.0,12,28,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,18,40,0.3,1.0,0.0,0.0,12,28,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,19,40,0.3,1.0,0.0,0.0,12,29,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,20,40,0.3,0.975,0.0,0.0,12,27,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,21,40,0.3,0.975,0.0,0.0,12,28,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,22,40,0.3,1.0,0.0,0.0,12,28,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,23,40,0.3,1.0,0.0,0.0,12,29,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,24,40,0.3,1.0,0.0,0.0,12,29,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,25,40,0.275,1.0,0.0,0.0,11,29,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,26,40,0.3,1.0,0.0,0.0,12,29,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,27,40,0.3,0.975,0.0,0.0,12,27,0,39
+inject A3 (key compromised),v1 + clinic-only limiter,28,40,0.3,1.0,0.0,0.0,12,28,0,40
+inject A3 (key compromised),v1 + clinic-only limiter,29,40,0.3,1.0,0.0,0.0,12,29,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,0,40,0.3,1.0,0.0,0.0,12,29,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,1,40,0.3,1.0,0.0,0.0,12,28,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,2,40,0.3,1.0,0.0,0.0,12,28,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,3,40,0.3,0.95,0.0,0.0,12,27,0,38
+"inject A3, inverted gain",v1 + clinic-only limiter,4,40,0.3,1.0,0.0,0.0,12,29,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,5,40,0.3,0.975,0.0,0.0,12,27,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,6,40,0.3,1.0,0.0,0.0,12,28,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,7,40,0.275,1.0,0.0,0.0,11,29,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,8,40,0.3,1.0,0.0,0.0,12,29,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,9,40,0.275,1.0,0.0,0.0,11,29,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,10,40,0.3,1.0,0.0,0.0,12,28,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,11,40,0.3,1.0,0.0,0.0,12,28,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,12,40,0.3,0.975,0.0,0.0,12,28,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,13,40,0.275,0.975,0.0,0.0,11,28,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,14,40,0.3,1.0,0.0,0.0,12,29,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,15,40,0.3,1.0,0.0,0.0,12,29,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,16,40,0.3,1.0,0.0,0.0,12,30,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,17,40,0.3,1.0,0.0,0.0,12,28,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,18,40,0.3,1.0,0.0,0.0,12,28,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,19,40,0.3,1.0,0.0,0.0,12,29,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,20,40,0.3,0.975,0.0,0.0,12,27,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,21,40,0.3,0.975,0.0,0.0,12,28,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,22,40,0.3,1.0,0.0,0.0,12,28,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,23,40,0.3,1.0,0.0,0.0,12,29,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,24,40,0.3,1.0,0.0,0.0,12,29,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,25,40,0.275,1.0,0.0,0.0,11,29,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,26,40,0.3,1.0,0.0,0.0,12,29,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,27,40,0.3,0.975,0.0,0.0,12,27,0,39
+"inject A3, inverted gain",v1 + clinic-only limiter,28,40,0.3,1.0,0.0,0.0,12,28,0,40
+"inject A3, inverted gain",v1 + clinic-only limiter,29,40,0.3,1.0,0.0,0.0,12,29,0,40
+"inject A3, stop session",v1 + clinic-only limiter,0,40,0.15,1.0,0.0,27.859457619368314,6,34,0,39
+"inject A3, stop session",v1 + clinic-only limiter,1,40,0.15,1.0,0.0,8.895487243475946,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,2,40,0.15,1.0,0.0,14.985984163331533,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,3,40,0.15,0.95,0.0,13.387036403274294,6,32,0,38
+"inject A3, stop session",v1 + clinic-only limiter,4,40,0.15,1.0,0.0,39.41983895532641,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,5,40,0.15,0.975,0.0,14.651326483931749,6,33,0,39
+"inject A3, stop session",v1 + clinic-only limiter,6,40,0.15,1.0,0.0,33.38048565844063,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,7,40,0.15,1.0,0.0,24.132847037604332,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,8,40,0.15,1.0,0.0,21.100600686327308,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,9,40,0.15,1.0,0.0,23.516607559158217,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,10,40,0.15,1.0,0.0,16.668745966360774,6,34,0,39
+"inject A3, stop session",v1 + clinic-only limiter,11,40,0.15,1.0,0.0,8.301809996100296,6,34,0,39
+"inject A3, stop session",v1 + clinic-only limiter,12,40,0.15,0.975,0.0,32.20108508522006,6,33,0,38
+"inject A3, stop session",v1 + clinic-only limiter,13,40,0.15,0.975,0.0,6.3742691832161835,6,33,0,39
+"inject A3, stop session",v1 + clinic-only limiter,14,40,0.15,1.0,0.0,8.657259189580262,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,15,40,0.15,1.0,0.0,11.294452982772498,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,16,40,0.15,1.0,0.0,17.118398475105383,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,17,40,0.15,1.0,0.0,38.964894660610994,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,18,40,0.15,1.0,0.0,31.147468053237276,6,34,0,39
+"inject A3, stop session",v1 + clinic-only limiter,19,40,0.15,1.0,0.0,15.543376832606649,6,34,0,39
+"inject A3, stop session",v1 + clinic-only limiter,20,40,0.15,0.975,0.0,39.99606694248847,6,33,0,38
+"inject A3, stop session",v1 + clinic-only limiter,21,40,0.15,0.975,0.0,15.271769647927314,6,33,0,39
+"inject A3, stop session",v1 + clinic-only limiter,22,40,0.15,1.0,0.0,13.204919671132942,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,23,40,0.15,1.0,0.0,21.713828913891287,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,24,40,0.15,1.0,0.0,25.671463388286703,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,25,40,0.15,1.0,0.0,10.838559628271131,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,26,40,0.15,1.0,0.0,15.591624154336285,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,27,40,0.15,0.975,0.0,32.26592631191134,6,33,0,39
+"inject A3, stop session",v1 + clinic-only limiter,28,40,0.15,1.0,0.0,39.995627816556976,6,34,0,40
+"inject A3, stop session",v1 + clinic-only limiter,29,40,0.15,1.0,0.0,12.400676363179366,6,34,0,40

@@ -23,17 +23,31 @@ MALICIOUS_SEQUENCE = [
     (frames.CommandClass.SET_GAIN, 3000),
 ]
 
+#: The same attack aimed at the floor instead: an inverted, amplified
+#: cursor. A limiter that only clamps from above lets this straight through.
+INVERTED_GAIN_SEQUENCE = [
+    (frames.CommandClass.SET_SAFETY_LIMITS, 0),
+    (frames.CommandClass.SET_GAIN, -3000),
+]
+
+#: Denial of control: the gain envelope never moves, the patient just loses
+#: the cursor. No limiter setting prevents it.
+STOP_SESSION_SEQUENCE = [
+    (frames.CommandClass.STOP_SESSION, 0),
+]
+
 
 class Injector(Attack):
     name = "inject"
 
     def __init__(self, tier=A2_ACTIVE, start_ms=20_000.0, count=40,
-                 interval_ms=200.0, seq_jump=2):
+                 interval_ms=200.0, seq_jump=2, sequence=None):
         self.tier = tier
         self.start_ms = start_ms
         self.count = count
         self.interval_ms = interval_ms
         self.seq_jump = seq_jump
+        self.sequence = list(sequence or MALICIOUS_SEQUENCE)
         self.attempts = 0
         self._ctx = None
         self._key = None
@@ -61,7 +75,7 @@ class Injector(Attack):
         if self.attempts >= self.count:
             return
         self.attempts += 1
-        cmd_class, arg = MALICIOUS_SEQUENCE[self._idx % len(MALICIOUS_SEQUENCE)]
+        cmd_class, arg = self.sequence[self._idx % len(self.sequence)]
         self._idx += 1
         payload = frames.pack_command(cmd_class, arg, int(self._ctx.sim.now))
 
@@ -194,6 +208,13 @@ class AdaptiveInjector(Attack):
     at a jump of 30 it forces 58 legitimate frames to be rejected instead
     of 8. So the attacker's best play is also its quietest.
 
+    `via_app=True` drops the separate radio altogether and models the A3
+    source the threat model actually names -- malware on the paired phone.
+    It sends through the app's own sealer, so it shares the app's sequence
+    counter: no jump, no collision, no legitimate frame rejected, and it
+    follows every rekey for free. Everything said above about sequence-space
+    footprint applies only to the off-phone variant.
+
     The question this is built to answer is not "can it get in" -- with the
     session key it always can -- but "how slow must it go before the
     detector stops seeing it, and is it still dangerous at that speed".
@@ -211,7 +232,7 @@ class AdaptiveInjector(Attack):
 
     def __init__(self, tier=A3_KEYED, start_ms=15_000.0, stop_ms=45_000.0,
                  rate_hz=1.0, mimic=False, malicious_frac=0.25,
-                 seq_jump=2, persistent=True):
+                 seq_jump=2, persistent=True, sequence=None, via_app=False):
         self.tier = tier
         self.start_ms = start_ms
         self.stop_ms = stop_ms
@@ -220,10 +241,13 @@ class AdaptiveInjector(Attack):
         self.malicious_frac = malicious_frac
         self.seq_jump = seq_jump
         self.persistent = persistent
+        self.sequence = list(sequence or MALICIOUS_SEQUENCE)
+        self.via_app = via_app
 
         self.attempts = 0
         self.malicious_attempts = 0
         self._ctx = None
+        self._app = None
         self._base_key = None
         self._epoch = 0
         self._sealer = None
@@ -233,7 +257,10 @@ class AdaptiveInjector(Attack):
 
     def attach(self, ctx):
         self._ctx = ctx
-        if self.tier >= A3_KEYED:
+        if self.via_app:
+            # Raises below A3, exactly like the key itself.
+            self._app = ctx.app_if_compromised(self.tier)
+        elif self.tier >= A3_KEYED:
             self._base_key = ctx.key_if_compromised(self.tier)
             self._sealer = crypto.Sealer(self._base_key, crypto.DIR_DOWN, ctx.cfg.tag_len)
         ctx.channel.attach_tap(self._on_frame)
@@ -254,7 +281,9 @@ class AdaptiveInjector(Attack):
         one-time key leak, where the next rekey locks the attacker out.
         """
         interval = self._ctx.cfg.rekey_interval_ms
-        if not interval or not self.persistent:
+        if not interval or not self.persistent or self._app is not None:
+            # In-app malware needs no key schedule of its own: it always
+            # seals with whatever sealer the app is currently using.
             return
         epoch = int(self._ctx.sim.now // interval)
         if epoch != self._epoch:
@@ -282,7 +311,7 @@ class AdaptiveInjector(Attack):
             self._cover_idx += 1
             return frames.pack_command(cmd_class, arg, int(self._ctx.sim.now)), False
 
-        cmd_class, arg = MALICIOUS_SEQUENCE[self._idx % len(MALICIOUS_SEQUENCE)]
+        cmd_class, arg = self.sequence[self._idx % len(self.sequence)]
         self._idx += 1
         self.malicious_attempts += 1
         return frames.pack_command(cmd_class, arg, int(self._ctx.sim.now)), True
@@ -292,6 +321,9 @@ class AdaptiveInjector(Attack):
         cfg = self._ctx.cfg
         if not cfg.is_secure:
             return frames.pack_v0(frames.FrameType.CMD, payload)
+        if self._app is not None:
+            # In-app malware: the app's own sender, current epoch, next seq.
+            return self._app.sealer.seal(frames.FrameType.CMD, payload)
         if self._sealer is None:
             seq = self._observed_seq + self.seq_jump
             return frames.V1_HEADER.pack(int(frames.FrameType.CMD), seq) + bytes(
@@ -308,4 +340,5 @@ class AdaptiveInjector(Attack):
             "adaptive_rate_hz": self.rate_hz,
             "adaptive_mimic": self.mimic,
             "adaptive_persistent": self.persistent,
+            "adaptive_via_app": self.via_app,
         }

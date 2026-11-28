@@ -22,6 +22,7 @@ class SessionContext:
     cfg: object
     rng: random.Random
     _key: bytes | None = None
+    _app: object = None
 
     def key_if_compromised(self, tier):
         """Hand over the session key only to a tier-A3 attacker.
@@ -33,6 +34,17 @@ class SessionContext:
         if tier < A3_KEYED:
             raise PermissionError(f"tier {tier} attacker must not hold the session key")
         return self._key
+
+    def app_if_compromised(self, tier):
+        """Hand over the running companion app itself, for tier A3 only.
+
+        This is the threat model's A3 taken literally: malware *on the
+        phone*, sending through the app's own sealer and sequence counter,
+        rather than a separate radio that merely holds a copy of the key.
+        """
+        if tier < A3_KEYED:
+            raise PermissionError(f"tier {tier} attacker must not control the app")
+        return self._app
 
 
 @dataclass
@@ -69,7 +81,7 @@ def run_session(cfg, seed, attacks=(), sampler_ms=None):
     channel.bind(DOWN, implant.on_receive)
     channel.bind(UP, app.on_receive)
 
-    ctx = SessionContext(sim=sim, channel=channel, cfg=cfg, rng=atk_rng, _key=key)
+    ctx = SessionContext(sim=sim, channel=channel, cfg=cfg, rng=atk_rng, _key=key, _app=app)
     for attack in attacks:
         attack.attach(ctx)
 

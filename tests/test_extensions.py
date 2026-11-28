@@ -5,6 +5,7 @@ import pytest
 
 from bci_testbed import config as link, crypto, metrics, session, signals
 from bci_testbed.attacks import AdaptiveInjector
+from bci_testbed.attacks.inject import INVERTED_GAIN_SEQUENCE, MALICIOUS_SEQUENCE
 from bci_testbed.session import A2_ACTIVE, A3_KEYED
 
 
@@ -106,11 +107,14 @@ class TestAdaptiveInjector:
         assert metrics.attack_success_rate(r_fast.implant, fast.attempts) < 0.5
         assert metrics.attack_success_rate(r_slow.implant, slow.attempts) > 0.9
 
-    def test_clinic_only_limiter_holds_at_every_rate(self):
+    @pytest.mark.parametrize("sequence", [MALICIOUS_SEQUENCE, INVERTED_GAIN_SEQUENCE],
+                             ids=["above ceiling", "below floor"])
+    def test_clinic_only_limiter_holds_at_every_rate(self, sequence):
         for rate in (5.0, 0.5, 0.05):
             cfg = link.hardened(duration_ms=60_000.0, remote_safety_override=False)
-            attack = AdaptiveInjector(tier=A3_KEYED, rate_hz=rate)
+            attack = AdaptiveInjector(tier=A3_KEYED, rate_hz=rate, sequence=sequence)
             r = session.run_session(cfg, 1, attacks=[attack])
+            assert metrics.attack_success_rate(r.implant, attack.attempts) > 0.0
             assert r.implant.unsafe_gain_ms == 0.0, f"rate {rate} breached the limiter"
 
     def test_mimic_mode_sends_cover_traffic(self):
