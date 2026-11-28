@@ -1,0 +1,4 @@
+condition,frame_recovery_mean,frame_recovery_ci95,traj_r2_mean,traj_r2_ci95,click_f1_mean,click_f1_ci95,meta_accuracy_mean,meta_accuracy_ci95,meta_auc_mean,meta_auc_ci95,mj_per_min_mean,mj_per_min_ci95,n_seeds
+v0 baseline,1.0,0.0,1.0,0.0,1.0,0.0,0.9925,0.002778,0.99986,9.7e-05,19.105705,0.789779,30
+v1 hardened,0.0,0.0,0.0,0.0,0.0,0.0,0.9925,0.002778,0.99986,9.7e-05,25.523529,1.05868,30
+v1 + constant rate,0.0,0.0,0.0,0.0,0.0,0.0,0.616944,0.034309,0.499235,0.007889,38.102306,0.016286,30

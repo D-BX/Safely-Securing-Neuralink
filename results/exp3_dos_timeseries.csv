@@ -1,0 +1,2161 @@
+attack,condition,seed,t_ms,cumulative_uj,backoff_level,safe_mode
+no attack,v0 baseline,0,250.0,119.596,0,0
+no attack,v0 baseline,0,500.0,230.587,0,0
+no attack,v0 baseline,0,750.0,350.183,0,0
+no attack,v0 baseline,0,1000.0,461.174,0,0
+no attack,v0 baseline,0,1250.0,596.257,0,0
+no attack,v0 baseline,0,1500.0,707.249,0,0
+no attack,v0 baseline,0,1750.0,826.844,0,0
+no attack,v0 baseline,0,2000.0,937.836,0,0
+no attack,v0 baseline,0,2250.0,1030.759,0,0
+no attack,v0 baseline,0,2500.0,1047.107,0,0
+no attack,v0 baseline,0,2750.0,1063.454,0,0
+no attack,v0 baseline,0,3000.0,1088.406,0,0
+no attack,v0 baseline,0,3250.0,1112.497,0,0
+no attack,v0 baseline,0,3500.0,1128.845,0,0
+no attack,v0 baseline,0,3750.0,1145.192,0,0
+no attack,v0 baseline,0,4000.0,1170.144,0,0
+no attack,v0 baseline,0,4250.0,1201.979,0,0
+no attack,v0 baseline,0,4500.0,1218.326,0,0
+no attack,v0 baseline,0,4750.0,1312.11,0,0
+no attack,v0 baseline,0,5000.0,1423.102,0,0
+no attack,v0 baseline,0,5250.0,1550.441,0,0
+no attack,v0 baseline,0,5500.0,1661.432,0,0
+no attack,v0 baseline,0,5750.0,1781.028,0,0
+no attack,v0 baseline,0,6000.0,1892.02,0,0
+no attack,v0 baseline,0,6250.0,1984.082,0,0
+no attack,v0 baseline,0,6500.0,2000.43,0,0
+no attack,v0 baseline,0,6750.0,2025.382,0,0
+no attack,v0 baseline,0,7000.0,2041.729,0,0
+no attack,v0 baseline,0,7250.0,2065.82,0,0
+no attack,v0 baseline,0,7500.0,2082.168,0,0
+no attack,v0 baseline,0,7750.0,2107.12,0,0
+no attack,v0 baseline,0,8000.0,2115.724,0,0
+no attack,v0 baseline,0,8250.0,2139.815,0,0
+no attack,v0 baseline,0,8500.0,2148.419,0,0
+no attack,v0 baseline,0,8750.0,2173.37,0,0
+no attack,v0 baseline,0,9000.0,2189.718,0,0
+no attack,v0 baseline,0,9250.0,2213.809,0,0
+no attack,v0 baseline,0,9500.0,2230.157,0,0
+no attack,v0 baseline,0,9750.0,2255.108,0,0
+no attack,v0 baseline,0,10000.0,2373.844,0,0
+no attack,v0 baseline,0,10250.0,2501.183,0,0
+no attack,v0 baseline,0,10500.0,2612.174,0,0
+no attack,v0 baseline,0,10750.0,2731.77,0,0
+no attack,v0 baseline,0,11000.0,2842.762,0,0
+no attack,v0 baseline,0,11250.0,2970.101,0,0
+no attack,v0 baseline,0,11500.0,3081.092,0,0
+no attack,v0 baseline,0,11750.0,3183.48,0,0
+no attack,v0 baseline,0,12000.0,3199.828,0,0
+no attack,v0 baseline,0,12250.0,3223.919,0,0
+no attack,v0 baseline,0,12500.0,3240.266,0,0
+no attack,v0 baseline,0,12750.0,3265.218,0,0
+no attack,v0 baseline,0,13000.0,3281.566,0,0
+no attack,v0 baseline,0,13250.0,3305.657,0,0
+no attack,v0 baseline,0,13500.0,3399.44,0,0
+no attack,v0 baseline,0,13750.0,3526.78,0,0
+no attack,v0 baseline,0,14000.0,3645.515,0,0
+no attack,v0 baseline,0,14250.0,3780.598,0,0
+no attack,v0 baseline,0,14500.0,3891.589,0,0
+no attack,v0 baseline,0,14750.0,4011.185,0,0
+no attack,v0 baseline,0,15000.0,4122.176,0,0
+no attack,v0 baseline,0,15250.0,4249.516,0,0
+no attack,v0 baseline,0,15500.0,4360.507,0,0
+no attack,v0 baseline,0,15750.0,4480.103,0,0
+no attack,v0 baseline,0,16000.0,4591.094,0,0
+no attack,v0 baseline,0,16250.0,4718.434,0,0
+no attack,v0 baseline,0,16500.0,4829.425,0,0
+no attack,v0 baseline,0,16750.0,4949.021,0,0
+no attack,v0 baseline,0,17000.0,5060.012,0,0
+no attack,v0 baseline,0,17250.0,5187.352,0,0
+no attack,v0 baseline,0,17500.0,5298.343,0,0
+no attack,v0 baseline,0,17750.0,5417.939,0,0
+no attack,v0 baseline,0,18000.0,5528.93,0,0
+no attack,v0 baseline,0,18250.0,5656.27,0,0
+no attack,v0 baseline,0,18500.0,5767.261,0,0
+no attack,v0 baseline,0,18750.0,5886.857,0,0
+no attack,v0 baseline,0,19000.0,5997.848,0,0
+no attack,v0 baseline,0,19250.0,6125.188,0,0
+no attack,v0 baseline,0,19500.0,6236.179,0,0
+no attack,v0 baseline,0,19750.0,6355.775,0,0
+no attack,v0 baseline,0,20000.0,6466.766,0,0
+no attack,v0 baseline,0,20250.0,6594.106,0,0
+no attack,v0 baseline,0,20500.0,6705.097,0,0
+no attack,v0 baseline,0,20750.0,6824.693,0,0
+no attack,v0 baseline,0,21000.0,6935.684,0,0
+no attack,v0 baseline,0,21250.0,7063.024,0,0
+no attack,v0 baseline,0,21500.0,7181.759,0,0
+no attack,v0 baseline,0,21750.0,7301.354,0,0
+no attack,v0 baseline,0,22000.0,7412.346,0,0
+no attack,v0 baseline,0,22250.0,7539.685,0,0
+no attack,v0 baseline,0,22500.0,7573.241,0,0
+no attack,v0 baseline,0,22750.0,7597.332,0,0
+no attack,v0 baseline,0,23000.0,7613.68,0,0
+no attack,v0 baseline,0,23250.0,7637.771,0,0
+no attack,v0 baseline,0,23500.0,7662.722,0,0
+no attack,v0 baseline,0,23750.0,7686.814,0,0
+no attack,v0 baseline,0,24000.0,7703.161,0,0
+no attack,v0 baseline,0,24250.0,7727.252,0,0
+no attack,v0 baseline,0,24500.0,7752.204,0,0
+no attack,v0 baseline,0,24750.0,7768.552,0,0
+no attack,v0 baseline,0,25000.0,7784.899,0,0
+no attack,v0 baseline,0,25250.0,7808.99,0,0
+no attack,v0 baseline,0,25500.0,7833.942,0,0
+no attack,v0 baseline,0,25750.0,7850.29,0,0
+no attack,v0 baseline,0,26000.0,7866.637,0,0
+no attack,v0 baseline,0,26250.0,7890.728,0,0
+no attack,v0 baseline,0,26500.0,7915.68,0,0
+no attack,v0 baseline,0,26750.0,7932.028,0,0
+no attack,v0 baseline,0,27000.0,7948.375,0,0
+no attack,v0 baseline,0,27250.0,7972.466,0,0
+no attack,v0 baseline,0,27500.0,7997.418,0,0
+no attack,v0 baseline,0,27750.0,8013.766,0,0
+no attack,v0 baseline,0,28000.0,8030.113,0,0
+no attack,v0 baseline,0,28250.0,8054.204,0,0
+no attack,v0 baseline,0,28500.0,8079.156,0,0
+no attack,v0 baseline,0,28750.0,8095.504,0,0
+no attack,v0 baseline,0,29000.0,8111.851,0,0
+no attack,v0 baseline,0,29250.0,8135.942,0,0
+no attack,v0 baseline,0,29500.0,8160.894,0,0
+no attack,v0 baseline,0,29750.0,8177.242,0,0
+no attack,v0 baseline,0,30000.0,8193.589,0,0
+no attack,v0 baseline,0,30250.0,8209.937,0,0
+no attack,v0 baseline,0,30500.0,8234.888,0,0
+no attack,v0 baseline,0,30750.0,8251.236,0,0
+no attack,v0 baseline,0,31000.0,8267.584,0,0
+no attack,v0 baseline,0,31250.0,8291.675,0,0
+no attack,v0 baseline,0,31500.0,8308.883,0,0
+no attack,v0 baseline,0,31750.0,8325.23,0,0
+no attack,v0 baseline,0,32000.0,8341.578,0,0
+no attack,v0 baseline,0,32250.0,8365.669,0,0
+no attack,v0 baseline,0,32500.0,8390.621,0,0
+no attack,v0 baseline,0,32750.0,8406.968,0,0
+no attack,v0 baseline,0,33000.0,8423.316,0,0
+no attack,v0 baseline,0,33250.0,8447.407,0,0
+no attack,v0 baseline,0,33500.0,8472.359,0,0
+no attack,v0 baseline,0,33750.0,8488.706,0,0
+no attack,v0 baseline,0,34000.0,8505.054,0,0
+no attack,v0 baseline,0,34250.0,8529.145,0,0
+no attack,v0 baseline,0,34500.0,8554.097,0,0
+no attack,v0 baseline,0,34750.0,8570.444,0,0
+no attack,v0 baseline,0,35000.0,8586.792,0,0
+no attack,v0 baseline,0,35250.0,8679.715,0,0
+no attack,v0 baseline,0,35500.0,8790.707,0,0
+no attack,v0 baseline,0,35750.0,8910.302,0,0
+no attack,v0 baseline,0,36000.0,9021.294,0,0
+no attack,v0 baseline,0,36250.0,9148.633,0,0
+no attack,v0 baseline,0,36500.0,9259.625,0,0
+no attack,v0 baseline,0,36750.0,9379.22,0,0
+no attack,v0 baseline,0,37000.0,9490.212,0,0
+no attack,v0 baseline,0,37250.0,9617.551,0,0
+no attack,v0 baseline,0,37500.0,9728.543,0,0
+no attack,v0 baseline,0,37750.0,9848.138,0,0
+no attack,v0 baseline,0,38000.0,9959.13,0,0
+no attack,v0 baseline,0,38250.0,10086.469,0,0
+no attack,v0 baseline,0,38500.0,10197.461,0,0
+no attack,v0 baseline,0,38750.0,10317.056,0,0
+no attack,v0 baseline,0,39000.0,10428.048,0,0
+no attack,v0 baseline,0,39250.0,10555.387,0,0
+no attack,v0 baseline,0,39500.0,10666.379,0,0
+no attack,v0 baseline,0,39750.0,10785.974,0,0
+no attack,v0 baseline,0,40000.0,10896.966,0,0
+no attack,v0 baseline,0,40250.0,11024.305,0,0
+no attack,v0 baseline,0,40500.0,11135.297,0,0
+no attack,v0 baseline,0,40750.0,11254.892,0,0
+no attack,v0 baseline,0,41000.0,11365.884,0,0
+no attack,v0 baseline,0,41250.0,11493.223,0,0
+no attack,v0 baseline,0,41500.0,11604.215,0,0
+no attack,v0 baseline,0,41750.0,11723.81,0,0
+no attack,v0 baseline,0,42000.0,11834.802,0,0
+no attack,v0 baseline,0,42250.0,11962.141,0,0
+no attack,v0 baseline,0,42500.0,12073.133,0,0
+no attack,v0 baseline,0,42750.0,12192.728,0,0
+no attack,v0 baseline,0,43000.0,12303.72,0,0
+no attack,v0 baseline,0,43250.0,12431.059,0,0
+no attack,v0 baseline,0,43500.0,12542.051,0,0
+no attack,v0 baseline,0,43750.0,12661.646,0,0
+no attack,v0 baseline,0,44000.0,12772.638,0,0
+no attack,v0 baseline,0,44250.0,12899.977,0,0
+no attack,v0 baseline,0,44500.0,13010.969,0,0
+no attack,v0 baseline,0,44750.0,13130.564,0,0
+no attack,v0 baseline,0,45000.0,13241.556,0,0
+no attack,v0 baseline,0,45250.0,13368.895,0,0
+no attack,v0 baseline,0,45500.0,13487.63,0,0
+no attack,v0 baseline,0,45750.0,13529.79,0,0
+no attack,v0 baseline,0,46000.0,13640.782,0,0
+no attack,v0 baseline,0,46250.0,13768.121,0,0
+no attack,v0 baseline,0,46500.0,13879.112,0,0
+no attack,v0 baseline,0,46750.0,13998.708,0,0
+no attack,v0 baseline,0,47000.0,14109.7,0,0
+no attack,v0 baseline,0,47250.0,14237.039,0,0
+no attack,v0 baseline,0,47500.0,14348.03,0,0
+no attack,v0 baseline,0,47750.0,14467.626,0,0
+no attack,v0 baseline,0,48000.0,14586.361,0,0
+no attack,v0 baseline,0,48250.0,14713.7,0,0
+no attack,v0 baseline,0,48500.0,14824.692,0,0
+no attack,v0 baseline,0,48750.0,14944.288,0,0
+no attack,v0 baseline,0,49000.0,15047.536,0,0
+no attack,v0 baseline,0,49250.0,15174.875,0,0
+no attack,v0 baseline,0,49500.0,15285.866,0,0
+no attack,v0 baseline,0,49750.0,15405.462,0,0
+no attack,v0 baseline,0,50000.0,15516.454,0,0
+no attack,v0 baseline,0,50250.0,15643.793,0,0
+no attack,v0 baseline,0,50500.0,15754.784,0,0
+no attack,v0 baseline,0,50750.0,15874.38,0,0
+no attack,v0 baseline,0,51000.0,15985.372,0,0
+no attack,v0 baseline,0,51250.0,16112.711,0,0
+no attack,v0 baseline,0,51500.0,16223.702,0,0
+no attack,v0 baseline,0,51750.0,16343.298,0,0
+no attack,v0 baseline,0,52000.0,16454.29,0,0
+no attack,v0 baseline,0,52250.0,16581.629,0,0
+no attack,v0 baseline,0,52500.0,16692.62,0,0
+no attack,v0 baseline,0,52750.0,16812.216,0,0
+no attack,v0 baseline,0,53000.0,16845.772,0,0
+no attack,v0 baseline,0,53250.0,16965.367,0,0
+no attack,v0 baseline,0,53500.0,17076.359,0,0
+no attack,v0 baseline,0,53750.0,17195.954,0,0
+no attack,v0 baseline,0,54000.0,17306.946,0,0
+no attack,v0 baseline,0,54250.0,17434.285,0,0
+no attack,v0 baseline,0,54500.0,17545.277,0,0
+no attack,v0 baseline,0,54750.0,17664.872,0,0
+no attack,v0 baseline,0,55000.0,17775.864,0,0
+no attack,v0 baseline,0,55250.0,17910.947,0,0
+no attack,v0 baseline,0,55500.0,18021.938,0,0
+no attack,v0 baseline,0,55750.0,18141.534,0,0
+no attack,v0 baseline,0,56000.0,18252.526,0,0
+no attack,v0 baseline,0,56250.0,18379.865,0,0
+no attack,v0 baseline,0,56500.0,18430.628,0,0
+no attack,v0 baseline,0,56750.0,18455.58,0,0
+no attack,v0 baseline,0,57000.0,18471.928,0,0
+no attack,v0 baseline,0,57250.0,18496.019,0,0
+no attack,v0 baseline,0,57500.0,18512.366,0,0
+no attack,v0 baseline,0,57750.0,18545.062,0,0
+no attack,v0 baseline,0,58000.0,18561.409,0,0
+no attack,v0 baseline,0,58250.0,18628.52,0,0
+no attack,v0 baseline,0,58500.0,18739.512,0,0
+no attack,v0 baseline,0,58750.0,18859.108,0,0
+no attack,v0 baseline,0,59000.0,18962.356,0,0
+no attack,v0 baseline,0,59250.0,19089.695,0,0
+no attack,v0 baseline,0,59500.0,19200.686,0,0
+no attack,v0 baseline,0,59750.0,19320.282,0,0
+no attack,v0 baseline,0,60000.0,19431.274,0,0
+no attack,v1 hardened,0,250.0,160.33,0,0
+no attack,v1 hardened,0,500.0,309.127,0,0
+no attack,v1 hardened,0,750.0,469.458,0,0
+no attack,v1 hardened,0,1000.0,618.255,0,0
+no attack,v1 hardened,0,1250.0,799.376,0,0
+no attack,v1 hardened,0,1500.0,948.173,0,0
+no attack,v1 hardened,0,1750.0,1108.503,0,0
+no attack,v1 hardened,0,2000.0,1257.3,0,0
+no attack,v1 hardened,0,2250.0,1381.891,0,0
+no attack,v1 hardened,0,2500.0,1403.82,0,0
+no attack,v1 hardened,0,2750.0,1425.748,0,0
+no attack,v1 hardened,0,3000.0,1459.21,0,0
+no attack,v1 hardened,0,3250.0,1491.534,0,0
+no attack,v1 hardened,0,3500.0,1513.462,0,0
+no attack,v1 hardened,0,3750.0,1535.391,0,0
+no attack,v1 hardened,0,4000.0,1568.853,0,0
+no attack,v1 hardened,0,4250.0,1611.571,0,0
+no attack,v1 hardened,0,4500.0,1633.5,0,0
+no attack,v1 hardened,0,4750.0,1759.23,0,0
+no attack,v1 hardened,0,5000.0,1908.027,0,0
+no attack,v1 hardened,0,5250.0,2078.752,0,0
+no attack,v1 hardened,0,5500.0,2227.549,0,0
+no attack,v1 hardened,0,5750.0,2387.88,0,0
+no attack,v1 hardened,0,6000.0,2536.677,0,0
+no attack,v1 hardened,0,6250.0,2660.13,0,0
+no attack,v1 hardened,0,6500.0,2682.058,0,0
+no attack,v1 hardened,0,6750.0,2715.52,0,0
+no attack,v1 hardened,0,7000.0,2737.449,0,0
+no attack,v1 hardened,0,7250.0,2769.772,0,0
+no attack,v1 hardened,0,7500.0,2791.701,0,0
+no attack,v1 hardened,0,7750.0,2825.163,0,0
+no attack,v1 hardened,0,8000.0,2836.696,0,0
+no attack,v1 hardened,0,8250.0,2869.02,0,0
+no attack,v1 hardened,0,8500.0,2880.553,0,0
+no attack,v1 hardened,0,8750.0,2914.015,0,0
+no attack,v1 hardened,0,9000.0,2935.944,0,0
+no attack,v1 hardened,0,9250.0,2968.267,0,0
+no attack,v1 hardened,0,9500.0,2990.196,0,0
+no attack,v1 hardened,0,9750.0,3023.658,0,0
+no attack,v1 hardened,0,10000.0,3182.85,0,0
+no attack,v1 hardened,0,10250.0,3353.575,0,0
+no attack,v1 hardened,0,10500.0,3502.372,0,0
+no attack,v1 hardened,0,10750.0,3662.703,0,0
+no attack,v1 hardened,0,11000.0,3811.5,0,0
+no attack,v1 hardened,0,11250.0,3982.225,0,0
+no attack,v1 hardened,0,11500.0,4131.022,0,0
+no attack,v1 hardened,0,11750.0,4268.286,0,0
+no attack,v1 hardened,0,12000.0,4290.214,0,0
+no attack,v1 hardened,0,12250.0,4322.538,0,0
+no attack,v1 hardened,0,12500.0,4344.466,0,0
+no attack,v1 hardened,0,12750.0,4377.928,0,0
+no attack,v1 hardened,0,13000.0,4399.857,0,0
+no attack,v1 hardened,0,13250.0,4432.18,0,0
+no attack,v1 hardened,0,13500.0,4557.91,0,0
+no attack,v1 hardened,0,13750.0,4728.636,0,0
+no attack,v1 hardened,0,14000.0,4887.828,0,0
+no attack,v1 hardened,0,14250.0,5068.948,0,0
+no attack,v1 hardened,0,14500.0,5217.745,0,0
+no attack,v1 hardened,0,14750.0,5378.076,0,0
+no attack,v1 hardened,0,15000.0,5526.873,0,0
+no attack,v1 hardened,0,15250.0,5697.599,0,0
+no attack,v1 hardened,0,15500.0,5846.396,0,0
+no attack,v1 hardened,0,15750.0,6006.726,0,0
+no attack,v1 hardened,0,16000.0,6155.523,0,0
+no attack,v1 hardened,0,16250.0,6326.249,0,0
+no attack,v1 hardened,0,16500.0,6475.046,0,0
+no attack,v1 hardened,0,16750.0,6635.376,0,0
+no attack,v1 hardened,0,17000.0,6784.173,0,0
+no attack,v1 hardened,0,17250.0,6954.899,0,0
+no attack,v1 hardened,0,17500.0,7103.696,0,0
+no attack,v1 hardened,0,17750.0,7264.026,0,0
+no attack,v1 hardened,0,18000.0,7412.823,0,0
+no attack,v1 hardened,0,18250.0,7583.549,0,0
+no attack,v1 hardened,0,18500.0,7732.346,0,0
+no attack,v1 hardened,0,18750.0,7892.676,0,0
+no attack,v1 hardened,0,19000.0,8041.473,0,0
+no attack,v1 hardened,0,19250.0,8212.199,0,0
+no attack,v1 hardened,0,19500.0,8360.996,0,0
+no attack,v1 hardened,0,19750.0,8521.326,0,0
+no attack,v1 hardened,0,20000.0,8670.123,0,0
+no attack,v1 hardened,0,20250.0,8840.849,0,0
+no attack,v1 hardened,0,20500.0,8989.646,0,0
+no attack,v1 hardened,0,20750.0,9149.976,0,0
+no attack,v1 hardened,0,21000.0,9298.773,0,0
+no attack,v1 hardened,0,21250.0,9469.499,0,0
+no attack,v1 hardened,0,21500.0,9628.691,0,0
+no attack,v1 hardened,0,21750.0,9789.021,0,0
+no attack,v1 hardened,0,22000.0,9937.818,0,0
+no attack,v1 hardened,0,22250.0,10108.544,0,0
+no attack,v1 hardened,0,22500.0,10153.539,0,0
+no attack,v1 hardened,0,22750.0,10185.863,0,0
+no attack,v1 hardened,0,23000.0,10207.791,0,0
+no attack,v1 hardened,0,23250.0,10240.115,0,0
+no attack,v1 hardened,0,23500.0,10273.577,0,0
+no attack,v1 hardened,0,23750.0,10305.9,0,0
+no attack,v1 hardened,0,24000.0,10327.829,0,0
+no attack,v1 hardened,0,24250.0,10360.152,0,0
+no attack,v1 hardened,0,24500.0,10393.614,0,0
+no attack,v1 hardened,0,24750.0,10415.543,0,0
+no attack,v1 hardened,0,25000.0,10437.471,0,0
+no attack,v1 hardened,0,25250.0,10469.795,0,0
+no attack,v1 hardened,0,25500.0,10503.257,0,0
+no attack,v1 hardened,0,25750.0,10525.185,0,0
+no attack,v1 hardened,0,26000.0,10547.114,0,0
+no attack,v1 hardened,0,26250.0,10579.437,0,0
+no attack,v1 hardened,0,26500.0,10612.899,0,0
+no attack,v1 hardened,0,26750.0,10634.828,0,0
+no attack,v1 hardened,0,27000.0,10656.756,0,0
+no attack,v1 hardened,0,27250.0,10689.08,0,0
+no attack,v1 hardened,0,27500.0,10722.542,0,0
+no attack,v1 hardened,0,27750.0,10744.47,0,0
+no attack,v1 hardened,0,28000.0,10766.399,0,0
+no attack,v1 hardened,0,28250.0,10798.722,0,0
+no attack,v1 hardened,0,28500.0,10832.184,0,0
+no attack,v1 hardened,0,28750.0,10854.113,0,0
+no attack,v1 hardened,0,29000.0,10876.041,0,0
+no attack,v1 hardened,0,29250.0,10908.365,0,0
+no attack,v1 hardened,0,29500.0,10941.827,0,0
+no attack,v1 hardened,0,29750.0,10963.755,0,0
+no attack,v1 hardened,0,30000.0,10985.684,0,0
+no attack,v1 hardened,0,30250.0,11007.612,0,0
+no attack,v1 hardened,0,30500.0,11041.074,0,0
+no attack,v1 hardened,0,30750.0,11063.003,0,0
+no attack,v1 hardened,0,31000.0,11084.931,0,0
+no attack,v1 hardened,0,31250.0,11117.255,0,0
+no attack,v1 hardened,0,31500.0,11140.322,0,0
+no attack,v1 hardened,0,31750.0,11162.25,0,0
+no attack,v1 hardened,0,32000.0,11184.179,0,0
+no attack,v1 hardened,0,32250.0,11216.502,0,0
+no attack,v1 hardened,0,32500.0,11249.964,0,0
+no attack,v1 hardened,0,32750.0,11271.893,0,0
+no attack,v1 hardened,0,33000.0,11293.821,0,0
+no attack,v1 hardened,0,33250.0,11326.145,0,0
+no attack,v1 hardened,0,33500.0,11359.607,0,0
+no attack,v1 hardened,0,33750.0,11381.535,0,0
+no attack,v1 hardened,0,34000.0,11403.464,0,0
+no attack,v1 hardened,0,34250.0,11435.787,0,0
+no attack,v1 hardened,0,34500.0,11469.249,0,0
+no attack,v1 hardened,0,34750.0,11491.178,0,0
+no attack,v1 hardened,0,35000.0,11513.106,0,0
+no attack,v1 hardened,0,35250.0,11637.698,0,0
+no attack,v1 hardened,0,35500.0,11786.495,0,0
+no attack,v1 hardened,0,35750.0,11946.825,0,0
+no attack,v1 hardened,0,36000.0,12095.622,0,0
+no attack,v1 hardened,0,36250.0,12266.348,0,0
+no attack,v1 hardened,0,36500.0,12415.145,0,0
+no attack,v1 hardened,0,36750.0,12575.475,0,0
+no attack,v1 hardened,0,37000.0,12724.272,0,0
+no attack,v1 hardened,0,37250.0,12894.998,0,0
+no attack,v1 hardened,0,37500.0,13043.795,0,0
+no attack,v1 hardened,0,37750.0,13204.125,0,0
+no attack,v1 hardened,0,38000.0,13352.922,0,0
+no attack,v1 hardened,0,38250.0,13523.648,0,0
+no attack,v1 hardened,0,38500.0,13672.445,0,0
+no attack,v1 hardened,0,38750.0,13832.775,0,0
+no attack,v1 hardened,0,39000.0,13981.572,0,0
+no attack,v1 hardened,0,39250.0,14152.298,0,0
+no attack,v1 hardened,0,39500.0,14301.095,0,0
+no attack,v1 hardened,0,39750.0,14461.425,0,0
+no attack,v1 hardened,0,40000.0,14610.222,0,0
+no attack,v1 hardened,0,40250.0,14780.948,0,0
+no attack,v1 hardened,0,40500.0,14929.745,0,0
+no attack,v1 hardened,0,40750.0,15090.075,0,0
+no attack,v1 hardened,0,41000.0,15238.872,0,0
+no attack,v1 hardened,0,41250.0,15409.598,0,0
+no attack,v1 hardened,0,41500.0,15558.395,0,0
+no attack,v1 hardened,0,41750.0,15718.725,0,0
+no attack,v1 hardened,0,42000.0,15867.522,0,0
+no attack,v1 hardened,0,42250.0,16038.248,0,0
+no attack,v1 hardened,0,42500.0,16187.045,0,0
+no attack,v1 hardened,0,42750.0,16347.375,0,0
+no attack,v1 hardened,0,43000.0,16496.172,0,0
+no attack,v1 hardened,0,43250.0,16666.898,0,0
+no attack,v1 hardened,0,43500.0,16815.695,0,0
+no attack,v1 hardened,0,43750.0,16976.025,0,0
+no attack,v1 hardened,0,44000.0,17124.822,0,0
+no attack,v1 hardened,0,44250.0,17295.548,0,0
+no attack,v1 hardened,0,44500.0,17444.345,0,0
+no attack,v1 hardened,0,44750.0,17604.675,0,0
+no attack,v1 hardened,0,45000.0,17753.472,0,0
+no attack,v1 hardened,0,45250.0,17924.198,0,0
+no attack,v1 hardened,0,45500.0,18083.39,0,0
+no attack,v1 hardened,0,45750.0,18139.919,0,0
+no attack,v1 hardened,0,46000.0,18288.716,0,0
+no attack,v1 hardened,0,46250.0,18459.441,0,0
+no attack,v1 hardened,0,46500.0,18608.238,0,0
+no attack,v1 hardened,0,46750.0,18768.569,0,0
+no attack,v1 hardened,0,47000.0,18917.366,0,0
+no attack,v1 hardened,0,47250.0,19088.091,0,0
+no attack,v1 hardened,0,47500.0,19236.888,0,0
+no attack,v1 hardened,0,47750.0,19397.219,0,0
+no attack,v1 hardened,0,48000.0,19556.411,0,0
+no attack,v1 hardened,0,48250.0,19727.136,0,0
+no attack,v1 hardened,0,48500.0,19875.933,0,0
+no attack,v1 hardened,0,48750.0,20036.264,0,0
+no attack,v1 hardened,0,49000.0,20174.666,0,0
+no attack,v1 hardened,0,49250.0,20345.391,0,0
+no attack,v1 hardened,0,49500.0,20494.188,0,0
+no attack,v1 hardened,0,49750.0,20654.519,0,0
+no attack,v1 hardened,0,50000.0,20803.316,0,0
+no attack,v1 hardened,0,50250.0,20974.041,0,0
+no attack,v1 hardened,0,50500.0,21122.838,0,0
+no attack,v1 hardened,0,50750.0,21283.169,0,0
+no attack,v1 hardened,0,51000.0,21431.966,0,0
+no attack,v1 hardened,0,51250.0,21602.691,0,0
+no attack,v1 hardened,0,51500.0,21751.488,0,0
+no attack,v1 hardened,0,51750.0,21911.819,0,0
+no attack,v1 hardened,0,52000.0,22060.616,0,0
+no attack,v1 hardened,0,52250.0,22231.341,0,0
+no attack,v1 hardened,0,52500.0,22380.138,0,0
+no attack,v1 hardened,0,52750.0,22540.469,0,0
+no attack,v1 hardened,0,53000.0,22585.464,0,0
+no attack,v1 hardened,0,53250.0,22745.795,0,0
+no attack,v1 hardened,0,53500.0,22894.592,0,0
+no attack,v1 hardened,0,53750.0,23054.922,0,0
+no attack,v1 hardened,0,54000.0,23203.719,0,0
+no attack,v1 hardened,0,54250.0,23374.445,0,0
+no attack,v1 hardened,0,54500.0,23523.242,0,0
+no attack,v1 hardened,0,54750.0,23683.572,0,0
+no attack,v1 hardened,0,55000.0,23832.369,0,0
+no attack,v1 hardened,0,55250.0,24013.49,0,0
+no attack,v1 hardened,0,55500.0,24162.287,0,0
+no attack,v1 hardened,0,55750.0,24322.617,0,0
+no attack,v1 hardened,0,56000.0,24471.414,0,0
+no attack,v1 hardened,0,56250.0,24642.14,0,0
+no attack,v1 hardened,0,56500.0,24710.202,0,0
+no attack,v1 hardened,0,56750.0,24743.664,0,0
+no attack,v1 hardened,0,57000.0,24765.593,0,0
+no attack,v1 hardened,0,57250.0,24797.916,0,0
+no attack,v1 hardened,0,57500.0,24819.845,0,0
+no attack,v1 hardened,0,57750.0,24863.702,0,0
+no attack,v1 hardened,0,58000.0,24885.63,0,0
+no attack,v1 hardened,0,58250.0,24975.621,0,0
+no attack,v1 hardened,0,58500.0,25124.418,0,0
+no attack,v1 hardened,0,58750.0,25284.749,0,0
+no attack,v1 hardened,0,59000.0,25423.151,0,0
+no attack,v1 hardened,0,59250.0,25593.876,0,0
+no attack,v1 hardened,0,59500.0,25742.673,0,0
+no attack,v1 hardened,0,59750.0,25903.004,0,0
+no attack,v1 hardened,0,60000.0,26051.801,0,0
+jam,v0 baseline,0,250.0,119.596,0,0
+jam,v0 baseline,0,500.0,230.587,0,0
+jam,v0 baseline,0,750.0,350.183,0,0
+jam,v0 baseline,0,1000.0,461.174,0,0
+jam,v0 baseline,0,1250.0,596.257,0,0
+jam,v0 baseline,0,1500.0,707.249,0,0
+jam,v0 baseline,0,1750.0,826.844,0,0
+jam,v0 baseline,0,2000.0,937.836,0,0
+jam,v0 baseline,0,2250.0,1030.759,0,0
+jam,v0 baseline,0,2500.0,1047.107,0,0
+jam,v0 baseline,0,2750.0,1063.454,0,0
+jam,v0 baseline,0,3000.0,1088.406,0,0
+jam,v0 baseline,0,3250.0,1112.497,0,0
+jam,v0 baseline,0,3500.0,1128.845,0,0
+jam,v0 baseline,0,3750.0,1145.192,0,0
+jam,v0 baseline,0,4000.0,1170.144,0,0
+jam,v0 baseline,0,4250.0,1201.979,0,0
+jam,v0 baseline,0,4500.0,1218.326,0,0
+jam,v0 baseline,0,4750.0,1312.11,0,0
+jam,v0 baseline,0,5000.0,1423.102,0,0
+jam,v0 baseline,0,5250.0,1550.441,0,0
+jam,v0 baseline,0,5500.0,1661.432,0,0
+jam,v0 baseline,0,5750.0,1781.028,0,0
+jam,v0 baseline,0,6000.0,1892.02,0,0
+jam,v0 baseline,0,6250.0,1984.082,0,0
+jam,v0 baseline,0,6500.0,2000.43,0,0
+jam,v0 baseline,0,6750.0,2025.382,0,0
+jam,v0 baseline,0,7000.0,2041.729,0,0
+jam,v0 baseline,0,7250.0,2065.82,0,0
+jam,v0 baseline,0,7500.0,2082.168,0,0
+jam,v0 baseline,0,7750.0,2107.12,0,0
+jam,v0 baseline,0,8000.0,2115.724,0,0
+jam,v0 baseline,0,8250.0,2139.815,0,0
+jam,v0 baseline,0,8500.0,2148.419,0,0
+jam,v0 baseline,0,8750.0,2173.37,0,0
+jam,v0 baseline,0,9000.0,2189.718,0,0
+jam,v0 baseline,0,9250.0,2213.809,0,0
+jam,v0 baseline,0,9500.0,2230.157,0,0
+jam,v0 baseline,0,9750.0,2255.108,0,0
+jam,v0 baseline,0,10000.0,2373.844,0,0
+jam,v0 baseline,0,10250.0,2501.183,0,0
+jam,v0 baseline,0,10500.0,2612.174,0,0
+jam,v0 baseline,0,10750.0,2731.77,0,0
+jam,v0 baseline,0,11000.0,2842.762,0,0
+jam,v0 baseline,0,11250.0,2970.101,0,0
+jam,v0 baseline,0,11500.0,3081.092,0,0
+jam,v0 baseline,0,11750.0,3183.48,0,0
+jam,v0 baseline,0,12000.0,3199.828,0,0
+jam,v0 baseline,0,12250.0,3223.919,0,0
+jam,v0 baseline,0,12500.0,3240.266,0,0
+jam,v0 baseline,0,12750.0,3265.218,0,0
+jam,v0 baseline,0,13000.0,3281.566,0,0
+jam,v0 baseline,0,13250.0,3305.657,0,0
+jam,v0 baseline,0,13500.0,3399.44,0,0
+jam,v0 baseline,0,13750.0,3526.78,0,0
+jam,v0 baseline,0,14000.0,3645.515,0,0
+jam,v0 baseline,0,14250.0,3780.598,0,0
+jam,v0 baseline,0,14500.0,3891.589,0,0
+jam,v0 baseline,0,14750.0,4011.185,0,0
+jam,v0 baseline,0,15000.0,4122.176,0,0
+jam,v0 baseline,0,15250.0,4249.516,0,0
+jam,v0 baseline,0,15500.0,4360.507,0,0
+jam,v0 baseline,0,15750.0,4480.103,0,0
+jam,v0 baseline,0,16000.0,4591.094,0,0
+jam,v0 baseline,0,16250.0,4718.434,0,0
+jam,v0 baseline,0,16500.0,4829.425,0,0
+jam,v0 baseline,0,16750.0,4949.021,0,0
+jam,v0 baseline,0,17000.0,5060.012,0,0
+jam,v0 baseline,0,17250.0,5187.352,0,0
+jam,v0 baseline,0,17500.0,5298.343,0,0
+jam,v0 baseline,0,17750.0,5417.939,0,0
+jam,v0 baseline,0,18000.0,5528.93,0,0
+jam,v0 baseline,0,18250.0,5656.27,0,0
+jam,v0 baseline,0,18500.0,5767.261,0,0
+jam,v0 baseline,0,18750.0,5886.857,0,0
+jam,v0 baseline,0,19000.0,5997.848,0,0
+jam,v0 baseline,0,19250.0,6125.188,0,0
+jam,v0 baseline,0,19500.0,6236.179,0,0
+jam,v0 baseline,0,19750.0,6355.775,0,0
+jam,v0 baseline,0,20000.0,6466.766,0,0
+jam,v0 baseline,0,20250.0,6950.311,0,0
+jam,v0 baseline,0,20500.0,7432.996,0,0
+jam,v0 baseline,0,20750.0,7939.771,0,0
+jam,v0 baseline,0,21000.0,8430.199,0,0
+jam,v0 baseline,0,21250.0,8929.231,0,0
+jam,v0 baseline,0,21500.0,9404.172,0,0
+jam,v0 baseline,0,21750.0,9887.717,0,0
+jam,v0 baseline,0,22000.0,10378.145,0,0
+jam,v0 baseline,0,22250.0,10861.69,0,0
+jam,v0 baseline,0,22500.0,11266.938,0,0
+jam,v0 baseline,0,22750.0,11647.235,0,0
+jam,v0 baseline,0,23000.0,12043.019,0,0
+jam,v0 baseline,0,23250.0,12423.316,0,0
+jam,v0 baseline,0,23500.0,12835.447,0,0
+jam,v0 baseline,0,23750.0,13223.488,0,0
+jam,v0 baseline,0,24000.0,13611.528,0,0
+jam,v0 baseline,0,24250.0,13999.568,0,0
+jam,v0 baseline,0,24500.0,14403.956,0,0
+jam,v0 baseline,0,24750.0,14791.997,0,0
+jam,v0 baseline,0,25000.0,15195.524,0,0
+jam,v0 baseline,0,25250.0,15583.565,0,0
+jam,v0 baseline,0,25500.0,15987.953,0,0
+jam,v0 baseline,0,25750.0,16375.993,0,0
+jam,v0 baseline,0,26000.0,16756.29,0,0
+jam,v0 baseline,0,26250.0,17159.818,0,0
+jam,v0 baseline,0,26500.0,17564.206,0,0
+jam,v0 baseline,0,26750.0,17967.733,0,0
+jam,v0 baseline,0,27000.0,18324.799,0,0
+jam,v0 baseline,0,27250.0,18728.327,0,0
+jam,v0 baseline,0,27500.0,19124.971,0,0
+jam,v0 baseline,0,27750.0,19520.755,0,0
+jam,v0 baseline,0,28000.0,19908.796,0,0
+jam,v0 baseline,0,28250.0,20289.092,0,0
+jam,v0 baseline,0,28500.0,20662.506,0,0
+jam,v0 baseline,0,28750.0,21066.034,0,0
+jam,v0 baseline,0,29000.0,21454.074,0,0
+jam,v0 baseline,0,29250.0,21849.858,0,0
+jam,v0 baseline,0,29500.0,22246.502,0,0
+jam,v0 baseline,0,29750.0,22650.03,0,0
+jam,v0 baseline,0,30000.0,23038.07,0,0
+jam,v0 baseline,0,30250.0,23441.598,0,0
+jam,v0 baseline,0,30500.0,23845.986,0,0
+jam,v0 baseline,0,30750.0,24234.026,0,0
+jam,v0 baseline,0,31000.0,24622.067,0,0
+jam,v0 baseline,0,31250.0,25017.851,0,0
+jam,v0 baseline,0,31500.0,25429.982,0,0
+jam,v0 baseline,0,31750.0,25825.766,0,0
+jam,v0 baseline,0,32000.0,26221.55,0,0
+jam,v0 baseline,0,32250.0,26617.334,0,0
+jam,v0 baseline,0,32500.0,27021.722,0,0
+jam,v0 baseline,0,32750.0,27417.506,0,0
+jam,v0 baseline,0,33000.0,27813.29,0,0
+jam,v0 baseline,0,33250.0,28216.818,0,0
+jam,v0 baseline,0,33500.0,28613.462,0,0
+jam,v0 baseline,0,33750.0,29016.99,0,0
+jam,v0 baseline,0,34000.0,29405.03,0,0
+jam,v0 baseline,0,34250.0,29800.814,0,0
+jam,v0 baseline,0,34500.0,30197.459,0,0
+jam,v0 baseline,0,34750.0,30593.243,0,0
+jam,v0 baseline,0,35000.0,30981.283,0,0
+jam,v0 baseline,0,35250.0,31445.899,0,0
+jam,v0 baseline,0,35500.0,31936.327,0,0
+jam,v0 baseline,0,35750.0,32435.359,0,0
+jam,v0 baseline,0,36000.0,32925.787,0,0
+jam,v0 baseline,0,36250.0,33417.076,0,0
+jam,v0 baseline,0,36500.0,33899.76,0,0
+jam,v0 baseline,0,36750.0,34383.305,0,0
+jam,v0 baseline,0,37000.0,34873.733,0,0
+jam,v0 baseline,0,37250.0,35372.765,0,0
+jam,v0 baseline,0,37500.0,35855.449,0,0
+jam,v0 baseline,0,37750.0,36346.738,0,0
+jam,v0 baseline,0,38000.0,36837.166,0,0
+jam,v0 baseline,0,38250.0,37343.941,0,0
+jam,v0 baseline,0,38500.0,37834.369,0,0
+jam,v0 baseline,0,38750.0,38325.658,0,0
+jam,v0 baseline,0,39000.0,38816.086,0,0
+jam,v0 baseline,0,39250.0,39299.63,0,0
+jam,v0 baseline,0,39500.0,39790.058,0,0
+jam,v0 baseline,0,39750.0,40289.09,0,0
+jam,v0 baseline,0,40000.0,40779.518,0,0
+jam,v0 baseline,0,40250.0,40906.858,0,0
+jam,v0 baseline,0,40500.0,41017.849,0,0
+jam,v0 baseline,0,40750.0,41137.445,0,0
+jam,v0 baseline,0,41000.0,41248.436,0,0
+jam,v0 baseline,0,41250.0,41375.776,0,0
+jam,v0 baseline,0,41500.0,41486.767,0,0
+jam,v0 baseline,0,41750.0,41606.363,0,0
+jam,v0 baseline,0,42000.0,41717.354,0,0
+jam,v0 baseline,0,42250.0,41844.694,0,0
+jam,v0 baseline,0,42500.0,41955.685,0,0
+jam,v0 baseline,0,42750.0,42075.281,0,0
+jam,v0 baseline,0,43000.0,42186.272,0,0
+jam,v0 baseline,0,43250.0,42305.868,0,0
+jam,v0 baseline,0,43500.0,42416.86,0,0
+jam,v0 baseline,0,43750.0,42536.455,0,0
+jam,v0 baseline,0,44000.0,42647.447,0,0
+jam,v0 baseline,0,44250.0,42774.786,0,0
+jam,v0 baseline,0,44500.0,42885.778,0,0
+jam,v0 baseline,0,44750.0,43005.373,0,0
+jam,v0 baseline,0,45000.0,43116.365,0,0
+jam,v0 baseline,0,45250.0,43243.704,0,0
+jam,v0 baseline,0,45500.0,43362.439,0,0
+jam,v0 baseline,0,45750.0,43404.599,0,0
+jam,v0 baseline,0,46000.0,43515.59,0,0
+jam,v0 baseline,0,46250.0,43642.93,0,0
+jam,v0 baseline,0,46500.0,43753.921,0,0
+jam,v0 baseline,0,46750.0,43873.517,0,0
+jam,v0 baseline,0,47000.0,43984.508,0,0
+jam,v0 baseline,0,47250.0,44111.848,0,0
+jam,v0 baseline,0,47500.0,44222.839,0,0
+jam,v0 baseline,0,47750.0,44342.435,0,0
+jam,v0 baseline,0,48000.0,44461.17,0,0
+jam,v0 baseline,0,48250.0,44588.509,0,0
+jam,v0 baseline,0,48500.0,44699.501,0,0
+jam,v0 baseline,0,48750.0,44819.096,0,0
+jam,v0 baseline,0,49000.0,44930.088,0,0
+jam,v0 baseline,0,49250.0,45057.427,0,0
+jam,v0 baseline,0,49500.0,45168.419,0,0
+jam,v0 baseline,0,49750.0,45288.014,0,0
+jam,v0 baseline,0,50000.0,45399.006,0,0
+jam,v0 baseline,0,50250.0,45526.345,0,0
+jam,v0 baseline,0,50500.0,45637.337,0,0
+jam,v0 baseline,0,50750.0,45756.932,0,0
+jam,v0 baseline,0,51000.0,45867.924,0,0
+jam,v0 baseline,0,51250.0,45987.52,0,0
+jam,v0 baseline,0,51500.0,46098.511,0,0
+jam,v0 baseline,0,51750.0,46218.107,0,0
+jam,v0 baseline,0,52000.0,46329.098,0,0
+jam,v0 baseline,0,52250.0,46448.694,0,0
+jam,v0 baseline,0,52500.0,46559.686,0,0
+jam,v0 baseline,0,52750.0,46679.281,0,0
+jam,v0 baseline,0,53000.0,46712.837,0,0
+jam,v0 baseline,0,53250.0,46840.176,0,0
+jam,v0 baseline,0,53500.0,46951.168,0,0
+jam,v0 baseline,0,53750.0,47070.763,0,0
+jam,v0 baseline,0,54000.0,47181.755,0,0
+jam,v0 baseline,0,54250.0,47309.094,0,0
+jam,v0 baseline,0,54500.0,47420.086,0,0
+jam,v0 baseline,0,54750.0,47531.938,0,0
+jam,v0 baseline,0,55000.0,47642.929,0,0
+jam,v0 baseline,0,55250.0,47778.012,0,0
+jam,v0 baseline,0,55500.0,47889.004,0,0
+jam,v0 baseline,0,55750.0,48008.599,0,0
+jam,v0 baseline,0,56000.0,48119.591,0,0
+jam,v0 baseline,0,56250.0,48246.93,0,0
+jam,v0 baseline,0,56500.0,48297.694,0,0
+jam,v0 baseline,0,56750.0,48322.645,0,0
+jam,v0 baseline,0,57000.0,48338.993,0,0
+jam,v0 baseline,0,57250.0,48363.084,0,0
+jam,v0 baseline,0,57500.0,48379.432,0,0
+jam,v0 baseline,0,57750.0,48412.127,0,0
+jam,v0 baseline,0,58000.0,48428.474,0,0
+jam,v0 baseline,0,58250.0,48495.586,0,0
+jam,v0 baseline,0,58500.0,48606.577,0,0
+jam,v0 baseline,0,58750.0,48726.173,0,0
+jam,v0 baseline,0,59000.0,48837.164,0,0
+jam,v0 baseline,0,59250.0,48964.504,0,0
+jam,v0 baseline,0,59500.0,49067.752,0,0
+jam,v0 baseline,0,59750.0,49187.347,0,0
+jam,v0 baseline,0,60000.0,49298.339,0,0
+jam,v1 hardened,0,250.0,160.33,0,0
+jam,v1 hardened,0,500.0,309.127,0,0
+jam,v1 hardened,0,750.0,469.458,0,0
+jam,v1 hardened,0,1000.0,618.255,0,0
+jam,v1 hardened,0,1250.0,799.376,0,0
+jam,v1 hardened,0,1500.0,948.173,0,0
+jam,v1 hardened,0,1750.0,1108.503,0,0
+jam,v1 hardened,0,2000.0,1257.3,0,0
+jam,v1 hardened,0,2250.0,1381.891,0,0
+jam,v1 hardened,0,2500.0,1403.82,0,0
+jam,v1 hardened,0,2750.0,1425.748,0,0
+jam,v1 hardened,0,3000.0,1459.21,0,0
+jam,v1 hardened,0,3250.0,1491.534,0,0
+jam,v1 hardened,0,3500.0,1513.462,0,0
+jam,v1 hardened,0,3750.0,1535.391,0,0
+jam,v1 hardened,0,4000.0,1568.853,0,0
+jam,v1 hardened,0,4250.0,1611.571,0,0
+jam,v1 hardened,0,4500.0,1633.5,0,0
+jam,v1 hardened,0,4750.0,1759.23,0,0
+jam,v1 hardened,0,5000.0,1908.027,0,0
+jam,v1 hardened,0,5250.0,2078.752,0,0
+jam,v1 hardened,0,5500.0,2227.549,0,0
+jam,v1 hardened,0,5750.0,2387.88,0,0
+jam,v1 hardened,0,6000.0,2536.677,0,0
+jam,v1 hardened,0,6250.0,2660.13,0,0
+jam,v1 hardened,0,6500.0,2682.058,0,0
+jam,v1 hardened,0,6750.0,2715.52,0,0
+jam,v1 hardened,0,7000.0,2737.449,0,0
+jam,v1 hardened,0,7250.0,2769.772,0,0
+jam,v1 hardened,0,7500.0,2791.701,0,0
+jam,v1 hardened,0,7750.0,2825.163,0,0
+jam,v1 hardened,0,8000.0,2836.696,0,0
+jam,v1 hardened,0,8250.0,2869.02,0,0
+jam,v1 hardened,0,8500.0,2880.553,0,0
+jam,v1 hardened,0,8750.0,2914.015,0,0
+jam,v1 hardened,0,9000.0,2935.944,0,0
+jam,v1 hardened,0,9250.0,2968.267,0,0
+jam,v1 hardened,0,9500.0,2990.196,0,0
+jam,v1 hardened,0,9750.0,3023.658,0,0
+jam,v1 hardened,0,10000.0,3182.85,0,0
+jam,v1 hardened,0,10250.0,3353.575,0,0
+jam,v1 hardened,0,10500.0,3502.372,0,0
+jam,v1 hardened,0,10750.0,3662.703,0,0
+jam,v1 hardened,0,11000.0,3811.5,0,0
+jam,v1 hardened,0,11250.0,3982.225,0,0
+jam,v1 hardened,0,11500.0,4131.022,0,0
+jam,v1 hardened,0,11750.0,4268.286,0,0
+jam,v1 hardened,0,12000.0,4290.214,0,0
+jam,v1 hardened,0,12250.0,4322.538,0,0
+jam,v1 hardened,0,12500.0,4344.466,0,0
+jam,v1 hardened,0,12750.0,4377.928,0,0
+jam,v1 hardened,0,13000.0,4399.857,0,0
+jam,v1 hardened,0,13250.0,4432.18,0,0
+jam,v1 hardened,0,13500.0,4557.91,0,0
+jam,v1 hardened,0,13750.0,4728.636,0,0
+jam,v1 hardened,0,14000.0,4887.828,0,0
+jam,v1 hardened,0,14250.0,5068.948,0,0
+jam,v1 hardened,0,14500.0,5217.745,0,0
+jam,v1 hardened,0,14750.0,5378.076,0,0
+jam,v1 hardened,0,15000.0,5526.873,0,0
+jam,v1 hardened,0,15250.0,5697.599,0,0
+jam,v1 hardened,0,15500.0,5846.396,0,0
+jam,v1 hardened,0,15750.0,6006.726,0,0
+jam,v1 hardened,0,16000.0,6155.523,0,0
+jam,v1 hardened,0,16250.0,6326.249,0,0
+jam,v1 hardened,0,16500.0,6475.046,0,0
+jam,v1 hardened,0,16750.0,6635.376,0,0
+jam,v1 hardened,0,17000.0,6784.173,0,0
+jam,v1 hardened,0,17250.0,6954.899,0,0
+jam,v1 hardened,0,17500.0,7103.696,0,0
+jam,v1 hardened,0,17750.0,7264.026,0,0
+jam,v1 hardened,0,18000.0,7412.823,0,0
+jam,v1 hardened,0,18250.0,7583.549,0,0
+jam,v1 hardened,0,18500.0,7732.346,0,0
+jam,v1 hardened,0,18750.0,7892.676,0,0
+jam,v1 hardened,0,19000.0,8041.473,0,0
+jam,v1 hardened,0,19250.0,8212.199,0,0
+jam,v1 hardened,0,19500.0,8360.996,0,0
+jam,v1 hardened,0,19750.0,8521.326,0,0
+jam,v1 hardened,0,20000.0,8670.123,0,0
+jam,v1 hardened,0,20250.0,9183.884,1,0
+jam,v1 hardened,0,20500.0,9488.606,2,1
+jam,v1 hardened,0,20750.0,9784.071,3,1
+jam,v1 hardened,0,21000.0,9984.843,3,1
+jam,v1 hardened,0,21250.0,10228.334,4,1
+jam,v1 hardened,0,21500.0,10377.131,4,1
+jam,v1 hardened,0,21750.0,10558.251,4,1
+jam,v1 hardened,0,22000.0,10717.443,4,1
+jam,v1 hardened,0,22250.0,10898.564,4,1
+jam,v1 hardened,0,22500.0,10974.744,4,1
+jam,v1 hardened,0,22750.0,11027.858,4,1
+jam,v1 hardened,0,23000.0,11080.971,4,1
+jam,v1 hardened,0,23250.0,11123.69,4,1
+jam,v1 hardened,0,23500.0,11198.732,4,1
+jam,v1 hardened,0,23750.0,11210.265,4,1
+jam,v1 hardened,0,24000.0,11284.169,4,1
+jam,v1 hardened,0,24250.0,11326.887,4,1
+jam,v1 hardened,0,24500.0,11391.534,4,1
+jam,v1 hardened,0,24750.0,11423.858,4,1
+jam,v1 hardened,0,25000.0,11456.181,4,1
+jam,v1 hardened,0,25250.0,11498.9,4,1
+jam,v1 hardened,0,25500.0,11563.547,4,1
+jam,v1 hardened,0,25750.0,11595.87,4,1
+jam,v1 hardened,0,26000.0,11607.404,4,1
+jam,v1 hardened,0,26250.0,11650.122,4,1
+jam,v1 hardened,0,26500.0,11693.979,4,1
+jam,v1 hardened,0,26750.0,11715.908,4,1
+jam,v1 hardened,0,27000.0,11737.836,4,1
+jam,v1 hardened,0,27250.0,11759.765,4,1
+jam,v1 hardened,0,27500.0,11814.017,4,1
+jam,v1 hardened,0,27750.0,11825.55,4,1
+jam,v1 hardened,0,28000.0,11868.269,4,1
+jam,v1 hardened,0,28250.0,11910.987,4,1
+jam,v1 hardened,0,28500.0,11944.449,4,1
+jam,v1 hardened,0,28750.0,11966.378,4,1
+jam,v1 hardened,0,29000.0,11998.701,4,1
+jam,v1 hardened,0,29250.0,12051.815,4,1
+jam,v1 hardened,0,29500.0,12106.067,4,1
+jam,v1 hardened,0,29750.0,12148.785,4,1
+jam,v1 hardened,0,30000.0,12222.689,4,1
+jam,v1 hardened,0,30250.0,12234.222,4,1
+jam,v1 hardened,0,30500.0,12298.869,4,1
+jam,v1 hardened,0,30750.0,12331.193,4,1
+jam,v1 hardened,0,31000.0,12394.701,4,1
+jam,v1 hardened,0,31250.0,12437.42,4,1
+jam,v1 hardened,0,31500.0,12481.277,4,1
+jam,v1 hardened,0,31750.0,12503.205,4,1
+jam,v1 hardened,0,32000.0,12556.319,4,1
+jam,v1 hardened,0,32250.0,12609.432,4,1
+jam,v1 hardened,0,32500.0,12653.289,4,1
+jam,v1 hardened,0,32750.0,12706.403,4,1
+jam,v1 hardened,0,33000.0,12780.306,4,1
+jam,v1 hardened,0,33250.0,12823.025,4,1
+jam,v1 hardened,0,33500.0,12866.882,4,1
+jam,v1 hardened,0,33750.0,12909.6,4,1
+jam,v1 hardened,0,34000.0,12941.924,4,1
+jam,v1 hardened,0,34250.0,13005.432,4,1
+jam,v1 hardened,0,34500.0,13070.079,4,1
+jam,v1 hardened,0,34750.0,13102.403,4,1
+jam,v1 hardened,0,35000.0,13176.306,4,1
+jam,v1 hardened,0,35250.0,13332.083,4,1
+jam,v1 hardened,0,35500.0,13532.855,4,1
+jam,v1 hardened,0,35750.0,13703.58,4,1
+jam,v1 hardened,0,36000.0,13873.167,4,1
+jam,v1 hardened,0,36250.0,14033.498,4,1
+jam,v1 hardened,0,36500.0,14223.875,4,1
+jam,v1 hardened,0,36750.0,14394.6,4,1
+jam,v1 hardened,0,37000.0,14574.582,4,1
+jam,v1 hardened,0,37250.0,14745.308,4,1
+jam,v1 hardened,0,37500.0,14904.5,4,1
+jam,v1 hardened,0,37750.0,15116.805,4,1
+jam,v1 hardened,0,38000.0,15296.787,4,1
+jam,v1 hardened,0,38250.0,15446.723,4,1
+jam,v1 hardened,0,38500.0,15637.1,4,1
+jam,v1 hardened,0,38750.0,15807.825,4,1
+jam,v1 hardened,0,39000.0,15946.227,4,1
+jam,v1 hardened,0,39250.0,16116.953,4,1
+jam,v1 hardened,0,39500.0,16296.935,4,1
+jam,v1 hardened,0,39750.0,16488.45,4,1
+jam,v1 hardened,0,40000.0,16678.827,4,1
+jam,v1 hardened,0,40250.0,16839.158,4,0
+jam,v1 hardened,0,40500.0,16977.56,4,0
+jam,v1 hardened,0,40750.0,17127.495,4,0
+jam,v1 hardened,0,41000.0,17265.897,3,1
+jam,v1 hardened,0,41250.0,17415.833,3,1
+jam,v1 hardened,0,41500.0,17554.235,3,1
+jam,v1 hardened,0,41750.0,17704.17,3,1
+jam,v1 hardened,0,42000.0,17842.572,2,1
+jam,v1 hardened,0,42250.0,18002.903,2,0
+jam,v1 hardened,0,42500.0,18151.7,2,0
+jam,v1 hardened,0,42750.0,18312.03,2,0
+jam,v1 hardened,0,43000.0,18450.432,1,0
+jam,v1 hardened,0,43250.0,18610.763,1,0
+jam,v1 hardened,0,43500.0,18759.56,1,0
+jam,v1 hardened,0,43750.0,18919.89,1,0
+jam,v1 hardened,0,44000.0,19058.292,0,0
+jam,v1 hardened,0,44250.0,19229.018,0,0
+jam,v1 hardened,0,44500.0,19377.815,0,0
+jam,v1 hardened,0,44750.0,19538.145,0,0
+jam,v1 hardened,0,45000.0,19686.942,0,0
+jam,v1 hardened,0,45250.0,19857.668,0,0
+jam,v1 hardened,0,45500.0,20016.86,0,0
+jam,v1 hardened,0,45750.0,20073.389,0,0
+jam,v1 hardened,0,46000.0,20222.186,0,0
+jam,v1 hardened,0,46250.0,20392.911,0,0
+jam,v1 hardened,0,46500.0,20541.708,0,0
+jam,v1 hardened,0,46750.0,20702.039,0,0
+jam,v1 hardened,0,47000.0,20850.836,0,0
+jam,v1 hardened,0,47250.0,21011.166,0,0
+jam,v1 hardened,0,47500.0,21159.963,0,0
+jam,v1 hardened,0,47750.0,21320.294,0,0
+jam,v1 hardened,0,48000.0,21479.486,0,0
+jam,v1 hardened,0,48250.0,21650.211,0,0
+jam,v1 hardened,0,48500.0,21799.008,0,0
+jam,v1 hardened,0,48750.0,21959.339,0,0
+jam,v1 hardened,0,49000.0,22108.136,0,0
+jam,v1 hardened,0,49250.0,22278.861,0,0
+jam,v1 hardened,0,49500.0,22427.658,0,0
+jam,v1 hardened,0,49750.0,22587.989,0,0
+jam,v1 hardened,0,50000.0,22736.786,0,0
+jam,v1 hardened,0,50250.0,22907.511,0,0
+jam,v1 hardened,0,50500.0,23056.308,0,0
+jam,v1 hardened,0,50750.0,23216.639,0,0
+jam,v1 hardened,0,51000.0,23365.436,0,0
+jam,v1 hardened,0,51250.0,23536.161,0,0
+jam,v1 hardened,0,51500.0,23684.958,0,0
+jam,v1 hardened,0,51750.0,23845.289,0,0
+jam,v1 hardened,0,52000.0,23994.086,0,0
+jam,v1 hardened,0,52250.0,24164.811,0,0
+jam,v1 hardened,0,52500.0,24313.608,0,0
+jam,v1 hardened,0,52750.0,24473.939,0,0
+jam,v1 hardened,0,53000.0,24518.934,0,0
+jam,v1 hardened,0,53250.0,24689.66,0,0
+jam,v1 hardened,0,53500.0,24838.457,0,0
+jam,v1 hardened,0,53750.0,24998.787,0,0
+jam,v1 hardened,0,54000.0,25147.584,0,0
+jam,v1 hardened,0,54250.0,25318.31,0,0
+jam,v1 hardened,0,54500.0,25467.107,0,0
+jam,v1 hardened,0,54750.0,25627.437,0,0
+jam,v1 hardened,0,55000.0,25776.234,0,0
+jam,v1 hardened,0,55250.0,25957.355,0,0
+jam,v1 hardened,0,55500.0,26106.152,0,0
+jam,v1 hardened,0,55750.0,26266.482,0,0
+jam,v1 hardened,0,56000.0,26415.279,0,0
+jam,v1 hardened,0,56250.0,26586.005,0,0
+jam,v1 hardened,0,56500.0,26654.067,0,0
+jam,v1 hardened,0,56750.0,26687.529,0,0
+jam,v1 hardened,0,57000.0,26709.458,0,0
+jam,v1 hardened,0,57250.0,26741.781,0,0
+jam,v1 hardened,0,57500.0,26763.71,0,0
+jam,v1 hardened,0,57750.0,26807.567,0,0
+jam,v1 hardened,0,58000.0,26829.495,0,0
+jam,v1 hardened,0,58250.0,26919.486,0,0
+jam,v1 hardened,0,58500.0,27068.283,0,0
+jam,v1 hardened,0,58750.0,27228.614,0,0
+jam,v1 hardened,0,59000.0,27377.411,0,0
+jam,v1 hardened,0,59250.0,27548.136,0,0
+jam,v1 hardened,0,59500.0,27696.933,0,0
+jam,v1 hardened,0,59750.0,27857.264,0,0
+jam,v1 hardened,0,60000.0,28006.061,0,0
+jam,v1 + no RX backoff,0,250.0,160.33,0,0
+jam,v1 + no RX backoff,0,500.0,309.127,0,0
+jam,v1 + no RX backoff,0,750.0,469.458,0,0
+jam,v1 + no RX backoff,0,1000.0,618.255,0,0
+jam,v1 + no RX backoff,0,1250.0,799.376,0,0
+jam,v1 + no RX backoff,0,1500.0,948.173,0,0
+jam,v1 + no RX backoff,0,1750.0,1108.503,0,0
+jam,v1 + no RX backoff,0,2000.0,1257.3,0,0
+jam,v1 + no RX backoff,0,2250.0,1381.891,0,0
+jam,v1 + no RX backoff,0,2500.0,1403.82,0,0
+jam,v1 + no RX backoff,0,2750.0,1425.748,0,0
+jam,v1 + no RX backoff,0,3000.0,1459.21,0,0
+jam,v1 + no RX backoff,0,3250.0,1491.534,0,0
+jam,v1 + no RX backoff,0,3500.0,1513.462,0,0
+jam,v1 + no RX backoff,0,3750.0,1535.391,0,0
+jam,v1 + no RX backoff,0,4000.0,1568.853,0,0
+jam,v1 + no RX backoff,0,4250.0,1611.571,0,0
+jam,v1 + no RX backoff,0,4500.0,1633.5,0,0
+jam,v1 + no RX backoff,0,4750.0,1759.23,0,0
+jam,v1 + no RX backoff,0,5000.0,1908.027,0,0
+jam,v1 + no RX backoff,0,5250.0,2078.752,0,0
+jam,v1 + no RX backoff,0,5500.0,2227.549,0,0
+jam,v1 + no RX backoff,0,5750.0,2387.88,0,0
+jam,v1 + no RX backoff,0,6000.0,2536.677,0,0
+jam,v1 + no RX backoff,0,6250.0,2660.13,0,0
+jam,v1 + no RX backoff,0,6500.0,2682.058,0,0
+jam,v1 + no RX backoff,0,6750.0,2715.52,0,0
+jam,v1 + no RX backoff,0,7000.0,2737.449,0,0
+jam,v1 + no RX backoff,0,7250.0,2769.772,0,0
+jam,v1 + no RX backoff,0,7500.0,2791.701,0,0
+jam,v1 + no RX backoff,0,7750.0,2825.163,0,0
+jam,v1 + no RX backoff,0,8000.0,2836.696,0,0
+jam,v1 + no RX backoff,0,8250.0,2869.02,0,0
+jam,v1 + no RX backoff,0,8500.0,2880.553,0,0
+jam,v1 + no RX backoff,0,8750.0,2914.015,0,0
+jam,v1 + no RX backoff,0,9000.0,2935.944,0,0
+jam,v1 + no RX backoff,0,9250.0,2968.267,0,0
+jam,v1 + no RX backoff,0,9500.0,2990.196,0,0
+jam,v1 + no RX backoff,0,9750.0,3023.658,0,0
+jam,v1 + no RX backoff,0,10000.0,3182.85,0,0
+jam,v1 + no RX backoff,0,10250.0,3353.575,0,0
+jam,v1 + no RX backoff,0,10500.0,3502.372,0,0
+jam,v1 + no RX backoff,0,10750.0,3662.703,0,0
+jam,v1 + no RX backoff,0,11000.0,3811.5,0,0
+jam,v1 + no RX backoff,0,11250.0,3982.225,0,0
+jam,v1 + no RX backoff,0,11500.0,4131.022,0,0
+jam,v1 + no RX backoff,0,11750.0,4268.286,0,0
+jam,v1 + no RX backoff,0,12000.0,4290.214,0,0
+jam,v1 + no RX backoff,0,12250.0,4322.538,0,0
+jam,v1 + no RX backoff,0,12500.0,4344.466,0,0
+jam,v1 + no RX backoff,0,12750.0,4377.928,0,0
+jam,v1 + no RX backoff,0,13000.0,4399.857,0,0
+jam,v1 + no RX backoff,0,13250.0,4432.18,0,0
+jam,v1 + no RX backoff,0,13500.0,4557.91,0,0
+jam,v1 + no RX backoff,0,13750.0,4728.636,0,0
+jam,v1 + no RX backoff,0,14000.0,4887.828,0,0
+jam,v1 + no RX backoff,0,14250.0,5068.948,0,0
+jam,v1 + no RX backoff,0,14500.0,5217.745,0,0
+jam,v1 + no RX backoff,0,14750.0,5378.076,0,0
+jam,v1 + no RX backoff,0,15000.0,5526.873,0,0
+jam,v1 + no RX backoff,0,15250.0,5697.599,0,0
+jam,v1 + no RX backoff,0,15500.0,5846.396,0,0
+jam,v1 + no RX backoff,0,15750.0,6006.726,0,0
+jam,v1 + no RX backoff,0,16000.0,6155.523,0,0
+jam,v1 + no RX backoff,0,16250.0,6326.249,0,0
+jam,v1 + no RX backoff,0,16500.0,6475.046,0,0
+jam,v1 + no RX backoff,0,16750.0,6635.376,0,0
+jam,v1 + no RX backoff,0,17000.0,6784.173,0,0
+jam,v1 + no RX backoff,0,17250.0,6954.899,0,0
+jam,v1 + no RX backoff,0,17500.0,7103.696,0,0
+jam,v1 + no RX backoff,0,17750.0,7264.026,0,0
+jam,v1 + no RX backoff,0,18000.0,7412.823,0,0
+jam,v1 + no RX backoff,0,18250.0,7583.549,0,0
+jam,v1 + no RX backoff,0,18500.0,7732.346,0,0
+jam,v1 + no RX backoff,0,18750.0,7892.676,0,0
+jam,v1 + no RX backoff,0,19000.0,8041.473,0,0
+jam,v1 + no RX backoff,0,19250.0,8212.199,0,0
+jam,v1 + no RX backoff,0,19500.0,8360.996,0,0
+jam,v1 + no RX backoff,0,19750.0,8521.326,0,0
+jam,v1 + no RX backoff,0,20000.0,8670.123,0,0
+jam,v1 + no RX backoff,0,20250.0,9339.809,0,0
+jam,v1 + no RX backoff,0,20500.0,9997.961,0,1
+jam,v1 + no RX backoff,0,20750.0,10657.251,0,1
+jam,v1 + no RX backoff,0,21000.0,11305.008,0,1
+jam,v1 + no RX backoff,0,21250.0,11985.089,0,1
+jam,v1 + no RX backoff,0,21500.0,12643.241,0,1
+jam,v1 + no RX backoff,0,21750.0,13302.531,0,1
+jam,v1 + no RX backoff,0,22000.0,13960.683,0,1
+jam,v1 + no RX backoff,0,22250.0,14619.974,0,1
+jam,v1 + no RX backoff,0,22500.0,15163.929,0,1
+jam,v1 + no RX backoff,0,22750.0,15695.213,0,1
+jam,v1 + no RX backoff,0,23000.0,16216.101,0,1
+jam,v1 + no RX backoff,0,23250.0,16747.385,0,1
+jam,v1 + no RX backoff,0,23500.0,17259.017,0,1
+jam,v1 + no RX backoff,0,23750.0,17800.695,0,1
+jam,v1 + no RX backoff,0,24000.0,18321.584,0,1
+jam,v1 + no RX backoff,0,24250.0,18842.472,0,1
+jam,v1 + no RX backoff,0,24500.0,19354.104,0,1
+jam,v1 + no RX backoff,0,24750.0,19885.388,0,1
+jam,v1 + no RX backoff,0,25000.0,20416.671,0,1
+jam,v1 + no RX backoff,0,25250.0,20937.56,0,1
+jam,v1 + no RX backoff,0,25500.0,21459.587,0,1
+jam,v1 + no RX backoff,0,25750.0,21980.475,0,1
+jam,v1 + no RX backoff,0,26000.0,22511.759,0,1
+jam,v1 + no RX backoff,0,26250.0,23043.042,0,1
+jam,v1 + no RX backoff,0,26500.0,23585.859,0,1
+jam,v1 + no RX backoff,0,26750.0,24117.143,0,1
+jam,v1 + no RX backoff,0,27000.0,24638.031,0,1
+jam,v1 + no RX backoff,0,27250.0,25158.92,0,1
+jam,v1 + no RX backoff,0,27500.0,25701.737,0,1
+jam,v1 + no RX backoff,0,27750.0,26212.23,0,1
+jam,v1 + no RX backoff,0,28000.0,26743.514,0,1
+jam,v1 + no RX backoff,0,28250.0,27274.797,0,1
+jam,v1 + no RX backoff,0,28500.0,27807.219,0,1
+jam,v1 + no RX backoff,0,28750.0,28338.503,0,1
+jam,v1 + no RX backoff,0,29000.0,28859.391,0,1
+jam,v1 + no RX backoff,0,29250.0,29380.28,0,1
+jam,v1 + no RX backoff,0,29500.0,29912.701,0,1
+jam,v1 + no RX backoff,0,29750.0,30443.985,0,1
+jam,v1 + no RX backoff,0,30000.0,30954.478,0,1
+jam,v1 + no RX backoff,0,30250.0,31496.157,0,0
+jam,v1 + no RX backoff,0,30500.0,32038.974,0,0
+jam,v1 + no RX backoff,0,30750.0,32559.862,0,0
+jam,v1 + no RX backoff,0,31000.0,33101.541,0,1
+jam,v1 + no RX backoff,0,31250.0,33632.824,0,1
+jam,v1 + no RX backoff,0,31500.0,34175.641,0,1
+jam,v1 + no RX backoff,0,31750.0,34696.53,0,1
+jam,v1 + no RX backoff,0,32000.0,35227.813,0,1
+jam,v1 + no RX backoff,0,32250.0,35779.887,0,0
+jam,v1 + no RX backoff,0,32500.0,36301.914,0,0
+jam,v1 + no RX backoff,0,32750.0,36802.012,0,1
+jam,v1 + no RX backoff,0,33000.0,37333.296,0,1
+jam,v1 + no RX backoff,0,33250.0,37854.184,0,1
+jam,v1 + no RX backoff,0,33500.0,38386.606,0,1
+jam,v1 + no RX backoff,0,33750.0,38907.495,0,1
+jam,v1 + no RX backoff,0,34000.0,39438.778,0,1
+jam,v1 + no RX backoff,0,34250.0,39949.272,0,1
+jam,v1 + no RX backoff,0,34500.0,40502.484,0,1
+jam,v1 + no RX backoff,0,34750.0,41033.767,0,1
+jam,v1 + no RX backoff,0,35000.0,41565.051,0,1
+jam,v1 + no RX backoff,0,35250.0,42188.602,0,1
+jam,v1 + no RX backoff,0,35500.0,42846.754,0,1
+jam,v1 + no RX backoff,0,35750.0,43495.65,0,1
+jam,v1 + no RX backoff,0,36000.0,44143.407,0,1
+jam,v1 + no RX backoff,0,36250.0,44813.092,0,1
+jam,v1 + no RX backoff,0,36500.0,45471.244,0,1
+jam,v1 + no RX backoff,0,36750.0,46140.93,0,1
+jam,v1 + no RX backoff,0,37000.0,46788.687,0,1
+jam,v1 + no RX backoff,0,37250.0,47468.767,0,1
+jam,v1 + no RX backoff,0,37500.0,48137.314,0,0
+jam,v1 + no RX backoff,0,37750.0,48807.0,0,0
+jam,v1 + no RX backoff,0,38000.0,49465.152,0,0
+jam,v1 + no RX backoff,0,38250.0,50114.047,0,1
+jam,v1 + no RX backoff,0,38500.0,50782.594,0,1
+jam,v1 + no RX backoff,0,38750.0,51452.28,0,1
+jam,v1 + no RX backoff,0,39000.0,52089.642,0,1
+jam,v1 + no RX backoff,0,39250.0,52769.722,0,1
+jam,v1 + no RX backoff,0,39500.0,53417.479,0,1
+jam,v1 + no RX backoff,0,39750.0,54066.375,0,1
+jam,v1 + no RX backoff,0,40000.0,54724.527,0,1
+jam,v1 + no RX backoff,0,40250.0,54895.252,0,0
+jam,v1 + no RX backoff,0,40500.0,55044.049,0,0
+jam,v1 + no RX backoff,0,40750.0,55204.38,0,0
+jam,v1 + no RX backoff,0,41000.0,55353.177,0,0
+jam,v1 + no RX backoff,0,41250.0,55523.902,0,0
+jam,v1 + no RX backoff,0,41500.0,55672.699,0,0
+jam,v1 + no RX backoff,0,41750.0,55833.03,0,0
+jam,v1 + no RX backoff,0,42000.0,55981.827,0,0
+jam,v1 + no RX backoff,0,42250.0,56152.552,0,0
+jam,v1 + no RX backoff,0,42500.0,56301.349,0,0
+jam,v1 + no RX backoff,0,42750.0,56461.68,0,0
+jam,v1 + no RX backoff,0,43000.0,56610.477,0,0
+jam,v1 + no RX backoff,0,43250.0,56781.202,0,0
+jam,v1 + no RX backoff,0,43500.0,56929.999,0,0
+jam,v1 + no RX backoff,0,43750.0,57090.33,0,0
+jam,v1 + no RX backoff,0,44000.0,57239.127,0,0
+jam,v1 + no RX backoff,0,44250.0,57409.852,0,0
+jam,v1 + no RX backoff,0,44500.0,57558.649,0,0
+jam,v1 + no RX backoff,0,44750.0,57718.98,0,0
+jam,v1 + no RX backoff,0,45000.0,57867.777,0,0
+jam,v1 + no RX backoff,0,45250.0,58038.502,0,0
+jam,v1 + no RX backoff,0,45500.0,58197.694,0,0
+jam,v1 + no RX backoff,0,45750.0,58254.223,0,0
+jam,v1 + no RX backoff,0,46000.0,58403.02,0,0
+jam,v1 + no RX backoff,0,46250.0,58573.746,0,0
+jam,v1 + no RX backoff,0,46500.0,58722.543,0,0
+jam,v1 + no RX backoff,0,46750.0,58882.873,0,0
+jam,v1 + no RX backoff,0,47000.0,59031.67,0,0
+jam,v1 + no RX backoff,0,47250.0,59192.001,0,0
+jam,v1 + no RX backoff,0,47500.0,59340.798,0,0
+jam,v1 + no RX backoff,0,47750.0,59501.128,0,0
+jam,v1 + no RX backoff,0,48000.0,59660.32,0,0
+jam,v1 + no RX backoff,0,48250.0,59831.046,0,0
+jam,v1 + no RX backoff,0,48500.0,59979.843,0,0
+jam,v1 + no RX backoff,0,48750.0,60140.173,0,0
+jam,v1 + no RX backoff,0,49000.0,60288.97,0,0
+jam,v1 + no RX backoff,0,49250.0,60459.696,0,0
+jam,v1 + no RX backoff,0,49500.0,60608.493,0,0
+jam,v1 + no RX backoff,0,49750.0,60768.823,0,0
+jam,v1 + no RX backoff,0,50000.0,60917.62,0,0
+jam,v1 + no RX backoff,0,50250.0,61088.346,0,0
+jam,v1 + no RX backoff,0,50500.0,61237.143,0,0
+jam,v1 + no RX backoff,0,50750.0,61397.473,0,0
+jam,v1 + no RX backoff,0,51000.0,61546.27,0,0
+jam,v1 + no RX backoff,0,51250.0,61716.996,0,0
+jam,v1 + no RX backoff,0,51500.0,61865.793,0,0
+jam,v1 + no RX backoff,0,51750.0,62026.123,0,0
+jam,v1 + no RX backoff,0,52000.0,62174.92,0,0
+jam,v1 + no RX backoff,0,52250.0,62345.646,0,0
+jam,v1 + no RX backoff,0,52500.0,62494.443,0,0
+jam,v1 + no RX backoff,0,52750.0,62654.773,0,0
+jam,v1 + no RX backoff,0,53000.0,62699.769,0,0
+jam,v1 + no RX backoff,0,53250.0,62870.494,0,0
+jam,v1 + no RX backoff,0,53500.0,63019.291,0,0
+jam,v1 + no RX backoff,0,53750.0,63179.622,0,0
+jam,v1 + no RX backoff,0,54000.0,63328.419,0,0
+jam,v1 + no RX backoff,0,54250.0,63499.144,0,0
+jam,v1 + no RX backoff,0,54500.0,63647.941,0,0
+jam,v1 + no RX backoff,0,54750.0,63808.272,0,0
+jam,v1 + no RX backoff,0,55000.0,63957.069,0,0
+jam,v1 + no RX backoff,0,55250.0,64138.189,0,0
+jam,v1 + no RX backoff,0,55500.0,64286.986,0,0
+jam,v1 + no RX backoff,0,55750.0,64447.317,0,0
+jam,v1 + no RX backoff,0,56000.0,64596.114,0,0
+jam,v1 + no RX backoff,0,56250.0,64766.839,0,0
+jam,v1 + no RX backoff,0,56500.0,64834.902,0,0
+jam,v1 + no RX backoff,0,56750.0,64868.364,0,0
+jam,v1 + no RX backoff,0,57000.0,64890.292,0,0
+jam,v1 + no RX backoff,0,57250.0,64922.616,0,0
+jam,v1 + no RX backoff,0,57500.0,64944.544,0,0
+jam,v1 + no RX backoff,0,57750.0,64988.401,0,0
+jam,v1 + no RX backoff,0,58000.0,65010.33,0,0
+jam,v1 + no RX backoff,0,58250.0,65100.321,0,0
+jam,v1 + no RX backoff,0,58500.0,65249.118,0,0
+jam,v1 + no RX backoff,0,58750.0,65409.448,0,0
+jam,v1 + no RX backoff,0,59000.0,65558.245,0,0
+jam,v1 + no RX backoff,0,59250.0,65728.971,0,0
+jam,v1 + no RX backoff,0,59500.0,65877.768,0,0
+jam,v1 + no RX backoff,0,59750.0,66038.098,0,0
+jam,v1 + no RX backoff,0,60000.0,66186.895,0,0
+inject then jam,v0 baseline,0,250.0,119.596,0,0
+inject then jam,v0 baseline,0,500.0,230.587,0,0
+inject then jam,v0 baseline,0,750.0,350.183,0,0
+inject then jam,v0 baseline,0,1000.0,461.174,0,0
+inject then jam,v0 baseline,0,1250.0,596.257,0,0
+inject then jam,v0 baseline,0,1500.0,707.249,0,0
+inject then jam,v0 baseline,0,1750.0,826.844,0,0
+inject then jam,v0 baseline,0,2000.0,937.836,0,0
+inject then jam,v0 baseline,0,2250.0,1030.759,0,0
+inject then jam,v0 baseline,0,2500.0,1047.107,0,0
+inject then jam,v0 baseline,0,2750.0,1063.454,0,0
+inject then jam,v0 baseline,0,3000.0,1088.406,0,0
+inject then jam,v0 baseline,0,3250.0,1112.497,0,0
+inject then jam,v0 baseline,0,3500.0,1128.845,0,0
+inject then jam,v0 baseline,0,3750.0,1145.192,0,0
+inject then jam,v0 baseline,0,4000.0,1170.144,0,0
+inject then jam,v0 baseline,0,4250.0,1201.979,0,0
+inject then jam,v0 baseline,0,4500.0,1218.326,0,0
+inject then jam,v0 baseline,0,4750.0,1312.11,0,0
+inject then jam,v0 baseline,0,5000.0,1423.102,0,0
+inject then jam,v0 baseline,0,5250.0,1550.441,0,0
+inject then jam,v0 baseline,0,5500.0,1661.432,0,0
+inject then jam,v0 baseline,0,5750.0,1781.028,0,0
+inject then jam,v0 baseline,0,6000.0,1892.02,0,0
+inject then jam,v0 baseline,0,6250.0,1984.082,0,0
+inject then jam,v0 baseline,0,6500.0,2000.43,0,0
+inject then jam,v0 baseline,0,6750.0,2025.382,0,0
+inject then jam,v0 baseline,0,7000.0,2041.729,0,0
+inject then jam,v0 baseline,0,7250.0,2065.82,0,0
+inject then jam,v0 baseline,0,7500.0,2082.168,0,0
+inject then jam,v0 baseline,0,7750.0,2107.12,0,0
+inject then jam,v0 baseline,0,8000.0,2115.724,0,0
+inject then jam,v0 baseline,0,8250.0,2139.815,0,0
+inject then jam,v0 baseline,0,8500.0,2148.419,0,0
+inject then jam,v0 baseline,0,8750.0,2173.37,0,0
+inject then jam,v0 baseline,0,9000.0,2189.718,0,0
+inject then jam,v0 baseline,0,9250.0,2213.809,0,0
+inject then jam,v0 baseline,0,9500.0,2230.157,0,0
+inject then jam,v0 baseline,0,9750.0,2255.108,0,0
+inject then jam,v0 baseline,0,10000.0,2373.844,0,0
+inject then jam,v0 baseline,0,10250.0,2501.183,0,0
+inject then jam,v0 baseline,0,10500.0,2612.174,0,0
+inject then jam,v0 baseline,0,10750.0,2731.77,0,0
+inject then jam,v0 baseline,0,11000.0,2842.762,0,0
+inject then jam,v0 baseline,0,11250.0,2970.101,0,0
+inject then jam,v0 baseline,0,11500.0,3081.092,0,0
+inject then jam,v0 baseline,0,11750.0,3183.48,0,0
+inject then jam,v0 baseline,0,12000.0,3199.828,0,0
+inject then jam,v0 baseline,0,12250.0,3223.919,0,0
+inject then jam,v0 baseline,0,12500.0,3240.266,0,0
+inject then jam,v0 baseline,0,12750.0,3265.218,0,0
+inject then jam,v0 baseline,0,13000.0,3281.566,0,0
+inject then jam,v0 baseline,0,13250.0,3305.657,0,0
+inject then jam,v0 baseline,0,13500.0,3399.44,0,0
+inject then jam,v0 baseline,0,13750.0,3526.78,0,0
+inject then jam,v0 baseline,0,14000.0,3645.515,0,0
+inject then jam,v0 baseline,0,14250.0,3780.598,0,0
+inject then jam,v0 baseline,0,14500.0,3891.589,0,0
+inject then jam,v0 baseline,0,14750.0,4011.185,0,0
+inject then jam,v0 baseline,0,15000.0,4122.176,0,0
+inject then jam,v0 baseline,0,15250.0,4265.003,0,0
+inject then jam,v0 baseline,0,15500.0,4383.738,0,0
+inject then jam,v0 baseline,0,15750.0,4511.077,0,0
+inject then jam,v0 baseline,0,16000.0,4629.812,0,0
+inject then jam,v0 baseline,0,16250.0,4772.639,0,0
+inject then jam,v0 baseline,0,16500.0,4891.374,0,0
+inject then jam,v0 baseline,0,16750.0,5018.713,0,0
+inject then jam,v0 baseline,0,17000.0,5137.448,0,0
+inject then jam,v0 baseline,0,17250.0,5264.788,0,0
+inject then jam,v0 baseline,0,17500.0,5375.779,0,0
+inject then jam,v0 baseline,0,17750.0,5495.375,0,0
+inject then jam,v0 baseline,0,18000.0,5606.366,0,0
+inject then jam,v0 baseline,0,18250.0,5733.706,0,0
+inject then jam,v0 baseline,0,18500.0,5844.697,0,0
+inject then jam,v0 baseline,0,18750.0,5964.293,0,0
+inject then jam,v0 baseline,0,19000.0,6075.284,0,0
+inject then jam,v0 baseline,0,19250.0,6202.624,0,0
+inject then jam,v0 baseline,0,19500.0,6313.615,0,0
+inject then jam,v0 baseline,0,19750.0,6433.211,0,0
+inject then jam,v0 baseline,0,20000.0,6544.202,0,0
+inject then jam,v0 baseline,0,20250.0,7035.491,0,0
+inject then jam,v0 baseline,0,20500.0,7518.175,0,0
+inject then jam,v0 baseline,0,20750.0,8017.207,0,0
+inject then jam,v0 baseline,0,21000.0,8499.892,0,0
+inject then jam,v0 baseline,0,21250.0,8998.924,0,0
+inject then jam,v0 baseline,0,21500.0,9473.864,0,0
+inject then jam,v0 baseline,0,21750.0,9957.409,0,0
+inject then jam,v0 baseline,0,22000.0,10447.837,0,0
+inject then jam,v0 baseline,0,22250.0,10931.382,0,0
+inject then jam,v0 baseline,0,22500.0,11336.63,0,0
+inject then jam,v0 baseline,0,22750.0,11716.927,0,0
+inject then jam,v0 baseline,0,23000.0,12112.711,0,0
+inject then jam,v0 baseline,0,23250.0,12493.008,0,0
+inject then jam,v0 baseline,0,23500.0,12905.14,0,0
+inject then jam,v0 baseline,0,23750.0,13293.18,0,0
+inject then jam,v0 baseline,0,24000.0,13681.22,0,0
+inject then jam,v0 baseline,0,24250.0,14069.261,0,0
+inject then jam,v0 baseline,0,24500.0,14473.649,0,0
+inject then jam,v0 baseline,0,24750.0,14861.689,0,0
+inject then jam,v0 baseline,0,25000.0,15265.217,0,0
+inject then jam,v0 baseline,0,25250.0,15653.257,0,0
+inject then jam,v0 baseline,0,25500.0,16057.645,0,0
+inject then jam,v0 baseline,0,25750.0,16445.686,0,0
+inject then jam,v0 baseline,0,26000.0,16825.982,0,0
+inject then jam,v0 baseline,0,26250.0,17229.51,0,0
+inject then jam,v0 baseline,0,26500.0,17633.898,0,0
+inject then jam,v0 baseline,0,26750.0,18037.426,0,0
+inject then jam,v0 baseline,0,27000.0,18394.492,0,0
+inject then jam,v0 baseline,0,27250.0,18798.019,0,0
+inject then jam,v0 baseline,0,27500.0,19194.664,0,0
+inject then jam,v0 baseline,0,27750.0,19590.448,0,0
+inject then jam,v0 baseline,0,28000.0,19978.488,0,0
+inject then jam,v0 baseline,0,28250.0,20358.785,0,0
+inject then jam,v0 baseline,0,28500.0,20732.198,0,0
+inject then jam,v0 baseline,0,28750.0,21135.726,0,0
+inject then jam,v0 baseline,0,29000.0,21523.766,0,0
+inject then jam,v0 baseline,0,29250.0,21919.55,0,0
+inject then jam,v0 baseline,0,29500.0,22316.195,0,0
+inject then jam,v0 baseline,0,29750.0,22719.722,0,0
+inject then jam,v0 baseline,0,30000.0,23107.763,0,0
+inject then jam,v0 baseline,0,30250.0,23511.29,0,0
+inject then jam,v0 baseline,0,30500.0,23915.678,0,0
+inject then jam,v0 baseline,0,30750.0,24303.719,0,0
+inject then jam,v0 baseline,0,31000.0,24691.759,0,0
+inject then jam,v0 baseline,0,31250.0,25087.543,0,0
+inject then jam,v0 baseline,0,31500.0,25499.675,0,0
+inject then jam,v0 baseline,0,31750.0,25895.459,0,0
+inject then jam,v0 baseline,0,32000.0,26291.243,0,0
+inject then jam,v0 baseline,0,32250.0,26687.027,0,0
+inject then jam,v0 baseline,0,32500.0,27091.415,0,0
+inject then jam,v0 baseline,0,32750.0,27487.199,0,0
+inject then jam,v0 baseline,0,33000.0,27882.983,0,0
+inject then jam,v0 baseline,0,33250.0,28286.51,0,0
+inject then jam,v0 baseline,0,33500.0,28683.155,0,0
+inject then jam,v0 baseline,0,33750.0,29086.682,0,0
+inject then jam,v0 baseline,0,34000.0,29474.723,0,0
+inject then jam,v0 baseline,0,34250.0,29870.507,0,0
+inject then jam,v0 baseline,0,34500.0,30267.151,0,0
+inject then jam,v0 baseline,0,34750.0,30662.935,0,0
+inject then jam,v0 baseline,0,35000.0,31050.976,0,0
+inject then jam,v0 baseline,0,35250.0,31515.592,0,0
+inject then jam,v0 baseline,0,35500.0,32006.02,0,0
+inject then jam,v0 baseline,0,35750.0,32505.052,0,0
+inject then jam,v0 baseline,0,36000.0,32995.48,0,0
+inject then jam,v0 baseline,0,36250.0,33486.768,0,0
+inject then jam,v0 baseline,0,36500.0,33969.452,0,0
+inject then jam,v0 baseline,0,36750.0,34452.997,0,0
+inject then jam,v0 baseline,0,37000.0,34943.425,0,0
+inject then jam,v0 baseline,0,37250.0,35442.457,0,0
+inject then jam,v0 baseline,0,37500.0,35925.142,0,0
+inject then jam,v0 baseline,0,37750.0,36416.43,0,0
+inject then jam,v0 baseline,0,38000.0,36906.858,0,0
+inject then jam,v0 baseline,0,38250.0,37413.634,0,0
+inject then jam,v0 baseline,0,38500.0,37904.062,0,0
+inject then jam,v0 baseline,0,38750.0,38395.35,0,0
+inject then jam,v0 baseline,0,39000.0,38885.778,0,0
+inject then jam,v0 baseline,0,39250.0,39369.323,0,0
+inject then jam,v0 baseline,0,39500.0,39859.751,0,0
+inject then jam,v0 baseline,0,39750.0,40358.783,0,0
+inject then jam,v0 baseline,0,40000.0,40849.211,0,0
+inject then jam,v0 baseline,0,40250.0,40976.55,0,0
+inject then jam,v0 baseline,0,40500.0,41087.542,0,0
+inject then jam,v0 baseline,0,40750.0,41207.137,0,0
+inject then jam,v0 baseline,0,41000.0,41318.129,0,0
+inject then jam,v0 baseline,0,41250.0,41445.468,0,0
+inject then jam,v0 baseline,0,41500.0,41556.46,0,0
+inject then jam,v0 baseline,0,41750.0,41676.055,0,0
+inject then jam,v0 baseline,0,42000.0,41787.047,0,0
+inject then jam,v0 baseline,0,42250.0,41914.386,0,0
+inject then jam,v0 baseline,0,42500.0,42025.378,0,0
+inject then jam,v0 baseline,0,42750.0,42144.973,0,0
+inject then jam,v0 baseline,0,43000.0,42255.965,0,0
+inject then jam,v0 baseline,0,43250.0,42383.304,0,0
+inject then jam,v0 baseline,0,43500.0,42494.296,0,0
+inject then jam,v0 baseline,0,43750.0,42613.891,0,0
+inject then jam,v0 baseline,0,44000.0,42724.883,0,0
+inject then jam,v0 baseline,0,44250.0,42852.222,0,0
+inject then jam,v0 baseline,0,44500.0,42963.214,0,0
+inject then jam,v0 baseline,0,44750.0,43082.809,0,0
+inject then jam,v0 baseline,0,45000.0,43193.801,0,0
+inject then jam,v0 baseline,0,45250.0,43321.14,0,0
+inject then jam,v0 baseline,0,45500.0,43439.875,0,0
+inject then jam,v0 baseline,0,45750.0,43482.035,0,0
+inject then jam,v0 baseline,0,46000.0,43593.026,0,0
+inject then jam,v0 baseline,0,46250.0,43720.366,0,0
+inject then jam,v0 baseline,0,46500.0,43831.357,0,0
+inject then jam,v0 baseline,0,46750.0,43950.953,0,0
+inject then jam,v0 baseline,0,47000.0,44061.944,0,0
+inject then jam,v0 baseline,0,47250.0,44189.284,0,0
+inject then jam,v0 baseline,0,47500.0,44300.275,0,0
+inject then jam,v0 baseline,0,47750.0,44419.871,0,0
+inject then jam,v0 baseline,0,48000.0,44538.606,0,0
+inject then jam,v0 baseline,0,48250.0,44665.945,0,0
+inject then jam,v0 baseline,0,48500.0,44776.937,0,0
+inject then jam,v0 baseline,0,48750.0,44896.532,0,0
+inject then jam,v0 baseline,0,49000.0,45007.524,0,0
+inject then jam,v0 baseline,0,49250.0,45134.863,0,0
+inject then jam,v0 baseline,0,49500.0,45245.855,0,0
+inject then jam,v0 baseline,0,49750.0,45365.45,0,0
+inject then jam,v0 baseline,0,50000.0,45476.442,0,0
+inject then jam,v0 baseline,0,50250.0,45603.781,0,0
+inject then jam,v0 baseline,0,50500.0,45714.773,0,0
+inject then jam,v0 baseline,0,50750.0,45834.368,0,0
+inject then jam,v0 baseline,0,51000.0,45945.36,0,0
+inject then jam,v0 baseline,0,51250.0,46072.699,0,0
+inject then jam,v0 baseline,0,51500.0,46183.691,0,0
+inject then jam,v0 baseline,0,51750.0,46303.286,0,0
+inject then jam,v0 baseline,0,52000.0,46414.278,0,0
+inject then jam,v0 baseline,0,52250.0,46541.617,0,0
+inject then jam,v0 baseline,0,52500.0,46652.609,0,0
+inject then jam,v0 baseline,0,52750.0,46772.204,0,0
+inject then jam,v0 baseline,0,53000.0,46805.76,0,0
+inject then jam,v0 baseline,0,53250.0,46933.099,0,0
+inject then jam,v0 baseline,0,53500.0,47044.091,0,0
+inject then jam,v0 baseline,0,53750.0,47163.686,0,0
+inject then jam,v0 baseline,0,54000.0,47274.678,0,0
+inject then jam,v0 baseline,0,54250.0,47402.017,0,0
+inject then jam,v0 baseline,0,54500.0,47513.009,0,0
+inject then jam,v0 baseline,0,54750.0,47632.604,0,0
+inject then jam,v0 baseline,0,55000.0,47743.596,0,0
+inject then jam,v0 baseline,0,55250.0,47878.679,0,0
+inject then jam,v0 baseline,0,55500.0,47989.67,0,0
+inject then jam,v0 baseline,0,55750.0,48109.266,0,0
+inject then jam,v0 baseline,0,56000.0,48220.258,0,0
+inject then jam,v0 baseline,0,56250.0,48347.597,0,0
+inject then jam,v0 baseline,0,56500.0,48398.36,0,0
+inject then jam,v0 baseline,0,56750.0,48423.312,0,0
+inject then jam,v0 baseline,0,57000.0,48439.66,0,0
+inject then jam,v0 baseline,0,57250.0,48463.751,0,0
+inject then jam,v0 baseline,0,57500.0,48480.098,0,0
+inject then jam,v0 baseline,0,57750.0,48512.794,0,0
+inject then jam,v0 baseline,0,58000.0,48529.141,0,0
+inject then jam,v0 baseline,0,58250.0,48596.252,0,0
+inject then jam,v0 baseline,0,58500.0,48707.244,0,0
+inject then jam,v0 baseline,0,58750.0,48826.84,0,0
+inject then jam,v0 baseline,0,59000.0,48937.831,0,0
+inject then jam,v0 baseline,0,59250.0,49057.427,0,0
+inject then jam,v0 baseline,0,59500.0,49168.418,0,0
+inject then jam,v0 baseline,0,59750.0,49288.014,0,0
+inject then jam,v0 baseline,0,60000.0,49399.006,0,0
+inject then jam,v1 hardened,0,250.0,160.33,0,0
+inject then jam,v1 hardened,0,500.0,309.127,0,0
+inject then jam,v1 hardened,0,750.0,469.458,0,0
+inject then jam,v1 hardened,0,1000.0,618.255,0,0
+inject then jam,v1 hardened,0,1250.0,799.376,0,0
+inject then jam,v1 hardened,0,1500.0,948.173,0,0
+inject then jam,v1 hardened,0,1750.0,1108.503,0,0
+inject then jam,v1 hardened,0,2000.0,1257.3,0,0
+inject then jam,v1 hardened,0,2250.0,1381.891,0,0
+inject then jam,v1 hardened,0,2500.0,1403.82,0,0
+inject then jam,v1 hardened,0,2750.0,1425.748,0,0
+inject then jam,v1 hardened,0,3000.0,1459.21,0,0
+inject then jam,v1 hardened,0,3250.0,1491.534,0,0
+inject then jam,v1 hardened,0,3500.0,1513.462,0,0
+inject then jam,v1 hardened,0,3750.0,1535.391,0,0
+inject then jam,v1 hardened,0,4000.0,1568.853,0,0
+inject then jam,v1 hardened,0,4250.0,1611.571,0,0
+inject then jam,v1 hardened,0,4500.0,1633.5,0,0
+inject then jam,v1 hardened,0,4750.0,1759.23,0,0
+inject then jam,v1 hardened,0,5000.0,1908.027,0,0
+inject then jam,v1 hardened,0,5250.0,2078.752,0,0
+inject then jam,v1 hardened,0,5500.0,2227.549,0,0
+inject then jam,v1 hardened,0,5750.0,2387.88,0,0
+inject then jam,v1 hardened,0,6000.0,2536.677,0,0
+inject then jam,v1 hardened,0,6250.0,2660.13,0,0
+inject then jam,v1 hardened,0,6500.0,2682.058,0,0
+inject then jam,v1 hardened,0,6750.0,2715.52,0,0
+inject then jam,v1 hardened,0,7000.0,2737.449,0,0
+inject then jam,v1 hardened,0,7250.0,2769.772,0,0
+inject then jam,v1 hardened,0,7500.0,2791.701,0,0
+inject then jam,v1 hardened,0,7750.0,2825.163,0,0
+inject then jam,v1 hardened,0,8000.0,2836.696,0,0
+inject then jam,v1 hardened,0,8250.0,2869.02,0,0
+inject then jam,v1 hardened,0,8500.0,2880.553,0,0
+inject then jam,v1 hardened,0,8750.0,2914.015,0,0
+inject then jam,v1 hardened,0,9000.0,2935.944,0,0
+inject then jam,v1 hardened,0,9250.0,2968.267,0,0
+inject then jam,v1 hardened,0,9500.0,2990.196,0,0
+inject then jam,v1 hardened,0,9750.0,3023.658,0,0
+inject then jam,v1 hardened,0,10000.0,3182.85,0,0
+inject then jam,v1 hardened,0,10250.0,3353.575,0,0
+inject then jam,v1 hardened,0,10500.0,3502.372,0,0
+inject then jam,v1 hardened,0,10750.0,3662.703,0,0
+inject then jam,v1 hardened,0,11000.0,3811.5,0,0
+inject then jam,v1 hardened,0,11250.0,3982.225,0,0
+inject then jam,v1 hardened,0,11500.0,4131.022,0,0
+inject then jam,v1 hardened,0,11750.0,4268.286,0,0
+inject then jam,v1 hardened,0,12000.0,4290.214,0,0
+inject then jam,v1 hardened,0,12250.0,4322.538,0,0
+inject then jam,v1 hardened,0,12500.0,4344.466,0,0
+inject then jam,v1 hardened,0,12750.0,4377.928,0,0
+inject then jam,v1 hardened,0,13000.0,4399.857,0,0
+inject then jam,v1 hardened,0,13250.0,4432.18,0,0
+inject then jam,v1 hardened,0,13500.0,4557.91,0,0
+inject then jam,v1 hardened,0,13750.0,4728.636,0,0
+inject then jam,v1 hardened,0,14000.0,4887.828,0,0
+inject then jam,v1 hardened,0,14250.0,5068.948,0,0
+inject then jam,v1 hardened,0,14500.0,5217.745,0,0
+inject then jam,v1 hardened,0,14750.0,5378.076,0,0
+inject then jam,v1 hardened,0,15000.0,5526.873,0,0
+inject then jam,v1 hardened,0,15250.0,5718.389,0,0
+inject then jam,v1 hardened,0,15500.0,5877.581,0,0
+inject then jam,v1 hardened,0,15750.0,6048.306,0,0
+inject then jam,v1 hardened,0,16000.0,6207.498,0,0
+inject then jam,v1 hardened,0,16250.0,6399.014,0,0
+inject then jam,v1 hardened,0,16500.0,6558.206,0,0
+inject then jam,v1 hardened,0,16750.0,6728.931,0,0
+inject then jam,v1 hardened,0,17000.0,6888.123,0,0
+inject then jam,v1 hardened,0,17250.0,7058.849,0,0
+inject then jam,v1 hardened,0,17500.0,7207.646,0,0
+inject then jam,v1 hardened,0,17750.0,7367.976,0,0
+inject then jam,v1 hardened,0,18000.0,7516.773,0,0
+inject then jam,v1 hardened,0,18250.0,7687.499,0,0
+inject then jam,v1 hardened,0,18500.0,7836.296,0,0
+inject then jam,v1 hardened,0,18750.0,7996.626,0,0
+inject then jam,v1 hardened,0,19000.0,8145.423,0,0
+inject then jam,v1 hardened,0,19250.0,8316.149,0,0
+inject then jam,v1 hardened,0,19500.0,8464.946,0,0
+inject then jam,v1 hardened,0,19750.0,8625.276,0,0
+inject then jam,v1 hardened,0,20000.0,8774.073,0,0
+inject then jam,v1 hardened,0,20250.0,9277.439,1,0
+inject then jam,v1 hardened,0,20500.0,9592.556,2,1
+inject then jam,v1 hardened,0,20750.0,9877.626,3,1
+inject then jam,v1 hardened,0,21000.0,10088.793,3,1
+inject then jam,v1 hardened,0,21250.0,10332.284,4,1
+inject then jam,v1 hardened,0,21500.0,10481.081,4,1
+inject then jam,v1 hardened,0,21750.0,10662.201,4,1
+inject then jam,v1 hardened,0,22000.0,10821.393,4,1
+inject then jam,v1 hardened,0,22250.0,11002.514,4,1
+inject then jam,v1 hardened,0,22500.0,11078.694,4,1
+inject then jam,v1 hardened,0,22750.0,11131.808,4,1
+inject then jam,v1 hardened,0,23000.0,11184.921,4,1
+inject then jam,v1 hardened,0,23250.0,11227.64,4,1
+inject then jam,v1 hardened,0,23500.0,11302.682,4,1
+inject then jam,v1 hardened,0,23750.0,11314.215,4,1
+inject then jam,v1 hardened,0,24000.0,11398.514,4,1
+inject then jam,v1 hardened,0,24250.0,11430.837,4,1
+inject then jam,v1 hardened,0,24500.0,11505.879,4,1
+inject then jam,v1 hardened,0,24750.0,11527.808,4,1
+inject then jam,v1 hardened,0,25000.0,11560.131,4,1
+inject then jam,v1 hardened,0,25250.0,11613.245,4,1
+inject then jam,v1 hardened,0,25500.0,11677.892,4,1
+inject then jam,v1 hardened,0,25750.0,11699.82,4,1
+inject then jam,v1 hardened,0,26000.0,11711.354,4,1
+inject then jam,v1 hardened,0,26250.0,11764.467,4,1
+inject then jam,v1 hardened,0,26500.0,11797.929,4,1
+inject then jam,v1 hardened,0,26750.0,11819.858,4,1
+inject then jam,v1 hardened,0,27000.0,11841.786,4,1
+inject then jam,v1 hardened,0,27250.0,11863.715,4,1
+inject then jam,v1 hardened,0,27500.0,11917.967,4,1
+inject then jam,v1 hardened,0,27750.0,11929.5,4,1
+inject then jam,v1 hardened,0,28000.0,11982.614,4,1
+inject then jam,v1 hardened,0,28250.0,12014.937,4,1
+inject then jam,v1 hardened,0,28500.0,12048.399,4,1
+inject then jam,v1 hardened,0,28750.0,12080.723,4,1
+inject then jam,v1 hardened,0,29000.0,12123.441,4,1
+inject then jam,v1 hardened,0,29250.0,12155.765,4,1
+inject then jam,v1 hardened,0,29500.0,12210.017,4,1
+inject then jam,v1 hardened,0,29750.0,12263.13,4,1
+inject then jam,v1 hardened,0,30000.0,12326.639,4,1
+inject then jam,v1 hardened,0,30250.0,12338.172,4,1
+inject then jam,v1 hardened,0,30500.0,12402.819,4,1
+inject then jam,v1 hardened,0,30750.0,12445.538,4,1
+inject then jam,v1 hardened,0,31000.0,12498.651,4,1
+inject then jam,v1 hardened,0,31250.0,12551.765,4,1
+inject then jam,v1 hardened,0,31500.0,12585.227,4,1
+inject then jam,v1 hardened,0,31750.0,12607.155,4,1
+inject then jam,v1 hardened,0,32000.0,12660.269,4,1
+inject then jam,v1 hardened,0,32250.0,12713.382,4,1
+inject then jam,v1 hardened,0,32500.0,12757.239,4,1
+inject then jam,v1 hardened,0,32750.0,12820.748,4,1
+inject then jam,v1 hardened,0,33000.0,12884.256,4,1
+inject then jam,v1 hardened,0,33250.0,12937.37,4,1
+inject then jam,v1 hardened,0,33500.0,12970.832,4,1
+inject then jam,v1 hardened,0,33750.0,13013.55,4,1
+inject then jam,v1 hardened,0,34000.0,13066.664,4,1
+inject then jam,v1 hardened,0,34250.0,13109.382,4,1
+inject then jam,v1 hardened,0,34500.0,13174.029,4,1
+inject then jam,v1 hardened,0,34750.0,13206.353,4,1
+inject then jam,v1 hardened,0,35000.0,13280.256,4,1
+inject then jam,v1 hardened,0,35250.0,13436.033,4,1
+inject then jam,v1 hardened,0,35500.0,13636.805,4,1
+inject then jam,v1 hardened,0,35750.0,13817.925,4,1
+inject then jam,v1 hardened,0,36000.0,13977.117,4,1
+inject then jam,v1 hardened,0,36250.0,14147.843,4,1
+inject then jam,v1 hardened,0,36500.0,14327.825,4,1
+inject then jam,v1 hardened,0,36750.0,14498.55,4,1
+inject then jam,v1 hardened,0,37000.0,14678.532,4,1
+inject then jam,v1 hardened,0,37250.0,14859.653,4,1
+inject then jam,v1 hardened,0,37500.0,15008.45,4,1
+inject then jam,v1 hardened,0,37750.0,15220.755,4,1
+inject then jam,v1 hardened,0,38000.0,15400.737,4,1
+inject then jam,v1 hardened,0,38250.0,15550.673,4,1
+inject then jam,v1 hardened,0,38500.0,15741.05,4,1
+inject then jam,v1 hardened,0,38750.0,15911.775,4,1
+inject then jam,v1 hardened,0,39000.0,16050.177,4,1
+inject then jam,v1 hardened,0,39250.0,16220.903,4,1
+inject then jam,v1 hardened,0,39500.0,16400.885,4,1
+inject then jam,v1 hardened,0,39750.0,16592.4,4,1
+inject then jam,v1 hardened,0,40000.0,16782.777,4,1
+inject then jam,v1 hardened,0,40250.0,16943.108,4,1
+inject then jam,v1 hardened,0,40500.0,17081.51,4,1
+inject then jam,v1 hardened,0,40750.0,17231.445,4,1
+inject then jam,v1 hardened,0,41000.0,17369.847,4,1
+inject then jam,v1 hardened,0,41250.0,17519.783,4,1
+inject then jam,v1 hardened,0,41500.0,17658.185,4,1
+inject then jam,v1 hardened,0,41750.0,17808.12,4,1
+inject then jam,v1 hardened,0,42000.0,17946.522,3,1
+inject then jam,v1 hardened,0,42250.0,18106.853,3,0
+inject then jam,v1 hardened,0,42500.0,18245.255,3,0
+inject then jam,v1 hardened,0,42750.0,18395.19,3,0
+inject then jam,v1 hardened,0,43000.0,18533.592,2,1
+inject then jam,v1 hardened,0,43250.0,18693.923,2,0
+inject then jam,v1 hardened,0,43500.0,18832.325,2,0
+inject then jam,v1 hardened,0,43750.0,18982.26,2,1
+inject then jam,v1 hardened,0,44000.0,19120.662,1,1
+inject then jam,v1 hardened,0,44250.0,19291.388,1,0
+inject then jam,v1 hardened,0,44500.0,19429.79,1,0
+inject then jam,v1 hardened,0,44750.0,19579.725,1,0
+inject then jam,v1 hardened,0,45000.0,19728.522,0,0
+inject then jam,v1 hardened,0,45250.0,19899.248,0,0
+inject then jam,v1 hardened,0,45500.0,20058.44,0,0
+inject then jam,v1 hardened,0,45750.0,20114.969,0,0
+inject then jam,v1 hardened,0,46000.0,20263.766,0,0
+inject then jam,v1 hardened,0,46250.0,20434.491,0,0
+inject then jam,v1 hardened,0,46500.0,20583.288,0,0
+inject then jam,v1 hardened,0,46750.0,20743.619,0,0
+inject then jam,v1 hardened,0,47000.0,20892.416,0,0
+inject then jam,v1 hardened,0,47250.0,21052.746,0,0
+inject then jam,v1 hardened,0,47500.0,21201.543,0,0
+inject then jam,v1 hardened,0,47750.0,21361.874,0,0
+inject then jam,v1 hardened,0,48000.0,21521.066,0,0
+inject then jam,v1 hardened,0,48250.0,21691.791,0,0
+inject then jam,v1 hardened,0,48500.0,21840.588,0,0
+inject then jam,v1 hardened,0,48750.0,22000.919,0,0
+inject then jam,v1 hardened,0,49000.0,22149.716,0,0
+inject then jam,v1 hardened,0,49250.0,22320.441,0,0
+inject then jam,v1 hardened,0,49500.0,22469.238,0,0
+inject then jam,v1 hardened,0,49750.0,22629.569,0,0
+inject then jam,v1 hardened,0,50000.0,22778.366,0,0
+inject then jam,v1 hardened,0,50250.0,22949.091,0,0
+inject then jam,v1 hardened,0,50500.0,23097.888,0,0
+inject then jam,v1 hardened,0,50750.0,23258.219,0,0
+inject then jam,v1 hardened,0,51000.0,23407.016,0,0
+inject then jam,v1 hardened,0,51250.0,23577.741,0,0
+inject then jam,v1 hardened,0,51500.0,23726.538,0,0
+inject then jam,v1 hardened,0,51750.0,23886.869,0,0
+inject then jam,v1 hardened,0,52000.0,24035.666,0,0
+inject then jam,v1 hardened,0,52250.0,24206.391,0,0
+inject then jam,v1 hardened,0,52500.0,24355.188,0,0
+inject then jam,v1 hardened,0,52750.0,24515.519,0,0
+inject then jam,v1 hardened,0,53000.0,24560.514,0,0
+inject then jam,v1 hardened,0,53250.0,24731.24,0,0
+inject then jam,v1 hardened,0,53500.0,24880.037,0,0
+inject then jam,v1 hardened,0,53750.0,25040.367,0,0
+inject then jam,v1 hardened,0,54000.0,25189.164,0,0
+inject then jam,v1 hardened,0,54250.0,25359.89,0,0
+inject then jam,v1 hardened,0,54500.0,25508.687,0,0
+inject then jam,v1 hardened,0,54750.0,25669.017,0,0
+inject then jam,v1 hardened,0,55000.0,25817.814,0,0
+inject then jam,v1 hardened,0,55250.0,25998.935,0,0
+inject then jam,v1 hardened,0,55500.0,26147.732,0,0
+inject then jam,v1 hardened,0,55750.0,26308.062,0,0
+inject then jam,v1 hardened,0,56000.0,26456.859,0,0
+inject then jam,v1 hardened,0,56250.0,26627.585,0,0
+inject then jam,v1 hardened,0,56500.0,26695.647,0,0
+inject then jam,v1 hardened,0,56750.0,26729.109,0,0
+inject then jam,v1 hardened,0,57000.0,26751.038,0,0
+inject then jam,v1 hardened,0,57250.0,26783.361,0,0
+inject then jam,v1 hardened,0,57500.0,26805.29,0,0
+inject then jam,v1 hardened,0,57750.0,26849.147,0,0
+inject then jam,v1 hardened,0,58000.0,26871.075,0,0
+inject then jam,v1 hardened,0,58250.0,26961.066,0,0
+inject then jam,v1 hardened,0,58500.0,27109.863,0,0
+inject then jam,v1 hardened,0,58750.0,27270.194,0,0
+inject then jam,v1 hardened,0,59000.0,27418.991,0,0
+inject then jam,v1 hardened,0,59250.0,27589.716,0,0
+inject then jam,v1 hardened,0,59500.0,27738.513,0,0
+inject then jam,v1 hardened,0,59750.0,27898.844,0,0
+inject then jam,v1 hardened,0,60000.0,28047.641,0,0
+inject then link outage,v0 baseline,0,250.0,119.596,0,0
+inject then link outage,v0 baseline,0,500.0,230.587,0,0
+inject then link outage,v0 baseline,0,750.0,350.183,0,0
+inject then link outage,v0 baseline,0,1000.0,461.174,0,0
+inject then link outage,v0 baseline,0,1250.0,596.257,0,0
+inject then link outage,v0 baseline,0,1500.0,707.249,0,0
+inject then link outage,v0 baseline,0,1750.0,826.844,0,0
+inject then link outage,v0 baseline,0,2000.0,937.836,0,0
+inject then link outage,v0 baseline,0,2250.0,1030.759,0,0
+inject then link outage,v0 baseline,0,2500.0,1047.107,0,0
+inject then link outage,v0 baseline,0,2750.0,1063.454,0,0
+inject then link outage,v0 baseline,0,3000.0,1088.406,0,0
+inject then link outage,v0 baseline,0,3250.0,1112.497,0,0
+inject then link outage,v0 baseline,0,3500.0,1128.845,0,0
+inject then link outage,v0 baseline,0,3750.0,1145.192,0,0
+inject then link outage,v0 baseline,0,4000.0,1170.144,0,0
+inject then link outage,v0 baseline,0,4250.0,1201.979,0,0
+inject then link outage,v0 baseline,0,4500.0,1218.326,0,0
+inject then link outage,v0 baseline,0,4750.0,1312.11,0,0
+inject then link outage,v0 baseline,0,5000.0,1423.102,0,0
+inject then link outage,v0 baseline,0,5250.0,1550.441,0,0
+inject then link outage,v0 baseline,0,5500.0,1661.432,0,0
+inject then link outage,v0 baseline,0,5750.0,1781.028,0,0
+inject then link outage,v0 baseline,0,6000.0,1892.02,0,0
+inject then link outage,v0 baseline,0,6250.0,1984.082,0,0
+inject then link outage,v0 baseline,0,6500.0,2000.43,0,0
+inject then link outage,v0 baseline,0,6750.0,2025.382,0,0
+inject then link outage,v0 baseline,0,7000.0,2041.729,0,0
+inject then link outage,v0 baseline,0,7250.0,2065.82,0,0
+inject then link outage,v0 baseline,0,7500.0,2082.168,0,0
+inject then link outage,v0 baseline,0,7750.0,2107.12,0,0
+inject then link outage,v0 baseline,0,8000.0,2115.724,0,0
+inject then link outage,v0 baseline,0,8250.0,2139.815,0,0
+inject then link outage,v0 baseline,0,8500.0,2148.419,0,0
+inject then link outage,v0 baseline,0,8750.0,2173.37,0,0
+inject then link outage,v0 baseline,0,9000.0,2189.718,0,0
+inject then link outage,v0 baseline,0,9250.0,2213.809,0,0
+inject then link outage,v0 baseline,0,9500.0,2230.157,0,0
+inject then link outage,v0 baseline,0,9750.0,2255.108,0,0
+inject then link outage,v0 baseline,0,10000.0,2373.844,0,0
+inject then link outage,v0 baseline,0,10250.0,2501.183,0,0
+inject then link outage,v0 baseline,0,10500.0,2612.174,0,0
+inject then link outage,v0 baseline,0,10750.0,2731.77,0,0
+inject then link outage,v0 baseline,0,11000.0,2842.762,0,0
+inject then link outage,v0 baseline,0,11250.0,2970.101,0,0
+inject then link outage,v0 baseline,0,11500.0,3081.092,0,0
+inject then link outage,v0 baseline,0,11750.0,3183.48,0,0
+inject then link outage,v0 baseline,0,12000.0,3199.828,0,0
+inject then link outage,v0 baseline,0,12250.0,3223.919,0,0
+inject then link outage,v0 baseline,0,12500.0,3240.266,0,0
+inject then link outage,v0 baseline,0,12750.0,3265.218,0,0
+inject then link outage,v0 baseline,0,13000.0,3281.566,0,0
+inject then link outage,v0 baseline,0,13250.0,3305.657,0,0
+inject then link outage,v0 baseline,0,13500.0,3399.44,0,0
+inject then link outage,v0 baseline,0,13750.0,3526.78,0,0
+inject then link outage,v0 baseline,0,14000.0,3645.515,0,0
+inject then link outage,v0 baseline,0,14250.0,3780.598,0,0
+inject then link outage,v0 baseline,0,14500.0,3891.589,0,0
+inject then link outage,v0 baseline,0,14750.0,4011.185,0,0
+inject then link outage,v0 baseline,0,15000.0,4122.176,0,0
+inject then link outage,v0 baseline,0,15250.0,4265.003,0,0
+inject then link outage,v0 baseline,0,15500.0,4383.738,0,0
+inject then link outage,v0 baseline,0,15750.0,4511.077,0,0
+inject then link outage,v0 baseline,0,16000.0,4629.812,0,0
+inject then link outage,v0 baseline,0,16250.0,4772.639,0,0
+inject then link outage,v0 baseline,0,16500.0,4891.374,0,0
+inject then link outage,v0 baseline,0,16750.0,5018.713,0,0
+inject then link outage,v0 baseline,0,17000.0,5137.448,0,0
+inject then link outage,v0 baseline,0,17250.0,5264.788,0,0
+inject then link outage,v0 baseline,0,17500.0,5375.779,0,0
+inject then link outage,v0 baseline,0,17750.0,5495.375,0,0
+inject then link outage,v0 baseline,0,18000.0,5606.366,0,0
+inject then link outage,v0 baseline,0,18250.0,5733.706,0,0
+inject then link outage,v0 baseline,0,18500.0,5844.697,0,0
+inject then link outage,v0 baseline,0,18750.0,5964.293,0,0
+inject then link outage,v0 baseline,0,19000.0,6075.284,0,0
+inject then link outage,v0 baseline,0,19250.0,6202.624,0,0
+inject then link outage,v0 baseline,0,19500.0,6313.615,0,0
+inject then link outage,v0 baseline,0,19750.0,6433.211,0,0
+inject then link outage,v0 baseline,0,20000.0,6544.202,0,0
+inject then link outage,v0 baseline,0,20250.0,6656.054,0,0
+inject then link outage,v0 baseline,0,20500.0,6759.302,0,0
+inject then link outage,v0 baseline,0,20750.0,6871.154,0,0
+inject then link outage,v0 baseline,0,21000.0,6974.402,0,0
+inject then link outage,v0 baseline,0,21250.0,7086.254,0,0
+inject then link outage,v0 baseline,0,21500.0,7189.502,0,0
+inject then link outage,v0 baseline,0,21750.0,7301.354,0,0
+inject then link outage,v0 baseline,0,22000.0,7404.602,0,0
+inject then link outage,v0 baseline,0,22250.0,7516.454,0,0
+inject then link outage,v0 baseline,0,22500.0,7542.266,0,0
+inject then link outage,v0 baseline,0,22750.0,7550.87,0,0
+inject then link outage,v0 baseline,0,23000.0,7559.474,0,0
+inject then link outage,v0 baseline,0,23250.0,7568.078,0,0
+inject then link outage,v0 baseline,0,23500.0,7585.286,0,0
+inject then link outage,v0 baseline,0,23750.0,7593.89,0,0
+inject then link outage,v0 baseline,0,24000.0,7602.494,0,0
+inject then link outage,v0 baseline,0,24250.0,7611.098,0,0
+inject then link outage,v0 baseline,0,24500.0,7628.306,0,0
+inject then link outage,v0 baseline,0,24750.0,7636.91,0,0
+inject then link outage,v0 baseline,0,25000.0,7645.514,0,0
+inject then link outage,v0 baseline,0,25250.0,7654.118,0,0
+inject then link outage,v0 baseline,0,25500.0,7671.326,0,0
+inject then link outage,v0 baseline,0,25750.0,7679.93,0,0
+inject then link outage,v0 baseline,0,26000.0,7688.534,0,0
+inject then link outage,v0 baseline,0,26250.0,7697.138,0,0
+inject then link outage,v0 baseline,0,26500.0,7714.346,0,0
+inject then link outage,v0 baseline,0,26750.0,7722.95,0,0
+inject then link outage,v0 baseline,0,27000.0,7731.554,0,0
+inject then link outage,v0 baseline,0,27250.0,7740.158,0,0
+inject then link outage,v0 baseline,0,27500.0,7757.366,0,0
+inject then link outage,v0 baseline,0,27750.0,7765.97,0,0
+inject then link outage,v0 baseline,0,28000.0,7774.574,0,0
+inject then link outage,v0 baseline,0,28250.0,7783.178,0,0
+inject then link outage,v0 baseline,0,28500.0,7800.386,0,0
+inject then link outage,v0 baseline,0,28750.0,7808.99,0,0
+inject then link outage,v0 baseline,0,29000.0,7817.594,0,0
+inject then link outage,v0 baseline,0,29250.0,7826.198,0,0
+inject then link outage,v0 baseline,0,29500.0,7843.406,0,0
+inject then link outage,v0 baseline,0,29750.0,7852.01,0,0
+inject then link outage,v0 baseline,0,30000.0,7860.614,0,0
+inject then link outage,v0 baseline,0,30250.0,7869.218,0,0
+inject then link outage,v0 baseline,0,30500.0,7886.426,0,0
+inject then link outage,v0 baseline,0,30750.0,7895.03,0,0
+inject then link outage,v0 baseline,0,31000.0,7903.634,0,0
+inject then link outage,v0 baseline,0,31250.0,7912.238,0,0
+inject then link outage,v0 baseline,0,31500.0,7929.446,0,0
+inject then link outage,v0 baseline,0,31750.0,7938.05,0,0
+inject then link outage,v0 baseline,0,32000.0,7946.654,0,0
+inject then link outage,v0 baseline,0,32250.0,7955.258,0,0
+inject then link outage,v0 baseline,0,32500.0,7972.466,0,0
+inject then link outage,v0 baseline,0,32750.0,7981.07,0,0
+inject then link outage,v0 baseline,0,33000.0,7989.674,0,0
+inject then link outage,v0 baseline,0,33250.0,7998.278,0,0
+inject then link outage,v0 baseline,0,33500.0,8015.486,0,0
+inject then link outage,v0 baseline,0,33750.0,8024.09,0,0
+inject then link outage,v0 baseline,0,34000.0,8032.694,0,0
+inject then link outage,v0 baseline,0,34250.0,8041.298,0,0
+inject then link outage,v0 baseline,0,34500.0,8058.506,0,0
+inject then link outage,v0 baseline,0,34750.0,8067.11,0,0
+inject then link outage,v0 baseline,0,35000.0,8075.714,0,0
+inject then link outage,v0 baseline,0,35250.0,8153.15,0,0
+inject then link outage,v0 baseline,0,35500.0,8256.398,0,0
+inject then link outage,v0 baseline,0,35750.0,8368.25,0,0
+inject then link outage,v0 baseline,0,36000.0,8471.498,0,0
+inject then link outage,v0 baseline,0,36250.0,8583.35,0,0
+inject then link outage,v0 baseline,0,36500.0,8686.598,0,0
+inject then link outage,v0 baseline,0,36750.0,8798.45,0,0
+inject then link outage,v0 baseline,0,37000.0,8901.698,0,0
+inject then link outage,v0 baseline,0,37250.0,9013.55,0,0
+inject then link outage,v0 baseline,0,37500.0,9116.798,0,0
+inject then link outage,v0 baseline,0,37750.0,9228.65,0,0
+inject then link outage,v0 baseline,0,38000.0,9331.898,0,0
+inject then link outage,v0 baseline,0,38250.0,9443.75,0,0
+inject then link outage,v0 baseline,0,38500.0,9546.998,0,0
+inject then link outage,v0 baseline,0,38750.0,9658.85,0,0
+inject then link outage,v0 baseline,0,39000.0,9762.098,0,0
+inject then link outage,v0 baseline,0,39250.0,9873.95,0,0
+inject then link outage,v0 baseline,0,39500.0,9977.198,0,0
+inject then link outage,v0 baseline,0,39750.0,10089.05,0,0
+inject then link outage,v0 baseline,0,40000.0,10192.298,0,0
+inject then link outage,v0 baseline,0,40250.0,10319.638,0,0
+inject then link outage,v0 baseline,0,40500.0,10430.629,0,0
+inject then link outage,v0 baseline,0,40750.0,10550.225,0,0
+inject then link outage,v0 baseline,0,41000.0,10661.216,0,0
+inject then link outage,v0 baseline,0,41250.0,10788.556,0,0
+inject then link outage,v0 baseline,0,41500.0,10899.547,0,0
+inject then link outage,v0 baseline,0,41750.0,11019.143,0,0
+inject then link outage,v0 baseline,0,42000.0,11130.134,0,0
+inject then link outage,v0 baseline,0,42250.0,11257.474,0,0
+inject then link outage,v0 baseline,0,42500.0,11368.465,0,0
+inject then link outage,v0 baseline,0,42750.0,11488.061,0,0
+inject then link outage,v0 baseline,0,43000.0,11599.052,0,0
+inject then link outage,v0 baseline,0,43250.0,11726.392,0,0
+inject then link outage,v0 baseline,0,43500.0,11837.383,0,0
+inject then link outage,v0 baseline,0,43750.0,11956.979,0,0
+inject then link outage,v0 baseline,0,44000.0,12067.97,0,0
+inject then link outage,v0 baseline,0,44250.0,12195.31,0,0
+inject then link outage,v0 baseline,0,44500.0,12306.301,0,0
+inject then link outage,v0 baseline,0,44750.0,12425.897,0,0
+inject then link outage,v0 baseline,0,45000.0,12536.888,0,0
+inject then link outage,v0 baseline,0,45250.0,12664.228,0,0
+inject then link outage,v0 baseline,0,45500.0,12782.963,0,0
+inject then link outage,v0 baseline,0,45750.0,12825.122,0,0
+inject then link outage,v0 baseline,0,46000.0,12936.114,0,0
+inject then link outage,v0 baseline,0,46250.0,13063.453,0,0
+inject then link outage,v0 baseline,0,46500.0,13174.445,0,0
+inject then link outage,v0 baseline,0,46750.0,13294.04,0,0
+inject then link outage,v0 baseline,0,47000.0,13405.032,0,0
+inject then link outage,v0 baseline,0,47250.0,13532.371,0,0
+inject then link outage,v0 baseline,0,47500.0,13643.363,0,0
+inject then link outage,v0 baseline,0,47750.0,13755.215,0,0
+inject then link outage,v0 baseline,0,48000.0,13873.95,0,0
+inject then link outage,v0 baseline,0,48250.0,14001.289,0,0
+inject then link outage,v0 baseline,0,48500.0,14112.281,0,0
+inject then link outage,v0 baseline,0,48750.0,14231.876,0,0
+inject then link outage,v0 baseline,0,49000.0,14342.868,0,0
+inject then link outage,v0 baseline,0,49250.0,14470.207,0,0
+inject then link outage,v0 baseline,0,49500.0,14581.199,0,0
+inject then link outage,v0 baseline,0,49750.0,14700.794,0,0
+inject then link outage,v0 baseline,0,50000.0,14811.786,0,0
+inject then link outage,v0 baseline,0,50250.0,14939.125,0,0
+inject then link outage,v0 baseline,0,50500.0,15050.117,0,0
+inject then link outage,v0 baseline,0,50750.0,15169.712,0,0
+inject then link outage,v0 baseline,0,51000.0,15280.704,0,0
+inject then link outage,v0 baseline,0,51250.0,15408.043,0,0
+inject then link outage,v0 baseline,0,51500.0,15519.035,0,0
+inject then link outage,v0 baseline,0,51750.0,15638.63,0,0
+inject then link outage,v0 baseline,0,52000.0,15749.622,0,0
+inject then link outage,v0 baseline,0,52250.0,15876.961,0,0
+inject then link outage,v0 baseline,0,52500.0,15987.953,0,0
+inject then link outage,v0 baseline,0,52750.0,16107.548,0,0
+inject then link outage,v0 baseline,0,53000.0,16141.104,0,0
+inject then link outage,v0 baseline,0,53250.0,16268.443,0,0
+inject then link outage,v0 baseline,0,53500.0,16379.435,0,0
+inject then link outage,v0 baseline,0,53750.0,16499.03,0,0
+inject then link outage,v0 baseline,0,54000.0,16610.022,0,0
+inject then link outage,v0 baseline,0,54250.0,16737.361,0,0
+inject then link outage,v0 baseline,0,54500.0,16848.353,0,0
+inject then link outage,v0 baseline,0,54750.0,16967.948,0,0
+inject then link outage,v0 baseline,0,55000.0,17078.94,0,0
+inject then link outage,v0 baseline,0,55250.0,17214.023,0,0
+inject then link outage,v0 baseline,0,55500.0,17325.014,0,0
+inject then link outage,v0 baseline,0,55750.0,17444.61,0,0
+inject then link outage,v0 baseline,0,56000.0,17555.602,0,0
+inject then link outage,v0 baseline,0,56250.0,17682.941,0,0
+inject then link outage,v0 baseline,0,56500.0,17733.704,0,0
+inject then link outage,v0 baseline,0,56750.0,17758.656,0,0
+inject then link outage,v0 baseline,0,57000.0,17775.004,0,0
+inject then link outage,v0 baseline,0,57250.0,17799.095,0,0
+inject then link outage,v0 baseline,0,57500.0,17815.442,0,0
+inject then link outage,v0 baseline,0,57750.0,17848.138,0,0
+inject then link outage,v0 baseline,0,58000.0,17864.485,0,0
+inject then link outage,v0 baseline,0,58250.0,17931.596,0,0
+inject then link outage,v0 baseline,0,58500.0,18042.588,0,0
+inject then link outage,v0 baseline,0,58750.0,18162.184,0,0
+inject then link outage,v0 baseline,0,59000.0,18273.175,0,0
+inject then link outage,v0 baseline,0,59250.0,18400.514,0,0
+inject then link outage,v0 baseline,0,59500.0,18511.506,0,0
+inject then link outage,v0 baseline,0,59750.0,18631.102,0,0
+inject then link outage,v0 baseline,0,60000.0,18742.093,0,0
+inject then link outage,v1 hardened,0,250.0,160.33,0,0
+inject then link outage,v1 hardened,0,500.0,309.127,0,0
+inject then link outage,v1 hardened,0,750.0,469.458,0,0
+inject then link outage,v1 hardened,0,1000.0,618.255,0,0
+inject then link outage,v1 hardened,0,1250.0,799.376,0,0
+inject then link outage,v1 hardened,0,1500.0,948.173,0,0
+inject then link outage,v1 hardened,0,1750.0,1108.503,0,0
+inject then link outage,v1 hardened,0,2000.0,1257.3,0,0
+inject then link outage,v1 hardened,0,2250.0,1381.891,0,0
+inject then link outage,v1 hardened,0,2500.0,1403.82,0,0
+inject then link outage,v1 hardened,0,2750.0,1425.748,0,0
+inject then link outage,v1 hardened,0,3000.0,1459.21,0,0
+inject then link outage,v1 hardened,0,3250.0,1491.534,0,0
+inject then link outage,v1 hardened,0,3500.0,1513.462,0,0
+inject then link outage,v1 hardened,0,3750.0,1535.391,0,0
+inject then link outage,v1 hardened,0,4000.0,1568.853,0,0
+inject then link outage,v1 hardened,0,4250.0,1611.571,0,0
+inject then link outage,v1 hardened,0,4500.0,1633.5,0,0
+inject then link outage,v1 hardened,0,4750.0,1759.23,0,0
+inject then link outage,v1 hardened,0,5000.0,1908.027,0,0
+inject then link outage,v1 hardened,0,5250.0,2078.752,0,0
+inject then link outage,v1 hardened,0,5500.0,2227.549,0,0
+inject then link outage,v1 hardened,0,5750.0,2387.88,0,0
+inject then link outage,v1 hardened,0,6000.0,2536.677,0,0
+inject then link outage,v1 hardened,0,6250.0,2660.13,0,0
+inject then link outage,v1 hardened,0,6500.0,2682.058,0,0
+inject then link outage,v1 hardened,0,6750.0,2715.52,0,0
+inject then link outage,v1 hardened,0,7000.0,2737.449,0,0
+inject then link outage,v1 hardened,0,7250.0,2769.772,0,0
+inject then link outage,v1 hardened,0,7500.0,2791.701,0,0
+inject then link outage,v1 hardened,0,7750.0,2825.163,0,0
+inject then link outage,v1 hardened,0,8000.0,2836.696,0,0
+inject then link outage,v1 hardened,0,8250.0,2869.02,0,0
+inject then link outage,v1 hardened,0,8500.0,2880.553,0,0
+inject then link outage,v1 hardened,0,8750.0,2914.015,0,0
+inject then link outage,v1 hardened,0,9000.0,2935.944,0,0
+inject then link outage,v1 hardened,0,9250.0,2968.267,0,0
+inject then link outage,v1 hardened,0,9500.0,2990.196,0,0
+inject then link outage,v1 hardened,0,9750.0,3023.658,0,0
+inject then link outage,v1 hardened,0,10000.0,3182.85,0,0
+inject then link outage,v1 hardened,0,10250.0,3353.575,0,0
+inject then link outage,v1 hardened,0,10500.0,3502.372,0,0
+inject then link outage,v1 hardened,0,10750.0,3662.703,0,0
+inject then link outage,v1 hardened,0,11000.0,3811.5,0,0
+inject then link outage,v1 hardened,0,11250.0,3982.225,0,0
+inject then link outage,v1 hardened,0,11500.0,4131.022,0,0
+inject then link outage,v1 hardened,0,11750.0,4268.286,0,0
+inject then link outage,v1 hardened,0,12000.0,4290.214,0,0
+inject then link outage,v1 hardened,0,12250.0,4322.538,0,0
+inject then link outage,v1 hardened,0,12500.0,4344.466,0,0
+inject then link outage,v1 hardened,0,12750.0,4377.928,0,0
+inject then link outage,v1 hardened,0,13000.0,4399.857,0,0
+inject then link outage,v1 hardened,0,13250.0,4432.18,0,0
+inject then link outage,v1 hardened,0,13500.0,4557.91,0,0
+inject then link outage,v1 hardened,0,13750.0,4728.636,0,0
+inject then link outage,v1 hardened,0,14000.0,4887.828,0,0
+inject then link outage,v1 hardened,0,14250.0,5068.948,0,0
+inject then link outage,v1 hardened,0,14500.0,5217.745,0,0
+inject then link outage,v1 hardened,0,14750.0,5378.076,0,0
+inject then link outage,v1 hardened,0,15000.0,5526.873,0,0
+inject then link outage,v1 hardened,0,15250.0,5718.389,0,0
+inject then link outage,v1 hardened,0,15500.0,5877.581,0,0
+inject then link outage,v1 hardened,0,15750.0,6048.306,0,0
+inject then link outage,v1 hardened,0,16000.0,6207.498,0,0
+inject then link outage,v1 hardened,0,16250.0,6399.014,0,0
+inject then link outage,v1 hardened,0,16500.0,6558.206,0,0
+inject then link outage,v1 hardened,0,16750.0,6728.931,0,0
+inject then link outage,v1 hardened,0,17000.0,6888.123,0,0
+inject then link outage,v1 hardened,0,17250.0,7058.849,0,0
+inject then link outage,v1 hardened,0,17500.0,7207.646,0,0
+inject then link outage,v1 hardened,0,17750.0,7367.976,0,0
+inject then link outage,v1 hardened,0,18000.0,7516.773,0,0
+inject then link outage,v1 hardened,0,18250.0,7687.499,0,0
+inject then link outage,v1 hardened,0,18500.0,7836.296,0,0
+inject then link outage,v1 hardened,0,18750.0,7996.626,0,0
+inject then link outage,v1 hardened,0,19000.0,8145.423,0,0
+inject then link outage,v1 hardened,0,19250.0,8316.149,0,0
+inject then link outage,v1 hardened,0,19500.0,8464.946,0,0
+inject then link outage,v1 hardened,0,19750.0,8625.276,0,0
+inject then link outage,v1 hardened,0,20000.0,8774.073,0,0
+inject then link outage,v1 hardened,0,20250.0,8924.009,0,0
+inject then link outage,v1 hardened,0,20500.0,9062.411,0,1
+inject then link outage,v1 hardened,0,20750.0,9212.346,0,1
+inject then link outage,v1 hardened,0,21000.0,9350.748,0,1
+inject then link outage,v1 hardened,0,21250.0,9500.684,0,1
+inject then link outage,v1 hardened,0,21500.0,9639.086,0,1
+inject then link outage,v1 hardened,0,21750.0,9789.021,0,1
+inject then link outage,v1 hardened,0,22000.0,9927.423,0,1
+inject then link outage,v1 hardened,0,22250.0,10077.359,0,1
+inject then link outage,v1 hardened,0,22500.0,10111.959,0,1
+inject then link outage,v1 hardened,0,22750.0,10123.493,0,1
+inject then link outage,v1 hardened,0,23000.0,10135.026,0,1
+inject then link outage,v1 hardened,0,23250.0,10146.56,0,1
+inject then link outage,v1 hardened,0,23500.0,10169.627,0,1
+inject then link outage,v1 hardened,0,23750.0,10181.16,0,1
+inject then link outage,v1 hardened,0,24000.0,10192.694,0,1
+inject then link outage,v1 hardened,0,24250.0,10204.227,0,1
+inject then link outage,v1 hardened,0,24500.0,10227.294,0,1
+inject then link outage,v1 hardened,0,24750.0,10238.828,0,1
+inject then link outage,v1 hardened,0,25000.0,10250.361,0,1
+inject then link outage,v1 hardened,0,25250.0,10261.895,0,1
+inject then link outage,v1 hardened,0,25500.0,10284.962,0,1
+inject then link outage,v1 hardened,0,25750.0,10296.495,0,1
+inject then link outage,v1 hardened,0,26000.0,10308.029,0,1
+inject then link outage,v1 hardened,0,26250.0,10319.562,0,1
+inject then link outage,v1 hardened,0,26500.0,10342.629,0,1
+inject then link outage,v1 hardened,0,26750.0,10354.163,0,1
+inject then link outage,v1 hardened,0,27000.0,10365.696,0,1
+inject then link outage,v1 hardened,0,27250.0,10377.23,0,1
+inject then link outage,v1 hardened,0,27500.0,10400.297,0,1
+inject then link outage,v1 hardened,0,27750.0,10411.83,0,1
+inject then link outage,v1 hardened,0,28000.0,10423.364,0,1
+inject then link outage,v1 hardened,0,28250.0,10434.897,0,1
+inject then link outage,v1 hardened,0,28500.0,10457.964,0,1
+inject then link outage,v1 hardened,0,28750.0,10469.498,0,1
+inject then link outage,v1 hardened,0,29000.0,10481.031,0,1
+inject then link outage,v1 hardened,0,29250.0,10492.565,0,1
+inject then link outage,v1 hardened,0,29500.0,10515.632,0,1
+inject then link outage,v1 hardened,0,29750.0,10527.165,0,1
+inject then link outage,v1 hardened,0,30000.0,10538.699,0,1
+inject then link outage,v1 hardened,0,30250.0,10550.232,0,1
+inject then link outage,v1 hardened,0,30500.0,10573.299,0,1
+inject then link outage,v1 hardened,0,30750.0,10584.833,0,1
+inject then link outage,v1 hardened,0,31000.0,10596.366,0,1
+inject then link outage,v1 hardened,0,31250.0,10607.9,0,1
+inject then link outage,v1 hardened,0,31500.0,10630.967,0,1
+inject then link outage,v1 hardened,0,31750.0,10642.5,0,1
+inject then link outage,v1 hardened,0,32000.0,10654.034,0,1
+inject then link outage,v1 hardened,0,32250.0,10665.567,0,1
+inject then link outage,v1 hardened,0,32500.0,10688.634,0,1
+inject then link outage,v1 hardened,0,32750.0,10700.168,0,1
+inject then link outage,v1 hardened,0,33000.0,10711.701,0,1
+inject then link outage,v1 hardened,0,33250.0,10723.235,0,1
+inject then link outage,v1 hardened,0,33500.0,10746.302,0,1
+inject then link outage,v1 hardened,0,33750.0,10757.835,0,1
+inject then link outage,v1 hardened,0,34000.0,10769.369,0,1
+inject then link outage,v1 hardened,0,34250.0,10780.902,0,1
+inject then link outage,v1 hardened,0,34500.0,10803.969,0,1
+inject then link outage,v1 hardened,0,34750.0,10815.503,0,1
+inject then link outage,v1 hardened,0,35000.0,10827.036,0,1
+inject then link outage,v1 hardened,0,35250.0,10930.838,0,1
+inject then link outage,v1 hardened,0,35500.0,11069.24,0,1
+inject then link outage,v1 hardened,0,35750.0,11219.175,0,1
+inject then link outage,v1 hardened,0,36000.0,11357.577,0,1
+inject then link outage,v1 hardened,0,36250.0,11507.513,0,1
+inject then link outage,v1 hardened,0,36500.0,11645.915,0,1
+inject then link outage,v1 hardened,0,36750.0,11795.85,0,1
+inject then link outage,v1 hardened,0,37000.0,11934.252,0,1
+inject then link outage,v1 hardened,0,37250.0,12084.188,0,1
+inject then link outage,v1 hardened,0,37500.0,12222.59,0,1
+inject then link outage,v1 hardened,0,37750.0,12372.525,0,1
+inject then link outage,v1 hardened,0,38000.0,12510.927,0,1
+inject then link outage,v1 hardened,0,38250.0,12660.863,0,1
+inject then link outage,v1 hardened,0,38500.0,12799.265,0,1
+inject then link outage,v1 hardened,0,38750.0,12949.2,0,1
+inject then link outage,v1 hardened,0,39000.0,13087.602,0,1
+inject then link outage,v1 hardened,0,39250.0,13237.538,0,1
+inject then link outage,v1 hardened,0,39500.0,13375.94,0,1
+inject then link outage,v1 hardened,0,39750.0,13525.875,0,1
+inject then link outage,v1 hardened,0,40000.0,13664.277,0,1
+inject then link outage,v1 hardened,0,40250.0,13835.003,0,0
+inject then link outage,v1 hardened,0,40500.0,13983.8,0,0
+inject then link outage,v1 hardened,0,40750.0,14144.13,0,0
+inject then link outage,v1 hardened,0,41000.0,14292.927,0,0
+inject then link outage,v1 hardened,0,41250.0,14463.653,0,0
+inject then link outage,v1 hardened,0,41500.0,14612.45,0,0
+inject then link outage,v1 hardened,0,41750.0,14772.78,0,0
+inject then link outage,v1 hardened,0,42000.0,14921.577,0,0
+inject then link outage,v1 hardened,0,42250.0,15092.303,0,0
+inject then link outage,v1 hardened,0,42500.0,15241.1,0,0
+inject then link outage,v1 hardened,0,42750.0,15401.43,0,0
+inject then link outage,v1 hardened,0,43000.0,15550.227,0,0
+inject then link outage,v1 hardened,0,43250.0,15720.953,0,0
+inject then link outage,v1 hardened,0,43500.0,15869.75,0,0
+inject then link outage,v1 hardened,0,43750.0,16030.08,0,0
+inject then link outage,v1 hardened,0,44000.0,16178.877,0,0
+inject then link outage,v1 hardened,0,44250.0,16349.603,0,0
+inject then link outage,v1 hardened,0,44500.0,16498.4,0,0
+inject then link outage,v1 hardened,0,44750.0,16658.73,0,0
+inject then link outage,v1 hardened,0,45000.0,16807.527,0,0
+inject then link outage,v1 hardened,0,45250.0,16978.253,0,0
+inject then link outage,v1 hardened,0,45500.0,17137.445,0,0
+inject then link outage,v1 hardened,0,45750.0,17193.974,0,0
+inject then link outage,v1 hardened,0,46000.0,17342.771,0,0
+inject then link outage,v1 hardened,0,46250.0,17513.496,0,0
+inject then link outage,v1 hardened,0,46500.0,17662.293,0,0
+inject then link outage,v1 hardened,0,46750.0,17822.624,0,0
+inject then link outage,v1 hardened,0,47000.0,17971.421,0,0
+inject then link outage,v1 hardened,0,47250.0,18142.146,0,0
+inject then link outage,v1 hardened,0,47500.0,18290.943,0,0
+inject then link outage,v1 hardened,0,47750.0,18451.274,0,0
+inject then link outage,v1 hardened,0,48000.0,18610.466,0,0
+inject then link outage,v1 hardened,0,48250.0,18781.191,0,0
+inject then link outage,v1 hardened,0,48500.0,18929.988,0,0
+inject then link outage,v1 hardened,0,48750.0,19090.319,0,0
+inject then link outage,v1 hardened,0,49000.0,19239.116,0,0
+inject then link outage,v1 hardened,0,49250.0,19399.446,0,0
+inject then link outage,v1 hardened,0,49500.0,19548.243,0,0
+inject then link outage,v1 hardened,0,49750.0,19708.574,0,0
+inject then link outage,v1 hardened,0,50000.0,19857.371,0,0
+inject then link outage,v1 hardened,0,50250.0,20028.096,0,0
+inject then link outage,v1 hardened,0,50500.0,20176.893,0,0
+inject then link outage,v1 hardened,0,50750.0,20337.224,0,0
+inject then link outage,v1 hardened,0,51000.0,20486.021,0,0
+inject then link outage,v1 hardened,0,51250.0,20656.746,0,0
+inject then link outage,v1 hardened,0,51500.0,20805.543,0,0
+inject then link outage,v1 hardened,0,51750.0,20965.874,0,0
+inject then link outage,v1 hardened,0,52000.0,21114.671,0,0
+inject then link outage,v1 hardened,0,52250.0,21285.396,0,0
+inject then link outage,v1 hardened,0,52500.0,21434.193,0,0
+inject then link outage,v1 hardened,0,52750.0,21594.524,0,0
+inject then link outage,v1 hardened,0,53000.0,21639.519,0,0
+inject then link outage,v1 hardened,0,53250.0,21810.245,0,0
+inject then link outage,v1 hardened,0,53500.0,21959.042,0,0
+inject then link outage,v1 hardened,0,53750.0,22119.372,0,0
+inject then link outage,v1 hardened,0,54000.0,22268.169,0,0
+inject then link outage,v1 hardened,0,54250.0,22438.895,0,0
+inject then link outage,v1 hardened,0,54500.0,22587.692,0,0
+inject then link outage,v1 hardened,0,54750.0,22748.022,0,0
+inject then link outage,v1 hardened,0,55000.0,22896.819,0,0
+inject then link outage,v1 hardened,0,55250.0,23077.94,0,0
+inject then link outage,v1 hardened,0,55500.0,23226.737,0,0
+inject then link outage,v1 hardened,0,55750.0,23387.067,0,0
+inject then link outage,v1 hardened,0,56000.0,23535.864,0,0
+inject then link outage,v1 hardened,0,56250.0,23706.59,0,0
+inject then link outage,v1 hardened,0,56500.0,23774.652,0,0
+inject then link outage,v1 hardened,0,56750.0,23808.114,0,0
+inject then link outage,v1 hardened,0,57000.0,23830.043,0,0
+inject then link outage,v1 hardened,0,57250.0,23862.366,0,0
+inject then link outage,v1 hardened,0,57500.0,23884.295,0,0
+inject then link outage,v1 hardened,0,57750.0,23928.152,0,0
+inject then link outage,v1 hardened,0,58000.0,23950.08,0,0
+inject then link outage,v1 hardened,0,58250.0,24040.071,0,0
+inject then link outage,v1 hardened,0,58500.0,24188.868,0,0
+inject then link outage,v1 hardened,0,58750.0,24349.199,0,0
+inject then link outage,v1 hardened,0,59000.0,24497.996,0,0
+inject then link outage,v1 hardened,0,59250.0,24668.721,0,0
+inject then link outage,v1 hardened,0,59500.0,24817.518,0,0
+inject then link outage,v1 hardened,0,59750.0,24977.849,0,0
+inject then link outage,v1 hardened,0,60000.0,25126.646,0,0

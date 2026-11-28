@@ -1,0 +1,9 @@
+scenario,side,fpr_benign_sessions,condition,auc_mean,auc_ci95,tpr_mean,tpr_ci95,fpr_mean,fpr_ci95,latency_ms_mean,latency_ms_ci95,n_seeds
+inject A3 (key compromised),downlink,0.008889,zscore,0.987159,0.001863,1.0,0.0,0.049359,0.005769,0.0,0.0,15
+inject A3 (key compromised),downlink,0.01,isolation_forest,1.0,0.0,1.0,0.0,0.008333,0.004808,0.0,0.0,15
+uplink tamper A3,uplink,0.017778,zscore,1.0,0.0,1.0,0.0,0.019394,0.004242,0.0,0.0,15
+uplink tamper A3,uplink,0.008889,isolation_forest,1.0,0.0,1.0,0.0,0.009091,0.003939,0.0,0.0,15
+jam flood,downlink,0.008889,zscore,0.985969,0.001219,0.988333,0.009167,0.035833,0.00625,0.0,0.0,15
+jam flood,downlink,0.01,isolation_forest,0.872073,0.011958,0.006667,0.005833,0.034167,0.00875,18964.285714,1910.714286,15
+inject A2 on v0,downlink,0.008889,zscore,0.997736,0.001272,1.0,0.0,0.008333,0.004487,0.0,0.0,15
+inject A2 on v0,downlink,0.01,isolation_forest,1.0,0.0,1.0,0.0,0.009615,0.004808,0.0,0.0,15
