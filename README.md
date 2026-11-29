@@ -9,7 +9,7 @@ Aushmeet Singh, Het Koradia, Christian Chhang
 
 A deterministic testbed for the implant ↔ companion-app Bluetooth link in a
 brain-computer interface. It implements a **baseline** protocol and a
-**hardened** one, runs four attacks against both, and measures the
+**hardened** one, runs seven attack types against them, and measures the
 difference: acceptance rates, patient-impact time, battery drain, detection
 rates, and what the hardening costs.
 
