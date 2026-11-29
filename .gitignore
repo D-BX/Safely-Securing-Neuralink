@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+*.aux
+*.log
+*.out
+*.synctex.gz

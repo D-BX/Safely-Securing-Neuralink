@@ -1,0 +1,587 @@
+% IEEE Conference template carrier for report/REPORT.md
+%
+% All prose, tables, numbers and figure captions below are transferred
+% verbatim from ../REPORT.md. Nothing is rewritten. Sections of REPORT.md
+% that are not carried over are listed at the bottom of this file and, where
+% short, are left in place as commented-out LaTeX so they can be restored by
+% deleting the comment characters.
+%
+% Figures: this file compiles with or without the PNGs. Upload the repo's
+% figures/ directory next to this file (or one level up) and the figure
+% blocks switch themselves on.
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% pdfLaTeX (Overleaf) and XeLaTeX (Tectonic) need different Unicode setups.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{textcomp}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{url}
+
+% newunicodechar works under both engines. Only the characters that the text
+% fonts do not cover are mapped; ± ² × – — are left to the engine.
+\usepackage{newunicodechar}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{−}{\ensuremath{-}}
+
+% Figure auto-detect: no edits needed either way. The underscored file names
+% are captured with a verbatim catcode so they are safe to pass around.
+\newif\ifhasfigs
+\begingroup
+\catcode`\_=12\relax
+\gdef\figEaves{fig2_eavesdrop.png}
+\gdef\figAttack{fig1_attack_success.png}
+\gdef\figDos{fig3_dos_energy.png}
+\gdef\figAdaptive{fig7_adaptive.png}
+\IfFileExists{figures/fig1_attack_success.png}{\global\let\ifhasfigs\iftrue\gdef\figdir{figures/}}{}
+\IfFileExists{../figures/fig1_attack_success.png}{\global\let\ifhasfigs\iftrue\gdef\figdir{../figures/}}{}
+\IfFileExists{../../figures/fig1_attack_success.png}{\global\let\ifhasfigs\iftrue\gdef\figdir{../../figures/}}{}
+\endgroup
+\providecommand{\figdir}{figures/}
+
+\begin{document}
+
+\title{Measuring what Brain-Computer Interface link hardening actually buys}
+
+\author{
+\IEEEauthorblockN{Wesley Hawkes, Dayo Bamgbelu, Rishab Jadhav, Avinash Kakarala,\\
+Aushmeet Singh, Het Koradia, Christian Chhang}
+\IEEEauthorblockA{Safely Securing Neuralink — CSCE 477-500, Fall 2026}
+}
+
+\maketitle
+
+\begin{abstract}
+A brain implant takes commands over a wireless link, so a security flaw on
+that link is a patient-safety flaw. We built a simulated implant ↔ phone
+Bluetooth link in two versions, a BLE-default baseline and a hardened design,
+and ran seven attack types against them (30 seeds per condition). Five
+(eavesdrop, replay, delayed release, injection, jamming) ran against both
+designs; slow injection and uplink tampering need the stolen key, so they
+ran against the hardened design only. Encryption and
+authentication took every keyless attack from \textasciitilde{}99\% success to 0\% (\S\ref{sec:integrity}).
+They did not stop an attacker holding the session key, which is what phone
+malware provides. Once that attacker slowed down, it defeated both the rate
+limiter and the anomaly detector and got 12.2 s of unsafe actuation before
+any alarm (\S\ref{sec:adaptive}). The only control that held unsafe time at zero at every
+attack rate was non-cryptographic: a safety limiter that only the clinic can
+change, clamped at both ends (\S\ref{sec:integrity}, \S\ref{sec:adaptive}). With the link hardened, the
+highest remaining risk is one this testbed does not cover: malicious
+firmware updates (\S\ref{sec:residual}).
+\end{abstract}
+
+\section{Problem}
+
+Our check-in deck ended with a risk inventory: six risks mapped to the CIA
+triad and six open questions. What it did not have was evidence. Every
+mitigation we could have proposed at that point was an assertion — ``use
+encryption'', ``sign your firmware'' — with no measurement behind it and no way
+to say what any of it costs.
+
+This report closes that gap for one risk area: the Bluetooth link between
+the implant and the companion phone app. We built a deterministic simulation
+of that link, implemented two protocol designs on it, attacked both, and
+measured the difference. Three of the six deck risks are covered directly:
+wireless eavesdropping/MITM, jamming/battery-drain DoS, and companion app
+compromise.
+
+The headline is not ``encryption works''. Encryption obviously works, and we
+confirm it. The useful results are the places where it is not enough — and,
+in \S\ref{sec:adaptive}, the place where our own first round of mitigations turned out not
+to be enough either.
+
+\section{What is modelled — and what is not}
+
+\textbf{Neuralink's link protocol is not public.} The baseline here is not a
+reconstruction of what Neuralink does. It is a \emph{BLE-default medical device
+profile}: a device that relies on BLE link-layer security and adds nothing
+of its own. We assembled it from published work on implantable device radios
+(Halperin et al. 2008; Denning et al. 2009; Pycroft et al. 2016), known BLE
+``Just Works'' pairing weaknesses, and FDA premarket cybersecurity guidance.
+
+So the testbed evaluates \textbf{classes of design choice}, not a product. Every
+number below means ``what this choice costs or buys'', never ``what a Neuralink
+implant does''. We think this is the right scope for a course project: we can
+be rigorous about a model we fully control, and we would be guessing about a
+device whose protocol nobody outside the company has seen.
+
+Also simulated rather than measured: the neural signal (a synthetic
+center-out cursor task, not neural data), the radio (an energy model, not
+hardware), and the attacker's RF access (assumed perfect within range).
+
+\section{The two designs}
+
+\textbf{v0 — baseline.} Link-layer encryption only. No application-layer
+authentication, no sequence numbers, no command rate limiting, and no
+fail-safe: on link loss the implant keeps executing the last command it
+received.
+
+\textbf{v1 — hardened.} OOB-confirmed pairing → X25519 → HKDF session key;
+per-frame AES-GCM with a truncatable tag; monotonic sequence numbers with a
+sliding anti-replay window; a 250 ms age check on each command's
+authenticated sender timestamp; a per-command-class token bucket; a watchdog
+that drops the device into SAFE mode when the link goes quiet; and RX
+duty-cycle backoff under a flood.
+
+Both designs clamp commanded gain to a safe envelope of 50–200 (the safe
+default is 100). The clamp is two-sided on purpose: below the floor the
+cursor freezes, and a negative gain runs it backwards. What varies between
+conditions is whether a command over the air can switch the clamp off
+(\S\ref{sec:integrity}).
+
+Application payload is 20 bytes in both — the BLE default ATT MTU of 23
+minus the 3-byte ATT header. That matters: the v1 tag and counter do not fit
+in the slack of an existing packet, so they are genuinely extra air time.
+
+Attacker tiers are \textbf{A1} (passive listener), \textbf{A2} (active RF: inject,
+replay, jam), and \textbf{A3} (A2 plus a compromised session key — phone malware,
+which is exactly the ``companion app compromise'' risk from the deck). Full
+STRIDE mapping in \texttt{docs/THREAT\_MODEL.md}.
+
+All results are 30 seeds per condition, mean ± 95\% CI.
+
+\section{Results}
+
+\subsection{Confidentiality: encryption stops the content, not the inference}
+\label{sec:conf}
+
+\ifhasfigs
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{\figdir\figEaves}
+\caption{Eavesdropping}
+\end{figure}
+\fi
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{}
+\begin{tabular}{@{}p{0.17\linewidth}p{0.13\linewidth}p{0.11\linewidth}p{0.08\linewidth}p{0.16\linewidth}p{0.12\linewidth}@{}}
+\hline
+Condition & Content recovered & Trajectory r² & Click F1 & Activity inference AUC & Drain (mJ/min) \\
+\hline
+v0 baseline & 100\% & 1.00 & 1.00 & \textbf{0.9999} & 19.2 \\
+v1 hardened & 0\% & 0.00 & 0.00 & \textbf{0.9999} & 25.7 \\
+v1 + constant rate & 0\% & 0.00 & 0.00 & \textbf{0.499} & 38.3 \\
+\hline
+\end{tabular}
+\end{table*}
+
+Against v0 a passive listener reconstructs the cursor path exactly and
+recovers every click. Against v1 it gets nothing — no frame parses.
+
+But the attacker can still tell \textbf{when the patient is using the device}, at
+AUC 0.9999, from frame timing and size alone. The mechanism is mundane: the
+implant reports at 50 Hz while the patient is active and drops to 5 Hz while
+idle, because that saves power. The rate change is visible through the
+encryption. A classifier trained on sessions it had never seen reads patient
+activity off the traffic envelope essentially perfectly.
+
+Constant-rate padding closes the leak completely (AUC 0.499 — chance), and
+costs \textbf{49\% more energy} (25.7 → 38.3 mJ/min). That is a real design
+tradeoff on a battery nobody can replace without surgery, and it is not
+visible from a risk list.
+
+\subsection{Integrity: where the defence actually comes from}
+\label{sec:integrity}
+
+\ifhasfigs
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{\figdir\figAttack}
+\caption{Attack success}
+\end{figure}
+\fi
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.19\linewidth}p{0.12\linewidth}p{0.16\linewidth}p{0.16\linewidth}@{}}
+\hline
+Attack & Condition & Acceptance rate & Time outside safe envelope & Time without cursor control \\
+\hline
+Replay & v0 baseline & 99.0\% & — & — \\
+Replay & v1 hardened & \textbf{0.0\%} & — & — \\
+Inject (A2, no key) & v0 baseline & 99.3\% & 14.0 s & — \\
+Inject (A2, no key) & v1 hardened & \textbf{0.0\%} & 0.0 s & — \\
+Inject (A3, key compromised) & v1 hardened & 29.7\% & 16.6 s & — \\
+Inject (A3, key compromised) & v1, rate limiter off & \textbf{99.3\%} & 16.9 s & — \\
+Inject (A3, key compromised) & v1 + clinic-only limiter & 29.7\% & \textbf{0.0 s} & — \\
+Inject (A3), inverted gain & v1 + clinic-only limiter & 29.7\% & \textbf{0.0 s} & — \\
+Inject (A3), stop session & v1 + clinic-only limiter & 15.0\% & 0.0 s & \textbf{21.2 s} \\
+\hline
+\end{tabular}
+\end{table*}
+
+Against an attacker without the key, v1 is a wall: replay and injection both
+go to exactly zero, and the AEAD rejects every forged frame. One caveat on
+the replay row: this replayer resends a frame the implant has already
+accepted, which the sequence window catches by construction.
+
+The A3 rows are the interesting ones. With the session key, every forged
+frame authenticates perfectly and the cryptography has no objection left to
+raise. What stops 70\% of the attacker's frames is the \textbf{token bucket} —
+turn it off and acceptance jumps straight back to 99.3\%.
+
+That last result holds only because this attacker is in a hurry. \S\ref{sec:adaptive}
+repeats it against an attacker that slows down, and the token bucket stops
+helping entirely.
+
+And acceptance is the wrong thing to optimise anyway. The attacker's goal is
+to disable the safety limiter and then drive the gain out of the safe
+envelope. Making the limiter \textbf{clinic-settable only} leaves the acceptance
+rate unchanged at 29.7\% but takes unsafe time to \textbf{zero}: the attacker's
+commands are still accepted, and the limiter clamps them anyway. That is the
+single most effective control we measured against a fully compromised key,
+and it is not a cryptographic one.
+
+The clamp has to work at both ends. Aimed at the floor instead of the
+ceiling — \texttt{SET\_GAIN −3000}, an inverted cursor at 30× speed — the same
+attack is held at 0.0 s only because the limiter also enforces a minimum. A
+ceiling alone would pass that command straight through.
+
+What the limiter cannot do is keep the patient in control. An attacker who
+sends \texttt{STOP\_SESSION} never leaves the envelope and still takes the cursor
+away for \textbf{21.2 seconds} of the 40 that follow, until the app's next routine
+\texttt{START\_SESSION} restores it. That is denial of control rather than unsafe
+actuation, and no limiter setting prevents it.
+
+\subsection{Availability: how the device fails}
+\label{sec:avail}
+
+\ifhasfigs
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{\figdir\figDos}
+\caption{DoS energy}
+\end{figure}
+\fi
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.12\linewidth}p{0.12\linewidth}p{0.08\linewidth}p{0.12\linewidth}p{0.12\linewidth}p{0.09\linewidth}@{}}
+\hline
+Scenario & Condition & Drain during jam & vs. benign & Comms budget lasts & Time to SAFE mode & Unsafe time \\
+\hline
+No attack & v0 baseline & 19.2 mJ/min & — & 108 h & — & — \\
+No attack & v1 hardened & 25.7 mJ/min & — & 81 h & — & — \\
+Jam & v0 baseline & 109.7 mJ/min & 6.2× & \textbf{16 h} & \textbf{never} & — \\
+Jam & v1 hardened & 30.1 mJ/min & \textbf{1.3×} & 62 h & 383 ms & — \\
+Jam & v1, backoff off & 144.1 mJ/min & 6.0× & \textbf{13 h} & 421 ms & — \\
+Inject → link outage & v0 baseline & — & — & — & \textbf{never} & \textbf{20.8 s} \\
+Inject → link outage & v1 hardened & — & — & — & 367 ms & \textbf{4.7 s} \\
+\hline
+\end{tabular}
+\end{table*}
+
+``Comms budget lasts'' is hours until the communication subsystem's share of
+one charge (10 mAh at 3.0 V) is gone at that drain rate. It is a ratio
+between conditions, not implant runtime (\S\ref{sec:limits}).
+
+Our check-in asked how the device fails: does it enter a safe mode, or just
+go dark? For v0 the answer is neither: it keeps going, executing whatever it
+was last told. Inject a bad gain command and then take the link away, and
+the baseline stays outside the safe envelope for the \textbf{entire 20.8-second
+outage}. v1's watchdog bounds the same attack to 4.7 seconds, a 4.4×
+reduction.
+
+On battery, note which control is doing the work. v1 \textbf{without} duty-cycle
+backoff drains 144 mJ/min — \emph{worse than the baseline's 110}, because every
+forged frame it now has to receive is 41 bytes instead of 21. Hardening the
+protocol without also hardening the receive path makes the battery attack
+stronger. With backoff enabled the drain falls to 1.3× benign.
+
+One more baseline failure worth stating: during the jam, v0 accepted a mean
+of \textbf{92 of the jammer's random byte-strings as valid commands}. The
+two-sided limiter keeps the gain inside the envelope even so, but the random
+\texttt{STOP\_SESSION}s among them cost the patient cursor control for \textbf{17.9 s per
+session} on average (±3.0 s). The baseline's actuation state was under the
+attacker's control for the whole attack, not merely unavailable.
+
+\subsection{The attacker slows down}
+\label{sec:adaptive}
+
+\ifhasfigs
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{\figdir\figAdaptive}
+\caption{Adaptive attacker}
+\label{fig:adaptive}
+\end{figure}
+\fi
+
+Everything above used an attacker in a hurry. That is a convenient
+assumption and not a safe one. A keyed attacker needs exactly \textbf{two}
+accepted commands — disable the limiter, raise the gain — so it has no
+reason to send forty. Sweeping its injection rate from 5 Hz down to one
+command every 20 seconds, with the detector fitted and calibrated once on
+benign traffic and then held fixed:
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{}
+\begin{tabular}{@{}p{0.07\linewidth}p{0.10\linewidth}p{0.10\linewidth}p{0.10\linewidth}p{0.12\linewidth}p{0.12\linewidth}p{0.16\linewidth}@{}}
+\hline
+Rate & Frames sent & Acceptance & Unsafe time & Detected at all & Windows flagged & \textbf{Unsafe before any alarm} \\
+\hline
+5 Hz & 150 & 23\% & 29.8 s & 100\% & 1.00 & \textbf{0.0 s} \\
+2 Hz & 60 & 55\% & 34.3 s & 100\% & 0.07 & 4.0 s \\
+1 Hz & 30 & 95\% & 29.8 s & 100\% & 0.07 & 8.0 s \\
+0.5 Hz & 15 & \textbf{99.3\%} & 24.2 s & 83\% & 0.06 & 10.8 s \\
+0.25 Hz & 8 & 99\% & 21.0 s & 67\% & 0.06 & \textbf{12.2 s} \\
+0.1 Hz & 3 & 100\% & 5.9 s & 60\% & 0.06 & 4.7 s \\
+0.05 Hz & 2 & 100\% & 5.4 s & 57\% & 0.07 & 3.5 s \\
+\hline
+\end{tabular}
+\end{table*}
+
+Acceptance climbs from
+23\% to \textbf{effectively 100\%} as the attacker slows — the token bucket refills faster than
+a patient attacker spends it, so below roughly 0.5 Hz it is not a control at
+all. And the detector's per-window flag rate collapses from 1.00 to
+0.06–0.07, because one injected command inside a 500 ms window is
+indistinguishable from the real app sending one.
+
+The operational number is the last column. At the attacker's best rate,
+0.25 Hz, the patient spends \textbf{12.2 seconds outside the safe envelope before
+any alarm fires}, and in a third of sessions no alarm fires at all.
+
+What still works is the control that does not depend on noticing anything.
+The \textbf{clinic-only limiter} holds unsafe time at exactly \textbf{0.0 s at every
+rate tested}, whether the attacker aims above the ceiling or below the
+floor (fig. \ref{fig:adaptive}, dashed). The attacker's commands are still accepted, the
+limiter clamps them anyway, and no detection is required.
+
+Two secondary findings. Mimicry — padding the attack with ordinary-looking
+commands — did not change detection (the same share of sessions detected at
+every rate, and per-window flag rates within 0.001), and it
+\emph{reduced} the attacker's own impact, since its cover commands keep resetting
+the gain to safe values. The reason it doesn't help is that every alarm
+against a slow attacker came from a single counter, commands per window. It
+fires when an injected command happens to land in the same 500 ms window as
+one of the app's own, and mimicry does not change how often that happens.
+
+Second, sequence-number collisions are not a dependable tripwire. An
+attacker transmitting from its own radio with a copy of the key must take
+sequence numbers the real app was about to use, so each forged frame forces
+about one legitimate frame to be rejected (14.8 per session at 0.5 Hz).
+Malware inside the app, which is the A3 source the threat model actually
+names, sends through the app's own counter and causes \textbf{no collisions at
+all}. It was detected no less often (93\% of sessions at 0.5 Hz, against 83\%)
+because the command counter does not care which radio sent the frame. A
+detector built around collisions would never see it.
+
+Attacker strategy was tuned rather than assumed. For the radio attacker,
+sweeping the sequence jump: a jump of 1 collides with the app's next frame
+and loses the race (45\% acceptance), while 2 and above all reach 97\%;
+jumping further wastes sequence space and multiplies the footprint
+sevenfold (58 legitimate frames rejected at a jump of 30, against 8). This
+was a one-off sweep, recorded in \texttt{bci\_testbed/attacks/inject.py}; it is not
+re-run by \texttt{run\_all}. All radio-attacker results above use the optimum of 2.
+
+\section{Residual risk}
+\label{sec:residual}
+
+NIST SP 800-30 qualitative scale, limited to the three deck risks this
+testbed covers.
+
+Note the revision. Before running \S\ref{sec:adaptive} we would have rated companion-app
+compromise lower, on the strength of a 70\% block rate from the token bucket
+and 100\% detection. Both of those were artefacts of assuming a fast
+attacker. The residual rating is unchanged at Moderate, but what \emph{carries}
+it is now a single non-cryptographic control rather than three layers.
+
+For ranking against the untested risks, the presentation scores every risk
+as likelihood × patient impact, each on SP 800-30's 1–5 scale (impact 5 =
+harm to many patients at once, 4 = unsafe movement, 3 = lost control or
+permanent data exposure). We band the products as Low 1–5, Moderate 6–11 and
+High 12–25:
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.08\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+\hline
+Risk & Tested & Inherent (L × I) & Residual (L × I) \\
+\hline
+Wireless eavesdropping / MITM & yes & 3 × 4 = \textbf{12} High & 2 × 2 = \textbf{4} Low \\
+Companion app compromise & yes & 4 × 4 = \textbf{16} High & 3 × 3 = \textbf{9} Moderate \\
+Jamming / battery-drain DoS & yes & 4 × 4 = \textbf{16} High & 4 × 2 = \textbf{8} Moderate \\
+Malicious firmware update & no & 2 × 5 = \textbf{10} Moderate & not re-scored \\
+Cloud breach of neural data & no & 3 × 3 = \textbf{9} Moderate & not re-scored \\
+Supply-chain tampering & no & 2 × 4 = \textbf{8} Moderate & not re-scored \\
+\hline
+\end{tabular}
+\end{table*}
+
+The untested risks keep their research-based inherent scores. We did not
+test them and claim nothing about them beyond those scores. One consequence
+is worth stating: once the link is hardened, \textbf{malicious firmware update is
+the highest-scoring risk on the register}. One compromised update or
+signing key reaches every implant at once, and nothing in this testbed
+speaks to it. Neural-data re-identification was not scored.
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+\item Synthetic kinematics, not neural data. Nothing here speaks to how
+identifiable real neural recordings are.
+\item A modelled radio, not hardware. Absolute mJ figures are order-of-magnitude
+only; we report ratios because those survive the modelling error. The
+``battery hours'' figure covers the \textbf{communication subsystem only} — it
+excludes the analog front end and spike processing, which dominate a real
+implant's power.
+\item The baseline is a reconstruction. It is a plausible BLE-default device,
+not a measurement of any shipped product.
+\item The attacker tunes its rate and its sequence jump (\S\ref{sec:adaptive}) but is still
+open-loop: it does not observe the detector's state and react. A closed-
+loop attacker that backs off when a threshold is approached would do at
+least as well as the best fixed rate we found, so the \S\ref{sec:adaptive} figures should
+be read as a lower bound on what an adaptive attacker achieves.
+\item Only one attacker runs per session. Combined campaigns — jam to force a
+reconnect, then inject during re-pairing — are not covered.
+\item v1 leaks frame type and sequence number in cleartext by design (they are
+authenticated, not encrypted), which is what lets the replay attacker pick
+out command frames to capture.
+\item BLE's connection events and channel hopping are not modelled. The jammer
+hits every frame it wants to and the implant's receiver pays for every
+forged frame on arrival. A real attacker has to follow the hop sequence
+first (sniffable, but not free), so \S\ref{sec:avail}'s flood figures are a strong-
+attacker case.
+\item The command age check assumes the endpoints share a time base to
+within a few milliseconds. A BLE link has one in its connection event
+counter; a transport without one would need a challenge-response instead.
+\item Pairing itself is assumed sound. Downgrade to Just Works, KNOB-style key
+shortening and MITM during re-pairing are not attacked here.
+\end{itemize}
+
+\section{Recommendations}
+
+Ordered by measured benefit per unit of cost.
+
+\begin{enumerate}
+\item \textbf{Make the safety limiter clinic-settable only, and clamp both ends.}
+Zero runtime cost, and the only control that held tier-A3 unsafe time at
+zero across \emph{every} attacker rate we tried (\S\ref{sec:integrity}, \S\ref{sec:adaptive}). The floor matters
+as much as the ceiling: a ceiling alone passes \texttt{SET\_GAIN −3000}. If one
+thing from this report gets implemented, it should be this. It does not
+stop a keyed attacker from stopping the session, so session control needs
+the same treatment if denial of control is in scope.
+\item \textbf{Check command age, not just sequence freshness.} A 250 ms limit on
+the authenticated sender timestamp closes suppress-and-release, an attack
+that needs no key, at no air-time cost and without refusing a single
+benign frame.
+\item \textbf{Add a watchdog with a defined SAFE state.} Bounds a stuck bad command
+from a full outage to a few hundred milliseconds (\S\ref{sec:avail}).
+\item \textbf{Add RX duty-cycle backoff before adding AEAD.} Without it, hardening
+makes the battery attack \emph{worse} than the baseline (\S\ref{sec:avail}).
+% Recommendations 5-11 are carried in REPORT.md and omitted here for length.
+% Delete the comment characters to restore them.
+% \item \textbf{Ship the cheap anomaly detector — but do not rely on it.} It is free
+% insurance against a careless attacker (100\% at a 1\% false-alarm budget)
+% and it beats the ML baseline (\S4.4). A patient one walks past it (\S4.7).
+% \item \textbf{Alarm on command rate, not on sequence collisions.} Collisions only
+% appear when the attacker transmits from its own radio. Malware inside the
+% app leaves none, and the plain command-rate counter caught both (\S4.7).
+% \item \textbf{Rate-limit per command class}, but understand its scope: it cuts
+% acceptance from 99.3\% to 29.7\% against a fast attacker and does nothing
+% below \textasciitilde{}0.5 Hz (\S4.2, \S4.7).
+% \item \textbf{Truncate the AEAD tag to 8 bytes.} \textasciitilde{}10\% of drain back for forgery
+% resistance that is still far beyond reach (\S4.5).
+% \item \textbf{Size the anti-replay window to 8}, not 64. It covers the worst
+% reordering we tested, and on its own it narrows suppress-and-release from
+% \textasciitilde{}12 s to under 2 s (\S4.6).
+% \item \textbf{Treat constant-rate padding as a conscious decision, not a default.}
+% It is the only thing that closes the activity leak, and it costs 49\%
+% energy (\S4.1).
+% \item \textbf{Decide the revocation policy before you need it.} Revoking a bond
+% ends the attack and takes the patient offline until they re-pair
+% (\S4.8). Rekeying is free but only defeats a one-time key leak, not the
+% phone malware the risk actually describes.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{halperin}
+Halperin et al., ``Pacemakers and Implantable Cardiac Defibrillators:
+Software Radio Attacks and Zero-Power Defenses'', IEEE S\&P 2008.
+
+\bibitem{denning}
+Denning, Matsuoka \& Kohno, ``Neurosecurity: security and privacy for neural
+devices'', Neurosurgical Focus, 2009.
+
+\bibitem{pycroft}
+Pycroft et al., ``Brainjacking: Implant Security Issues in Invasive
+Neuromodulation'', World Neurosurgery, 2016.
+
+\bibitem{martinovic}
+Martinovic et al., ``On the Feasibility of Side-Channel Attacks with
+Brain-Computer Interfaces'', USENIX Security 2012.
+
+\bibitem{fda}
+FDA, \emph{Cybersecurity in Medical Devices: Quality System Considerations and
+Content of Premarket Submissions}, 2023 (updated 2025); FD\&C Act \S524B.
+
+\bibitem{mitre}
+MITRE/MDIC, \emph{Playbook for Threat Modeling Medical Devices}, 2021.
+
+\bibitem{nist}
+NIST SP 800-30 Rev. 1, \emph{Guide for Conducting Risk Assessments}.
+
+\bibitem{neuralink}
+Neuralink, ``PRIME Study Progress Update'', May 8, 2024
+(thread retraction in the first participant, mitigated by software
+updates).
+
+\bibitem{raps}
+RAPS, ``Abbott Recalls 465,000 Pacemakers for Cybersecurity Patch'',
+Aug 30, 2017.
+
+\end{thebibliography}
+
+% ---------------------------------------------------------------------------
+% Carried over from REPORT.md above: Summary (as Abstract), 1 Problem,
+% 2 What is modelled, 3 The two designs, 4.1, 4.2, 4.3, 4.7, 5 Residual risk
+% (scoring table), 7 Limitations, 6 Recommendations 1-4, References.
+%
+% Not carried over, to keep the body inside the 3-4 page limit:
+%   4.4 Detection: catching a careless attacker
+%   4.5 What the hardening costs
+%   4.6 Sizing the anti-replay window
+%   4.8 Containing a stolen key
+%   5  the wide "Deck risk / Inherent / Residual / Evidence" table
+%   6  Recommendations 5-11 (present above, commented)
+%   8  Reproducing (belongs in the repository README)
+%
+% Because those sections are gone, a few sentences that pointed at them were
+% deleted rather than reworded, and the surviving cross-references were
+% repointed to \label/\ref so they track IEEE numbering automatically.
+% Deleted for dangling reference only:
+%   4.2  "4.6 covers the variant it does not catch."
+%   4.7  "Both of the controls we credited above fail together."
+%   5    "Each residual score points at the experiment that justifies it --
+%         the column we could not have filled in at check-in."
+%   5    ", which matches the ratings above" (clause)
+%   7    the rekeying-is-atomic limitation (pointed only at 4.8)
+%   7    the detector-not-wired-to-any-response limitation (4.4 / 4.8)
+% Trailing "(4.6)" pointers dropped from the 7 age-check limitation and from
+% recommendation 2; both bullets otherwise stand unchanged.
+% ---------------------------------------------------------------------------
+
+\end{document}
