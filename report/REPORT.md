@@ -6,6 +6,25 @@ Het Koradia, Christian Chhang
 
 ---
 
+## Summary
+
+A brain implant takes commands over a wireless link, so a security flaw on
+that link is a patient-safety flaw. We built a simulated implant ↔ phone
+Bluetooth link in two versions, a BLE-default baseline and a hardened design,
+and ran seven attack types against them (30 seeds per condition). Five
+(eavesdrop, replay, delayed release, injection, jamming) ran against both
+designs; slow injection and uplink tampering need the stolen key, so they
+ran against the hardened design only. Encryption and
+authentication took every keyless attack from ~99% success to 0% (§4.2).
+They did not stop an attacker holding the session key, which is what phone
+malware provides. Once that attacker slowed down, it defeated both the rate
+limiter and the anomaly detector and got 12.2 s of unsafe actuation before
+any alarm (§4.7). The only control that held unsafe time at zero at every
+attack rate was non-cryptographic: a safety limiter that only the clinic can
+change, clamped at both ends (§4.2, §4.7). With the link hardened, the
+highest remaining risk is one this testbed does not cover: malicious
+firmware updates (§5).
+
 ## 1. Problem
 
 Our check-in deck ended with a risk inventory: six risks mapped to the CIA
@@ -159,16 +178,22 @@ actuation, and no limiter setting prevents it.
 
 ![DoS energy](../figures/fig3_dos_energy.png)
 
-| Scenario | Condition | Drain during jam | vs. benign | Time to SAFE mode | Unsafe time |
-|---|---|---|---|---|---|
-| Jam | v0 baseline | 109.7 mJ/min | 6.2× | **never** | — |
-| Jam | v1 hardened | 30.1 mJ/min | **1.3×** | 383 ms | — |
-| Jam | v1, backoff off | 144.1 mJ/min | 6.0× | 421 ms | — |
-| Inject → link outage | v0 baseline | — | — | **never** | **20.8 s** |
-| Inject → link outage | v1 hardened | — | — | 367 ms | **4.7 s** |
+| Scenario | Condition | Drain during jam | vs. benign | Comms budget lasts | Time to SAFE mode | Unsafe time |
+|---|---|---|---|---|---|---|
+| No attack | v0 baseline | 19.2 mJ/min | — | 108 h | — | — |
+| No attack | v1 hardened | 25.7 mJ/min | — | 81 h | — | — |
+| Jam | v0 baseline | 109.7 mJ/min | 6.2× | **16 h** | **never** | — |
+| Jam | v1 hardened | 30.1 mJ/min | **1.3×** | 62 h | 383 ms | — |
+| Jam | v1, backoff off | 144.1 mJ/min | 6.0× | **13 h** | 421 ms | — |
+| Inject → link outage | v0 baseline | — | — | — | **never** | **20.8 s** |
+| Inject → link outage | v1 hardened | — | — | — | 367 ms | **4.7 s** |
 
-The slide-3 question was "how does the device fail — safe mode, or just goes
-dark?" For v0 the answer is neither: it keeps going, executing whatever it
+"Comms budget lasts" is hours until the communication subsystem's share of
+one charge (10 mAh at 3.0 V) is gone at that drain rate. It is a ratio
+between conditions, not implant runtime (§7).
+
+Our check-in asked how the device fails: does it enter a safe mode, or just
+go dark? For v0 the answer is neither: it keeps going, executing whatever it
 was last told. Inject a bad gain command and then take the link away, and
 the baseline stays outside the safe envelope for the **entire 20.8-second
 outage**. v1's watchdog bounds the same attack to 4.7 seconds, a 4.4×
@@ -192,7 +217,10 @@ attacker's control for the whole attack, not merely unavailable.
 ![Detector](../figures/fig4_detector.png)
 
 Threshold set at a 1% false-alarm budget from benign sessions only; training,
-calibration and test seeds are disjoint.
+calibration and test seeds are disjoint. "Uplink tamper" is the reverse
+direction of injection: a keyed (A3) attacker forges the implant's decode
+frames, so the cursor on the patient's screen moves on its own. The frames
+are cryptographically valid, so only a detector can object.
 
 | Scenario | Detector | AUC | TPR @ 1% FPR | Benign FPR | Detection latency |
 |---|---|---|---|---|---|
@@ -209,8 +237,8 @@ At tier A3 the detector is the only thing left that can object, and it
 catches everything in the first 500 ms window.
 
 Read that table narrowly: it describes a detector facing the **fixed, fast**
-attacker of exp2 — 40 commands in 8 seconds, a hundred times the benign
-command rate. §4.7 removes that assumption, and these numbers do not
+attacker of exp2 — 40 commands in 8 seconds, twenty times the benign
+command rate (5 Hz against 0.25 Hz). §4.7 removes that assumption, and these numbers do not
 survive it.
 
 The comparison we expected to lose, we won. The cheap detector — running
@@ -325,7 +353,8 @@ floor (fig. 7, dashed). The attacker's commands are still accepted, the
 limiter clamps them anyway, and no detection is required.
 
 Two secondary findings. Mimicry — padding the attack with ordinary-looking
-commands — did not change detection at all (identical flag rates), and it
+commands — did not change detection (the same share of sessions detected at
+every rate, and per-window flag rates within 0.001), and it
 *reduced* the attacker's own impact, since its cover commands keep resetting
 the gain to safe values. The reason it doesn't help is that every alarm
 against a slow attacker came from a single counter, commands per window. It
@@ -346,7 +375,9 @@ Attacker strategy was tuned rather than assumed. For the radio attacker,
 sweeping the sequence jump: a jump of 1 collides with the app's next frame
 and loses the race (45% acceptance), while 2 and above all reach 97%;
 jumping further wastes sequence space and multiplies the footprint
-sevenfold. All radio-attacker results above use the optimum of 2.
+sevenfold (58 legitimate frames rejected at a jump of 30, against 8). This
+was a one-off sweep, recorded in `bci_testbed/attacks/inject.py`; it is not
+re-run by `run_all`. All radio-attacker results above use the optimum of 2.
 
 ### 4.8 Containing a stolen key
 
@@ -402,9 +433,27 @@ and 100% detection. Both of those were artefacts of assuming a fast
 attacker. The residual rating is unchanged at Moderate, but what *carries*
 it is now a single non-cryptographic control rather than three layers.
 
-Not assessed — firmware update signing, cloud breach, supply chain, neural
-data re-identification — remain at their inherent ratings. We did not test
-them and we do not claim anything about them.
+For ranking against the untested risks, the presentation scores every risk
+as likelihood × patient impact, each on SP 800-30's 1–5 scale (impact 5 =
+harm to many patients at once, 4 = unsafe movement, 3 = lost control or
+permanent data exposure). We band the products as Low 1–5, Moderate 6–11 and
+High 12–25, which matches the ratings above:
+
+| Risk | Tested | Inherent (L × I) | Residual (L × I) |
+|---|---|---|---|
+| Wireless eavesdropping / MITM | yes | 3 × 4 = **12** High | 2 × 2 = **4** Low |
+| Companion app compromise | yes | 4 × 4 = **16** High | 3 × 3 = **9** Moderate |
+| Jamming / battery-drain DoS | yes | 4 × 4 = **16** High | 4 × 2 = **8** Moderate |
+| Malicious firmware update | no | 2 × 5 = **10** Moderate | not re-scored |
+| Cloud breach of neural data | no | 3 × 3 = **9** Moderate | not re-scored |
+| Supply-chain tampering | no | 2 × 4 = **8** Moderate | not re-scored |
+
+The untested risks keep their research-based inherent scores. We did not
+test them and claim nothing about them beyond those scores. One consequence
+is worth stating: once the link is hardened, **malicious firmware update is
+the highest-scoring risk on the register**. One compromised update or
+signing key reaches every implant at once, and nothing in this testbed
+speaks to it. Neural-data re-identification was not scored.
 
 ## 6. Recommendations
 
@@ -511,3 +560,8 @@ contains wall-clock crypto timings.
   Content of Premarket Submissions*, 2023 (updated 2025); FD&C Act §524B.
 - MITRE/MDIC, *Playbook for Threat Modeling Medical Devices*, 2021.
 - NIST SP 800-30 Rev. 1, *Guide for Conducting Risk Assessments*.
+- Neuralink, "PRIME Study Progress Update", May 8, 2024
+  (thread retraction in the first participant, mitigated by software
+  updates).
+- RAPS, "Abbott Recalls 465,000 Pacemakers for Cybersecurity Patch",
+  Aug 30, 2017.
