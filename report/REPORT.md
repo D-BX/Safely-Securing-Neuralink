@@ -178,13 +178,15 @@ actuation, and no limiter setting prevents it.
 
 ![DoS energy](../figures/fig3_dos_energy.png)
 
-| Scenario             | Condition       | Drain during jam | vs. benign | Time to SAFE mode | Unsafe time |
-| -------------------- | --------------- | ---------------- | ---------- | ----------------- | ----------- |
-| Jam                  | v0 baseline     | 109.7 mJ/min     | 6.2×       | **never**         | —           |
-| Jam                  | v1 hardened     | 30.1 mJ/min      | **1.3×**   | 383 ms            | —           |
-| Jam                  | v1, backoff off | 144.1 mJ/min     | 6.0×       | 421 ms            | —           |
-| Inject → link outage | v0 baseline     | —                | —          | **never**         | **20.8 s**  |
-| Inject → link outage | v1 hardened     | —                | —          | 367 ms            | **4.7 s**   |
+| Scenario             | Condition       | Drain during jam | vs. benign | Comms budget lasts | Time to SAFE mode | Unsafe time |
+| -------------------- | --------------- | ---------------- | ---------- | ------------------ | ----------------- | ----------- |
+| No attack            | v0 baseline     | 19.2 mJ/min      | —          | 108 h              | —                 | —           |
+| No attack            | v1 hardened     | 25.7 mJ/min      | —          | 81 h               | —                 | —           |
+| Jam                  | v0 baseline     | 109.7 mJ/min     | 6.2×       | **16 h**           | **never**         | —           |
+| Jam                  | v1 hardened     | 30.1 mJ/min      | **1.3×**   | 62 h               | 383 ms            | —           |
+| Jam                  | v1, backoff off | 144.1 mJ/min     | 6.0×       | **13 h**           | 421 ms            | —           |
+| Inject → link outage | v0 baseline     | —                | —          | —                  | **never**         | **20.8 s**  |
+| Inject → link outage | v1 hardened     | —                | —          | —                  | 367 ms            | **4.7 s**   |
 
 "Comms budget lasts" is hours until the communication subsystem's share of
 one charge (10 mAh at 3.0 V) is gone at that drain rate. It is a ratio
@@ -351,7 +353,8 @@ floor (fig. 7, dashed). The attacker's commands are still accepted, the
 limiter clamps them anyway, and no detection is required.
 
 Two secondary findings. Mimicry — padding the attack with ordinary-looking
-commands — did not change detection at all (identical flag rates), and it
+commands — did not change detection (the same share of sessions detected at
+every rate, and per-window flag rates within 0.001), and it
 _reduced_ the attacker's own impact, since its cover commands keep resetting
 the gain to safe values. The reason it doesn't help is that every alarm
 against a slow attacker came from a single counter, commands per window. It
@@ -557,3 +560,8 @@ contains wall-clock crypto timings.
   Content of Premarket Submissions_, 2023 (updated 2025); FD&C Act §524B.
 - MITRE/MDIC, _Playbook for Threat Modeling Medical Devices_, 2021.
 - NIST SP 800-30 Rev. 1, _Guide for Conducting Risk Assessments_.
+- Neuralink, "PRIME Study Progress Update", May 8, 2024
+  (thread retraction in the first participant, mitigated by software
+  updates).
+- RAPS, "Abbott Recalls 465,000 Pacemakers for Cybersecurity Patch",
+  Aug 30, 2017.
