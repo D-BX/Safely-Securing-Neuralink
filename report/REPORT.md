@@ -1,4 +1,4 @@
-# Measuring what BCI link hardening actually buys
+# Measuring what Brain-Computer Interface link hardening actually buys
 
 **Safely Securing Neuralink — CSCE 477-500, Fall 2026**
 Wesley Hawkes, Dayo Bamgbelu, Rishab Jadhav, Avinash Kakarala, Aushmeet Singh,
@@ -48,8 +48,8 @@ to be enough either.
 ## 2. What is modelled — and what is not
 
 **Neuralink's link protocol is not public.** The baseline here is not a
-reconstruction of what Neuralink does. It is a *BLE-default medical device
-profile*: a device that relies on BLE link-layer security and adds nothing
+reconstruction of what Neuralink does. It is a _BLE-default medical device
+profile_: a device that relies on BLE link-layer security and adds nothing
 of its own. We assembled it from published work on implantable device radios
 (Halperin et al. 2008; Denning et al. 2009; Pycroft et al. 2016), known BLE
 "Just Works" pairing weaknesses, and FDA premarket cybersecurity guidance.
@@ -103,11 +103,11 @@ All results are 30 seeds per condition, mean ± 95% CI.
 
 ![Eavesdropping](../figures/fig2_eavesdrop.png)
 
-| Condition | Content recovered | Trajectory r² | Click F1 | Activity inference AUC | Drain (mJ/min) |
-|---|---|---|---|---|---|
-| v0 baseline | 100% | 1.00 | 1.00 | **0.9999** | 19.2 |
-| v1 hardened | 0% | 0.00 | 0.00 | **0.9999** | 25.7 |
-| v1 + constant rate | 0% | 0.00 | 0.00 | **0.499** | 38.3 |
+| Condition          | Content recovered | Trajectory r² | Click F1 | Activity inference AUC | Drain (mJ/min) |
+| ------------------ | ----------------- | ------------- | -------- | ---------------------- | -------------- |
+| v0 baseline        | 100%              | 1.00          | 1.00     | **0.9999**             | 19.2           |
+| v1 hardened        | 0%                | 0.00          | 0.00     | **0.9999**             | 25.7           |
+| v1 + constant rate | 0%                | 0.00          | 0.00     | **0.499**              | 38.3           |
 
 Against v0 a passive listener reconstructs the cursor path exactly and
 recovers every click. Against v1 it gets nothing — no frame parses.
@@ -128,17 +128,17 @@ visible from a risk list.
 
 ![Attack success](../figures/fig1_attack_success.png)
 
-| Attack | Condition | Acceptance rate | Time outside safe envelope | Time without cursor control |
-|---|---|---|---|---|
-| Replay | v0 baseline | 99.0% | — | — |
-| Replay | v1 hardened | **0.0%** | — | — |
-| Inject (A2, no key) | v0 baseline | 99.3% | 14.0 s | — |
-| Inject (A2, no key) | v1 hardened | **0.0%** | 0.0 s | — |
-| Inject (A3, key compromised) | v1 hardened | 29.7% | 16.6 s | — |
-| Inject (A3, key compromised) | v1, rate limiter off | **99.3%** | 16.9 s | — |
-| Inject (A3, key compromised) | v1 + clinic-only limiter | 29.7% | **0.0 s** | — |
-| Inject (A3), inverted gain | v1 + clinic-only limiter | 29.7% | **0.0 s** | — |
-| Inject (A3), stop session | v1 + clinic-only limiter | 15.0% | 0.0 s | **21.2 s** |
+| Attack                       | Condition                | Acceptance rate | Time outside safe envelope | Time without cursor control |
+| ---------------------------- | ------------------------ | --------------- | -------------------------- | --------------------------- |
+| Replay                       | v0 baseline              | 99.0%           | —                          | —                           |
+| Replay                       | v1 hardened              | **0.0%**        | —                          | —                           |
+| Inject (A2, no key)          | v0 baseline              | 99.3%           | 14.0 s                     | —                           |
+| Inject (A2, no key)          | v1 hardened              | **0.0%**        | 0.0 s                      | —                           |
+| Inject (A3, key compromised) | v1 hardened              | 29.7%           | 16.6 s                     | —                           |
+| Inject (A3, key compromised) | v1, rate limiter off     | **99.3%**       | 16.9 s                     | —                           |
+| Inject (A3, key compromised) | v1 + clinic-only limiter | 29.7%           | **0.0 s**                  | —                           |
+| Inject (A3), inverted gain   | v1 + clinic-only limiter | 29.7%           | **0.0 s**                  | —                           |
+| Inject (A3), stop session    | v1 + clinic-only limiter | 15.0%           | 0.0 s                      | **21.2 s**                  |
 
 Against an attacker without the key, v1 is a wall: replay and injection both
 go to exactly zero, and the AEAD rejects every forged frame. One caveat on
@@ -178,15 +178,13 @@ actuation, and no limiter setting prevents it.
 
 ![DoS energy](../figures/fig3_dos_energy.png)
 
-| Scenario | Condition | Drain during jam | vs. benign | Comms budget lasts | Time to SAFE mode | Unsafe time |
-|---|---|---|---|---|---|---|
-| No attack | v0 baseline | 19.2 mJ/min | — | 108 h | — | — |
-| No attack | v1 hardened | 25.7 mJ/min | — | 81 h | — | — |
-| Jam | v0 baseline | 109.7 mJ/min | 6.2× | **16 h** | **never** | — |
-| Jam | v1 hardened | 30.1 mJ/min | **1.3×** | 62 h | 383 ms | — |
-| Jam | v1, backoff off | 144.1 mJ/min | 6.0× | **13 h** | 421 ms | — |
-| Inject → link outage | v0 baseline | — | — | — | **never** | **20.8 s** |
-| Inject → link outage | v1 hardened | — | — | — | 367 ms | **4.7 s** |
+| Scenario             | Condition       | Drain during jam | vs. benign | Time to SAFE mode | Unsafe time |
+| -------------------- | --------------- | ---------------- | ---------- | ----------------- | ----------- |
+| Jam                  | v0 baseline     | 109.7 mJ/min     | 6.2×       | **never**         | —           |
+| Jam                  | v1 hardened     | 30.1 mJ/min      | **1.3×**   | 383 ms            | —           |
+| Jam                  | v1, backoff off | 144.1 mJ/min     | 6.0×       | 421 ms            | —           |
+| Inject → link outage | v0 baseline     | —                | —          | **never**         | **20.8 s**  |
+| Inject → link outage | v1 hardened     | —                | —          | 367 ms            | **4.7 s**   |
 
 "Comms budget lasts" is hours until the communication subsystem's share of
 one charge (10 mAh at 3.0 V) is gone at that drain rate. It is a ratio
@@ -200,7 +198,7 @@ outage**. v1's watchdog bounds the same attack to 4.7 seconds, a 4.4×
 reduction.
 
 On battery, note which control is doing the work. v1 **without** duty-cycle
-backoff drains 144 mJ/min — *worse than the baseline's 110*, because every
+backoff drains 144 mJ/min — _worse than the baseline's 110_, because every
 forged frame it now has to receive is 41 bytes instead of 21. Hardening the
 protocol without also hardening the receive path makes the battery attack
 stronger. With backoff enabled the drain falls to 1.3× benign.
@@ -222,16 +220,16 @@ direction of injection: a keyed (A3) attacker forges the implant's decode
 frames, so the cursor on the patient's screen moves on its own. The frames
 are cryptographically valid, so only a detector can object.
 
-| Scenario | Detector | AUC | TPR @ 1% FPR | Benign FPR | Detection latency |
-|---|---|---|---|---|---|
-| Inject A3 (keyed) | z-score | 0.988 | **1.00** | 0.8% | 0 ms |
-| Inject A3 (keyed) | IsolationForest | 1.000 | 1.00 | 0.9% | 0 ms |
-| Uplink tamper A3 | z-score | 1.000 | **1.00** | 1.7% | 0 ms |
-| Uplink tamper A3 | IsolationForest | 1.000 | 1.00 | 1.0% | 0 ms |
-| Jam flood | z-score | 0.986 | **0.98** | 0.8% | 0 ms |
-| Jam flood | IsolationForest | 0.874 | **0.01** | 0.9% | 17,103 ms |
-| Inject A2 on v0 | z-score | 0.998 | **1.00** | 0.8% | 0 ms |
-| Inject A2 on v0 | IsolationForest | 1.000 | 1.00 | 1.0% | 0 ms |
+| Scenario          | Detector        | AUC   | TPR @ 1% FPR | Benign FPR | Detection latency |
+| ----------------- | --------------- | ----- | ------------ | ---------- | ----------------- |
+| Inject A3 (keyed) | z-score         | 0.988 | **1.00**     | 0.8%       | 0 ms              |
+| Inject A3 (keyed) | IsolationForest | 1.000 | 1.00         | 0.9%       | 0 ms              |
+| Uplink tamper A3  | z-score         | 1.000 | **1.00**     | 1.7%       | 0 ms              |
+| Uplink tamper A3  | IsolationForest | 1.000 | 1.00         | 1.0%       | 0 ms              |
+| Jam flood         | z-score         | 0.986 | **0.98**     | 0.8%       | 0 ms              |
+| Jam flood         | IsolationForest | 0.874 | **0.01**     | 0.9%       | 17,103 ms         |
+| Inject A2 on v0   | z-score         | 0.998 | **1.00**     | 0.8%       | 0 ms              |
+| Inject A2 on v0   | IsolationForest | 1.000 | 1.00         | 1.0%       | 0 ms              |
 
 At tier A3 the detector is the only thing left that can object, and it
 catches everything in the first 500 ms window.
@@ -246,7 +244,7 @@ medians and MADs over seven counters, which an implant MCU can afford —
 matches IsolationForest on three scenarios and **beats it outright on the
 jam flood**, where the forest detects 1% of attacked windows and takes 17
 seconds to raise its first alarm. The reason is instructive: authentication
-failures are *identically zero* in benign traffic, so a one-sided z-score on
+failures are _identically zero_ in benign traffic, so a one-sided z-score on
 that counter saturates the instant a flood starts, while IsolationForest
 dilutes the same signal across seven dimensions.
 
@@ -258,11 +256,11 @@ here it is also better.
 
 ![Overhead](../figures/fig5_overhead.png)
 
-| Variant | Wire bytes | Overhead | Seal / open | Crypto energy | Drain |
-|---|---|---|---|---|---|
-| v0 baseline | 21 B | — | — | — | 19.2 mJ/min |
-| v1, 16 B tag | 41 B | **+95.2%** | 3.33 / 4.18 µs | 0.074 µJ/frame | 25.7 mJ/min |
-| v1, 8 B tag | 33 B | +57.1% | 3.33 / 4.19 µs | 0.075 µJ/frame | **23.2 mJ/min** |
+| Variant      | Wire bytes | Overhead   | Seal / open    | Crypto energy  | Drain           |
+| ------------ | ---------- | ---------- | -------------- | -------------- | --------------- |
+| v0 baseline  | 21 B       | —          | —              | —              | 19.2 mJ/min     |
+| v1, 16 B tag | 41 B       | **+95.2%** | 3.33 / 4.18 µs | 0.074 µJ/frame | 25.7 mJ/min     |
+| v1, 8 B tag  | 33 B       | +57.1%     | 3.33 / 4.19 µs | 0.075 µJ/frame | **23.2 mJ/min** |
 
 A full 16-byte GCM tag plus a 4-byte counter nearly doubles the frame. At 50
 frames per second that is 34% more energy for the whole communication
@@ -292,20 +290,20 @@ entries is enough, and 64 buys nothing.
 ![Delay attack](../figures/fig9_delay.png)
 
 A large window also has a cost. It bounds how stale an accepted frame can be
-in *frames*, not in seconds. An attacker who jams a single command at the
+in _frames_, not in seconds. An attacker who jams a single command at the
 implant and transmits the captured copy later presents a frame that is
 authentic, unmodified and, as far as the window can tell, never seen. It is
 accepted for as long as it stays inside the window. No key is needed.
 
-| Defence | Held 0.5 s | 2 s | 5 s | 10 s | 15 s |
-|---|---|---|---|---|---|
-| v0 baseline | 100% | 100% | 100% | 100% | 100% |
-| v1, window 64, no age check | 100% | 100% | 100% | **100%** | 0% |
-| v1, window 8, no age check | **100%** | 0% | 0% | 0% | 0% |
-| v1 + 250 ms age check | **0%** | 0% | 0% | 0% | 0% |
+| Defence                     | Held 0.5 s | 2 s  | 5 s  | 10 s     | 15 s |
+| --------------------------- | ---------- | ---- | ---- | -------- | ---- |
+| v0 baseline                 | 100%       | 100% | 100% | 100%     | 100% |
+| v1, window 64, no age check | 100%       | 100% | 100% | **100%** | 0%   |
+| v1, window 8, no age check  | **100%**   | 0%   | 0%   | 0%       | 0%   |
+| v1 + 250 ms age check       | **0%**     | 0%   | 0%   | 0%       | 0%   |
 
 At 64 frames and ~5 Hz of keepalives the exposure is about 12 seconds; at 8
-frames it is under 2. Neither is zero. What closes it is checking *when* the
+frames it is under 2. Neither is zero. What closes it is checking _when_ the
 frame was sent: every command already carries an authenticated sender
 timestamp, and refusing anything older than 250 ms rejects the released
 command at every delay tested. Across the full loss and reordering sweep
@@ -325,15 +323,15 @@ reason to send forty. Sweeping its injection rate from 5 Hz down to one
 command every 20 seconds, with the detector fitted and calibrated once on
 benign traffic and then held fixed:
 
-| Rate | Frames sent | Acceptance | Unsafe time | Detected at all | Windows flagged | **Unsafe before any alarm** |
-|---|---|---|---|---|---|---|
-| 5 Hz | 150 | 23% | 29.8 s | 100% | 1.00 | **0.0 s** |
-| 2 Hz | 60 | 55% | 34.3 s | 100% | 0.07 | 4.0 s |
-| 1 Hz | 30 | 95% | 29.8 s | 100% | 0.07 | 8.0 s |
-| 0.5 Hz | 15 | **99.3%** | 24.2 s | 83% | 0.06 | 10.8 s |
-| 0.25 Hz | 8 | 99% | 21.0 s | 67% | 0.06 | **12.2 s** |
-| 0.1 Hz | 3 | 100% | 5.9 s | 60% | 0.06 | 4.7 s |
-| 0.05 Hz | 2 | 100% | 5.4 s | 57% | 0.07 | 3.5 s |
+| Rate    | Frames sent | Acceptance | Unsafe time | Detected at all | Windows flagged | **Unsafe before any alarm** |
+| ------- | ----------- | ---------- | ----------- | --------------- | --------------- | --------------------------- |
+| 5 Hz    | 150         | 23%        | 29.8 s      | 100%            | 1.00            | **0.0 s**                   |
+| 2 Hz    | 60          | 55%        | 34.3 s      | 100%            | 0.07            | 4.0 s                       |
+| 1 Hz    | 30          | 95%        | 29.8 s      | 100%            | 0.07            | 8.0 s                       |
+| 0.5 Hz  | 15          | **99.3%**  | 24.2 s      | 83%             | 0.06            | 10.8 s                      |
+| 0.25 Hz | 8           | 99%        | 21.0 s      | 67%             | 0.06            | **12.2 s**                  |
+| 0.1 Hz  | 3           | 100%       | 5.9 s       | 60%             | 0.06            | 4.7 s                       |
+| 0.05 Hz | 2           | 100%       | 5.4 s       | 57%             | 0.07            | 3.5 s                       |
 
 Both of the controls we credited above fail together. Acceptance climbs from
 23% to **effectively 100%** as the attacker slows — the token bucket refills faster than
@@ -353,9 +351,8 @@ floor (fig. 7, dashed). The attacker's commands are still accepted, the
 limiter clamps them anyway, and no detection is required.
 
 Two secondary findings. Mimicry — padding the attack with ordinary-looking
-commands — did not change detection (the same share of sessions detected at
-every rate, and per-window flag rates within 0.001), and it
-*reduced* the attacker's own impact, since its cover commands keep resetting
+commands — did not change detection at all (identical flag rates), and it
+_reduced_ the attacker's own impact, since its cover commands keep resetting
 the gain to safe values. The reason it doesn't help is that every alarm
 against a slow attacker came from a single counter, commands per window. It
 fires when an injected command happens to land in the same 500 ms window as
@@ -386,15 +383,15 @@ re-run by `run_all`. All radio-attacker results above use the optimum of 2.
 Given that a keyed attacker can operate below the detector, how do you
 contain one once suspected? Against the 0.5 Hz attacker from §4.7:
 
-| Containment | Acceptance | Unsafe time | Attacker commands | Patient offline | Legit frames lost |
-|---|---|---|---|---|---|
-| None | 99% | 27.7 s | 14.8 | 0 s | 15 |
-| Revoke bond +0.5 s | 7% | **0.0 s** | 1.0 | **44.5 s** | 231 |
-| Revoke bond +2 s | 7% | 0.0 s | 1.0 | 43.0 s | 224 |
-| Revoke bond +5 s | 20% | 2.7 s | 3.0 | 40.0 s | 211 |
-| Revoke bond +15 s | 53% | 10.8 s | 7.9 | 30.0 s | 163 |
-| Rekey every 10 s, persistent attacker | 73% | 18.1 s | 11.0 | 0 s | 11 |
-| Rekey every 10 s, one-time key leak | **0%** | **0.0 s** | 0.0 | 0 s | 0 |
+| Containment                           | Acceptance | Unsafe time | Attacker commands | Patient offline | Legit frames lost |
+| ------------------------------------- | ---------- | ----------- | ----------------- | --------------- | ----------------- |
+| None                                  | 99%        | 27.7 s      | 14.8              | 0 s             | 15                |
+| Revoke bond +0.5 s                    | 7%         | **0.0 s**   | 1.0               | **44.5 s**      | 231               |
+| Revoke bond +2 s                      | 7%         | 0.0 s       | 1.0               | 43.0 s          | 224               |
+| Revoke bond +5 s                      | 20%        | 2.7 s       | 3.0               | 40.0 s          | 211               |
+| Revoke bond +15 s                     | 53%        | 10.8 s      | 7.9               | 30.0 s          | 163               |
+| Rekey every 10 s, persistent attacker | 73%        | 18.1 s      | 11.0              | 0 s             | 11                |
+| Rekey every 10 s, one-time key leak   | **0%**     | **0.0 s**   | 0.0               | 0 s             | 0                 |
 
 Revocation works and it is brutal: it ends the attack within one command,
 and it ends the patient's session too — 44.5 seconds offline in a 60-second
@@ -421,16 +418,16 @@ NIST SP 800-30 qualitative scale, limited to the three deck risks this
 testbed covers. Each residual score points at the experiment that justifies
 it — the column we could not have filled in at check-in.
 
-| Deck risk | Inherent (v0) | Residual (v1, full stack) | Evidence | What carries the residual risk |
-|---|---|---|---|---|
-| Wireless eavesdropping / MITM | **High** (C·I) | **Low** | §4.1, §4.2, §4.6 | Metadata leak remains unless constant-rate padding is on, at +49% energy. Suppress-and-release is closed only by the command age check |
-| Jamming / battery-drain DoS | **High** (A) | **Moderate** | §4.3 | Availability is not recoverable by design; SAFE mode bounds harm but the link is still gone |
-| Companion app compromise | **High** (C·I·A) | **Moderate** | §4.2, §4.4, §4.7, §4.8 | A patient attacker defeats both rate limiting and detection (§4.7). Unsafe actuation rests almost entirely on the clinic-only, two-sided limiter, which held at every rate in both directions. It does nothing about denial of control: a keyed `STOP_SESSION` costs the patient 21 s of cursor (§4.2). Containment after the fact costs the patient their device (§4.8). |
+| Deck risk                     | Inherent (v0)    | Residual (v1, full stack) | Evidence               | What carries the residual risk                                                                                                                                                                                                                                                                                                                                            |
+| ----------------------------- | ---------------- | ------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wireless eavesdropping / MITM | **High** (C·I)   | **Low**                   | §4.1, §4.2, §4.6       | Metadata leak remains unless constant-rate padding is on, at +49% energy. Suppress-and-release is closed only by the command age check                                                                                                                                                                                                                                    |
+| Jamming / battery-drain DoS   | **High** (A)     | **Moderate**              | §4.3                   | Availability is not recoverable by design; SAFE mode bounds harm but the link is still gone                                                                                                                                                                                                                                                                               |
+| Companion app compromise      | **High** (C·I·A) | **Moderate**              | §4.2, §4.4, §4.7, §4.8 | A patient attacker defeats both rate limiting and detection (§4.7). Unsafe actuation rests almost entirely on the clinic-only, two-sided limiter, which held at every rate in both directions. It does nothing about denial of control: a keyed `STOP_SESSION` costs the patient 21 s of cursor (§4.2). Containment after the fact costs the patient their device (§4.8). |
 
 Note the revision. Before running §4.7 we would have rated companion-app
 compromise lower, on the strength of a 70% block rate from the token bucket
 and 100% detection. Both of those were artefacts of assuming a fast
-attacker. The residual rating is unchanged at Moderate, but what *carries*
+attacker. The residual rating is unchanged at Moderate, but what _carries_
 it is now a single non-cryptographic control rather than three layers.
 
 For ranking against the untested risks, the presentation scores every risk
@@ -461,7 +458,7 @@ Ordered by measured benefit per unit of cost.
 
 1. **Make the safety limiter clinic-settable only, and clamp both ends.**
    Zero runtime cost, and the only control that held tier-A3 unsafe time at
-   zero across *every* attacker rate we tried (§4.2, §4.7). The floor matters
+   zero across _every_ attacker rate we tried (§4.2, §4.7). The floor matters
    as much as the ceiling: a ceiling alone passes `SET_GAIN −3000`. If one
    thing from this report gets implemented, it should be this. It does not
    stop a keyed attacker from stopping the session, so session control needs
@@ -473,7 +470,7 @@ Ordered by measured benefit per unit of cost.
 3. **Add a watchdog with a defined SAFE state.** Bounds a stuck bad command
    from a full outage to a few hundred milliseconds (§4.3).
 4. **Add RX duty-cycle backoff before adding AEAD.** Without it, hardening
-   makes the battery attack *worse* than the baseline (§4.3).
+   makes the battery attack _worse_ than the baseline (§4.3).
 5. **Ship the cheap anomaly detector — but do not rely on it.** It is free
    insurance against a careless attacker (100% at a 1% false-alarm budget)
    and it beats the ML baseline (§4.4). A patient one walks past it (§4.7).
@@ -556,12 +553,7 @@ contains wall-clock crypto timings.
   Neuromodulation", World Neurosurgery, 2016.
 - Martinovic et al., "On the Feasibility of Side-Channel Attacks with
   Brain-Computer Interfaces", USENIX Security 2012.
-- FDA, *Cybersecurity in Medical Devices: Quality System Considerations and
-  Content of Premarket Submissions*, 2023 (updated 2025); FD&C Act §524B.
-- MITRE/MDIC, *Playbook for Threat Modeling Medical Devices*, 2021.
-- NIST SP 800-30 Rev. 1, *Guide for Conducting Risk Assessments*.
-- Neuralink, "PRIME Study Progress Update", May 8, 2024
-  (thread retraction in the first participant, mitigated by software
-  updates).
-- RAPS, "Abbott Recalls 465,000 Pacemakers for Cybersecurity Patch",
-  Aug 30, 2017.
+- FDA, _Cybersecurity in Medical Devices: Quality System Considerations and
+  Content of Premarket Submissions_, 2023 (updated 2025); FD&C Act §524B.
+- MITRE/MDIC, _Playbook for Threat Modeling Medical Devices_, 2021.
+- NIST SP 800-30 Rev. 1, _Guide for Conducting Risk Assessments_.
